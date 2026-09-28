@@ -49,12 +49,12 @@ One line each — the full story is in `docs/changelog.md`.
 **Next (manual steps for the owner):**
 - Merge the current branch, then tag `v3.2.3` (match the version in `.claude-plugin/plugin.json`)
 - **Run the behavioural evals at the default three runs on a machine with a Bash sandbox** (`evals/README.md`) — first single runs scored 1.0 on all three cases (USD 0.14 / 0.29 / 1.19); three runs confirm stability and let the verifier actually execute the proof command
-- **Five real users before the next rule** — the always-loaded files are now capped by the validator; the next release is driven by what real users hit, not by another autonomous run
+- **Let real-user findings drive the next release** — the always-loaded files are capped by the validator; the next round comes from what users hit, not from another autonomous run
 - Archive the BuildWithClaude repository on GitHub (Settings → Archive) after merging its deprecation README
 - Mark this repo as a Template repository (Settings → Template repository)
 - Record a short demo GIF for the README (fresh clone → welcome → /start → team reveal)
 - Submit the plugin to `anthropics/claude-plugins-community` for marketplace discovery (see the prepared submission package)
-- **Get 5 real non-technical users through /start and a second session** — the next feature round should be driven by what they hit, not by new ideas. *Honest note (2026-09-10): this line has stood since July while six releases were driven by autonomous runs from a technical operator, and the distribution steps above it are still unchecked. The priority holds — but only if the steps that produce those users actually happen before the next internal refinement round.*
+- ✅ **Real non-technical users through /start and a second session** — done (owner, reported 2026-09-28): more than five users tested, results positive. Findings not yet recorded in the repo — capture them in `docs/reference/` so the next decisions can cite them
 
 **Later candidates:**
 - Example filled-in project docs (to show what a real setup looks like)
