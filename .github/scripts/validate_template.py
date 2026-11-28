@@ -12,7 +12,8 @@ use):
   never fail a project for having a team of its own.
 
 Structural checks run in both modes: frontmatter, JSON validity, hook
-executability, symlinks, migration naming, engineering rules.
+executability, symlinks, migration naming, engineering rules, and the
+builder/verifier handoff contract (when those agent files exist).
 """
 import json
 import re
@@ -134,6 +135,32 @@ if rules_dir.is_dir():
             if token not in eng_text:
                 errors.append(f".claude/rules/engineering.md: missing '{token}' — tiers and canonical cases are the executable spec")
 
+# --- The handoff contract between builder, verifier, and orchestrator (both modes)
+# The builder reports a Story and a Status; the verifier has a NOT VERIFIABLE
+# verdict and labels its context. A project that keeps the template's builder or
+# verifier depends on this contract exactly as the template does — night-shift
+# reconciles against it — so losing it is a defect in either mode. In a project
+# the files are optional (a project may drop an agent it does not use); in the
+# template they are required. This checks only that the contract is written,
+# not that a run honours it — no code sits at that boundary.
+# Measured why (v3.2.3): template-only, this check was skipped in every project,
+# so the eval's negative control "passed" and the eval failed in every repo that
+# had left template mode — exactly the repos it exists for.
+contract = {
+    ".claude/agents/builder.md": ("**Story:**", "**Status:**", "**Tests changed:**"),
+    ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
+}
+for rel, tokens in contract.items():
+    path = ROOT / rel
+    if not path.is_file():
+        if IS_TEMPLATE:
+            errors.append(f"{rel}: missing from the template")
+        continue
+    text = path.read_text(encoding="utf-8")
+    for token in tokens:
+        if token not in text:
+            errors.append(f"{rel}: missing '{token}' — the handoff contract the orchestrator reconciles against")
+
 # ---------------------------------------------------------------------------
 # TEMPLATE-ONLY CHECKS
 # A project built from the template legitimately removes the sentinel, adds its
@@ -146,25 +173,6 @@ if IS_TEMPLATE:
     hr = ROOT / "docs" / "house_rules.md"
     if hr.is_file() and not re.search(r"<!--[^>]*house-rules: unset", hr.read_text(encoding="utf-8"), re.S):
         errors.append("docs/house_rules.md: missing the 'house-rules: unset' marker — example content must never be binding")
-
-    # The handoff contract between builder, verifier, and orchestrator must exist
-    # in the agent definitions: the builder reports a Story and a Status, the
-    # verifier has a NOT VERIFIABLE verdict and labels its context. This checks
-    # only that the contract is written, not that a run honours it — the runtime
-    # consumer is the orchestrating session, and no code sits at that boundary.
-    contract = {
-        ".claude/agents/builder.md": ("**Story:**", "**Status:**", "**Tests changed:**"),
-        ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
-    }
-    for rel, tokens in contract.items():
-        path = ROOT / rel
-        if not path.is_file():
-            errors.append(f"{rel}: missing from the template")
-            continue
-        text = path.read_text(encoding="utf-8")
-        for token in tokens:
-            if token not in text:
-                errors.append(f"{rel}: missing '{token}' — the handoff contract the orchestrator reconciles against")
 
     # The sentinel in the spec and the string the hook greps for must match.
     if hook.is_file() and SENTINEL not in hook.read_text(encoding="utf-8"):

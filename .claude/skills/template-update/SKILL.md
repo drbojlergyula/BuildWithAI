@@ -32,7 +32,7 @@ Never add remotes or tags to the project's own repository.
 ### 3 — The ownership boundary
 
 **Template-owned** (may be updated by this skill):
-`.claude/` — skills, agents, rules, hooks, output-styles, presets, `statusline.sh`, `settings.json`, `template-version` — plus `.claude-plugin/` (if present), `.github/copilot-instructions.md`, the validator workflow and script, `AGENTS.md`, and `CLAUDE.md`.
+`.claude/` — skills, agents, rules, hooks, output-styles, presets, `statusline.sh`, `settings.json`, `template-version` — plus `.claude-plugin/` (if present), `.github/copilot-instructions.md`, the validator workflow and its scripts (`.github/workflows/validate-template.yml`, `.github/scripts/validate_template.py`, `.github/scripts/eval_project_mode.py` — the workflow runs both, so they update together), `AGENTS.md`, and `CLAUDE.md`.
 
 **Project-owned — never touched by the file sync:**
 everything in `docs/`, `README.md`, all source code, `.env*`, `settings.local.json`, and **any file that does not exist in the base template** — if the user created it, it is theirs.

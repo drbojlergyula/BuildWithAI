@@ -9,13 +9,24 @@ failed the roster checks.
 This eval simulates a finished project on a throwaway copy and asserts the
 validator is happy:
 
-  * the sentinel is gone (what /start does)
+  * the sentinel is gone (what /start does) — or there is no root spec at all
+    (portfolio mode keeps every spec under projects/<name>/docs/)
   * the project added its own skill and its own agent
   * CLAUDE.md is deleted (a Codex-only project keeps AGENTS.md as canonical)
 
-Plus a negative control, so "passing" cannot mean "checks are switched off":
-a genuinely broken skill must still fail, in both modes.
+Plus negative controls, so "passing" cannot mean "checks are switched off":
+a genuinely broken skill and a lost handoff contract must still fail, in both
+modes.
+
+The eval runs in the template AND in every project that keeps the template's CI,
+so each control must mean the same thing whichever mode the repo it runs in is
+in. Measured why (v3.2.3): control 4 assumed the repo was the template; in a
+finished project it ran project mode, a template-only check was skipped, and the
+eval failed in every repo that had left template mode — the repos it exists for.
+Control 6 therefore runs this eval itself against a project-mode copy and a
+portfolio-mode copy.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -24,19 +35,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SENTINEL = "template-state: untouched-example"
+NESTED = "BUILDWITHAI_EVAL_NESTED"  # set when control 6 runs this eval on a copy
 
 
-def run_validator(repo: Path):
-    proc = subprocess.run([sys.executable, str(repo / ".github/scripts/validate_template.py")],
-                          capture_output=True, text=True)
+def run(script: Path, env=None):
+    proc = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env)
     return proc.returncode, (proc.stdout + proc.stderr).strip()
 
 
-def make_project(repo: Path):
-    """Turn a template copy into what a real project looks like after /start."""
+def run_validator(repo: Path):
+    return run(repo / ".github/scripts/validate_template.py")
+
+
+def copy_repo(name: str) -> Path:
+    dest = Path(tmp) / name
+    shutil.copytree(ROOT, dest, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+    return dest
+
+
+def is_template(repo: Path) -> bool:
     spec = repo / "docs" / "project_spec.md"
-    text = spec.read_text(encoding="utf-8")
-    spec.write_text("\n".join(l for l in text.splitlines() if SENTINEL not in l), encoding="utf-8")
+    return spec.is_file() and SENTINEL in spec.read_text(encoding="utf-8")
+
+
+def make_project(repo: Path):
+    """Turn a copy into what a real project looks like after /start."""
+    spec = repo / "docs" / "project_spec.md"
+    if spec.is_file():  # portfolio repos have no root spec — nothing to strip
+        text = spec.read_text(encoding="utf-8")
+        spec.write_text("\n".join(l for l in text.splitlines() if SENTINEL not in l), encoding="utf-8")
 
     agent = repo / ".claude" / "agents" / "invoice-parser.md"
     agent.write_text("---\nname: invoice-parser\ndescription: Parses supplier invoices.\n---\n\nYou parse invoices.\n",
@@ -50,18 +77,49 @@ def make_project(repo: Path):
     (repo / "CLAUDE.md").unlink(missing_ok=True)
 
 
-failures = []
+def make_portfolio(repo: Path):
+    """Turn a copy into a portfolio repo: no root docs/, specs live per project."""
+    docs = repo / "docs"
+    if docs.is_dir():
+        target = repo / "projects" / "demo" / "docs"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(docs), str(target))
+        spec = target / "project_spec.md"
+        if spec.is_file():
+            text = spec.read_text(encoding="utf-8")
+            spec.write_text("\n".join(l for l in text.splitlines() if SENTINEL not in l), encoding="utf-8")
+    (repo / "portfolio_status.md").write_text("# Portfolio status\n\n| Project | Phase |\n|---|---|\n| demo | building |\n",
+                                              encoding="utf-8")
+
+
+def lose_contract(repo: Path) -> bool:
+    """Remove the verifier's NOT VERIFIABLE verdict. False if there is no verifier to break."""
+    verifier = repo / ".claude" / "agents" / "build-verifier.md"
+    if not verifier.is_file():
+        return False
+    text = verifier.read_text(encoding="utf-8")
+    if "NOT VERIFIABLE" not in text:
+        return False
+    verifier.write_text(text.replace("NOT VERIFIABLE", "NOT CHECKED"), encoding="utf-8")
+    return True
+
+
+failures, notes = [], []
 with tempfile.TemporaryDirectory() as tmp:
-    # 1. Template mode still passes untouched.
-    template = Path(tmp) / "template"
-    shutil.copytree(ROOT, template, symlinks=True, ignore=shutil.ignore_patterns(".git"))
-    code, out = run_validator(template)
+    source_mode = "template" if is_template(ROOT) else "project"
+
+    # 1. The repo as it stands validates, in the mode it is actually in.
+    #    (In the template this is "template mode passes untouched"; in a project
+    #    it is "the project passes as itself" — forcing template mode on a project
+    #    copy would fail it for owning agents the template's roster never names.)
+    code, out = run_validator(copy_repo("as-is"))
     if code != 0:
-        failures.append(f"template mode should pass untouched, got exit {code}:\n{out}")
+        failures.append(f"the repo should validate as it stands ({source_mode} mode), got exit {code}:\n{out}")
+    elif f"{source_mode} mode" not in out:
+        failures.append(f"expected {source_mode} mode, validator reported: {out}")
 
     # 2. Project mode must pass: no sentinel, own agent, own skill, no CLAUDE.md.
-    project = Path(tmp) / "project"
-    shutil.copytree(ROOT, project, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+    project = copy_repo("project")
     make_project(project)
     code, out = run_validator(project)
     if code != 0:
@@ -71,8 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
         failures.append(f"project not detected as project mode: {out}")
 
     # 3. Negative control: real breakage must still fail, in project mode too.
-    broken = Path(tmp) / "broken"
-    shutil.copytree(ROOT, broken, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+    broken = copy_repo("broken")
     make_project(broken)
     (broken / ".claude" / "skills" / "import-invoices" / "SKILL.md").write_text("no frontmatter here\n",
                                                                                encoding="utf-8")
@@ -80,17 +137,36 @@ with tempfile.TemporaryDirectory() as tmp:
     if code == 0:
         failures.append("negative control passed — a skill without frontmatter must fail even in project mode")
 
-    # 4. Negative control for the handoff contract: a verifier that has lost its
-    #    NOT VERIFIABLE verdict must fail template mode (a check only ever seen
-    #    passing is an assumption wearing a green tick).
-    lost = Path(tmp) / "lost-contract"
-    shutil.copytree(ROOT, lost, symlinks=True, ignore=shutil.ignore_patterns(".git"))
-    verifier = lost / ".claude" / "agents" / "build-verifier.md"
-    verifier.write_text(verifier.read_text(encoding="utf-8").replace("NOT VERIFIABLE", "NOT CHECKED"),
-                        encoding="utf-8")
-    code, out = run_validator(lost)
-    if code == 0 or "NOT VERIFIABLE" not in out:
-        failures.append(f"negative control passed — a verifier without the NOT VERIFIABLE verdict must fail template mode:\n{out}")
+    # 4 + 5. Negative controls for the handoff contract: a verifier that has lost
+    #    its NOT VERIFIABLE verdict must fail — as the repo stands (4) and as a
+    #    finished project (5). The output must name the token, so the control
+    #    fails for the right reason, not an unrelated check.
+    #    (A check only ever seen passing is an assumption wearing a green tick.)
+    for label, prepare in (("as the repo stands", None), ("in project mode", make_project)):
+        lost = copy_repo("lost-contract-" + ("as-is" if prepare is None else "project"))
+        if prepare:
+            prepare(lost)
+        if not lose_contract(lost):
+            notes.append(f"handoff-contract control skipped {label}: this repo has no build-verifier with the contract")
+            continue
+        code, out = run_validator(lost)
+        if code == 0 or "NOT VERIFIABLE" not in out:
+            failures.append(f"negative control passed — a verifier without the NOT VERIFIABLE verdict must fail {label}:\n{out}")
+
+    # 6. The eval itself must pass once the repo has left template mode —
+    #    as a finished project and as a portfolio repo with no root docs/.
+    #    Runs once: the nested runs skip this step.
+    if not os.environ.get(NESTED):
+        env = {**os.environ, NESTED: "1"}
+        for label, prepare in (("a finished project", make_project), ("a portfolio repo (no root docs/)", make_portfolio)):
+            copy = copy_repo("self-" + prepare.__name__)
+            prepare(copy)
+            code, out = run(copy / ".github/scripts/eval_project_mode.py", env=env)
+            if code != 0:
+                failures.append(f"this eval must pass in {label}, got exit {code}:\n{out}")
+
+for n in notes:
+    print(f"  · {n}")
 
 if failures:
     print(f"Project-mode eval FAILED ({len(failures)} problem(s)):\n")
@@ -98,5 +174,6 @@ if failures:
         print(f"  ✗ {f}\n")
     sys.exit(1)
 
-print("Project-mode eval passed: template validates, a finished project validates, real breakage still fails, "
-      "a lost handoff contract still fails.")
+print("Project-mode eval passed: the repo validates as itself, a finished project validates, real breakage still "
+      "fails" + ("" if notes else ", a lost handoff contract still fails") + ("" if os.environ.get(NESTED) else
+      ", and this eval passes in project and portfolio mode") + ".")
