@@ -36,13 +36,18 @@ jobs:
           TAG: ${{ github.event.inputs.tag }}
           TARGET: ${{ github.event.inputs.target }}
           TITLE: ${{ github.event.inputs.title }}
+          # Every input reaches the script through env, never through ${{ }}
+          # inside `run:` — that splices the text into the shell source, so a
+          # backtick, $( ) or double quote in the notes broke the job or ran as
+          # a command. Via env it is only ever data.
+          NOTES: ${{ github.event.inputs.notes }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists — nothing to do."
             exit 0
           fi
-          if [ -n "${{ github.event.inputs.notes }}" ]; then
-            printf '%s\n' "${{ github.event.inputs.notes }}" > /tmp/notes.md
+          if [ -n "$NOTES" ]; then
+            printf '%s\n' "$NOTES" > /tmp/notes.md
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
               --target "$TARGET" --title "$TITLE" --notes-file /tmp/notes.md
           else
