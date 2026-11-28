@@ -10,6 +10,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.2.3 — 2026-11-28: The eval that failed the repos it exists for
+
+Field report from a real portfolio-mode project (tcgradar): the "Validate template" workflow failed on every push. The eval whose whole purpose is *"does the toolkit still validate once it is a real project?"* failed in every repo that had left template mode.
+
+### Fixed — negative control #4 assumed it was running in the template
+v3.2.2 added a negative control for the builder/verifier handoff contract. It copied the repo as it stood and expected template mode. In a finished project the sentinel is gone, so the copy ran in project mode. The contract check was template-only, so it was skipped, the validator exited 0, and the control reported "negative control passed". Control #1 had the same latent flaw: in a project it passed trivially and tested nothing.
+- **The handoff contract is now checked in both modes**, whenever `builder.md` / `build-verifier.md` exist. A project that keeps the template's builder and verifier depends on the contract exactly as the template does (night-shift reconciles against it). Dropping either agent entirely is still allowed in a project; the template still requires both.
+- **Control #1** now asserts "the repo validates as itself, in the mode it is actually in". Forcing template mode on a project copy was rejected: the template-only roster checks would fail any project that owns an agent the template never names.
+- **Contract controls run twice**: once on the repo as it stands, once as a finished project. The output must name the missing token, so a control can't pass because an unrelated check failed. If a project has no verifier to break, the eval says it skipped the control instead of claiming it passed.
+
+### Fixed — the eval crashed in portfolio repos with no root `docs/`
+`make_project()` assumed `docs/project_spec.md` exists. In a portfolio repo it doesn't, and the eval died with `FileNotFoundError` before running any control.
+
+### Added — the eval tests itself
+New control #6 runs the eval against a project-mode copy and a portfolio-mode copy (no root `docs/`) and requires exit 0. The nested runs skip control #6, so it runs only once. With the v3.2.2 validator, this control fails inside the template's own CI. That is the check whose absence let v3.2.2 ship.
+
+### Fixed — `/template-update` named only one validator script
+The template-owned list said "the validator workflow and script". The workflow runs two scripts. Both are now named, so the fixed eval actually reaches projects.
+
+**For projects:** run `/template-update`. No migration needed. Until then, disabling `validate-template.yml` is a safe stopgap: this was a false failure, not a defect in your project.
+
+---
+
 ## v3.2.2 — 2026-09-10: Reconciled, not redesigned (the graph-engineering review)
 
 An architecture review against the "graph engineering" pattern — bounded tasks, parallel fan-out, fresh-context verifiers, fan-in accounting, frozen rules. Verdict: the template already runs most of it sequentially; what it lacked was consistency between its own promises. No orchestration engine was added. Four focused changes, one contradiction closed.
