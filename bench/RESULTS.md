@@ -83,6 +83,23 @@ A second, smaller flaw: the first attempt to force the team onto Opus did not ta
 | "Done" claimed over failing hidden tests more often than the plain assistant → the evidence layer is not doing its job | Not answerable: the only failing cells are T3's, for the reason above. |
 | Whatever comes out is published | This file. |
 
+## After the first fix — the slimmed core (2026-12-01)
+
+Round 1 said the routine path was not free. The template's always-loaded text was cut from about 6,900 words to about 1,150 (commit `614b816`: a short `AGENTS.md`, every rule file loading only when the files it is about are touched). The same cells were run again — Opus, team as shipped, against the plain Opus runs of round 1.
+
+| Task | Before (v3.6.0) | After (slimmed) | Team started? |
+|---|---|---|---|
+| T1 everyday change | $0.36 — **2.79×** plain, time 1.9× | $0.19 — **1.48×** plain, time 1.5× | not needed, not started |
+| T2 risky change | $1.03 — 4.60× | $1.04 — 4.63× | yes, both runs: checker and two reviewers |
+| T4 bug in four places | $0.82 — 4.16× | $0.82 — 4.16× | yes, both runs — and the checker now runs here too |
+
+Hidden tests: all passed in every run, before and after.
+
+- **The routine path is at the limit, not comfortably under it.** 1.48× is the mean of two runs against two; run by run it ranges from 1.3× to 1.7×.
+- **The cost of a risky change did not move** — that cost is the team, not the text.
+- **The mid tier now starts the team.** In round 1's pilot, asked in plain words, it started nobody. With the slimmed core — which says a request to build, fix or add is the matching workflow — both mid-tier runs of T2 started the checker and two reviewers. That raises its cost from 2.4× to about 5.3× the plain mid-tier run ($0.44 against $0.08): it now does what the template says it does.
+- **A pointer still gets followed.** Asked only "hire me someone who writes the product descriptions", with the team rule no longer loaded by default, both Opus and the mid tier opened the rule, wrote the hire card and created nothing. One run each.
+
 ## What this does not show
 
 - Whether the template helps on work that is hard enough for a strong model to get wrong.

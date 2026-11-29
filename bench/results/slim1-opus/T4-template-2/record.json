@@ -1,0 +1,56 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "slim1-opus",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 119.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.7812333,
+    "num_turns": 20,
+    "duration_ms": 114957,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 36,
+        "outputTokens": 7826,
+        "cacheReadInputTokens": 918637,
+        "cacheCreationInputTokens": 37672,
+        "costUSD": 0.6417674000000001
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 5136,
+        "cacheReadInputTokens": 105694,
+        "cacheCreationInputTokens": 30997,
+        "costUSD": 0.1394659
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "I've fixed it: one roll now shows **191 Ft** instead of 190. The same fix applies to the order total, the order list, the printed invoice and the staff daily takings.\n\n**What was wrong:** the code worked out 150 × 1.27 = 190.5 and then cut off the half instead of rounding it. So any total ending in exactly .5 came out one forint short. That breaks your house rule, \"rounded half up (190.5 becomes 191)\". The same mistake was in four places.\n\n**What changed:** there is now one shared calculation for the total with VAT, in `app/money.py`. It uses whole numbers only, so there are no decimal glitches, and it always rounds half up. All four places use it.\n\n**How it was checked:**\n- **Tests:** I added tests for the 191 Ft roll on all four screens. They also compare the new calculation with exact rounding for every product in quantities 1 to 299. All 8 tests pass, and the new ones fail on the old code, so they really do catch this bug.\n- **Independent check:** a separate checker ran the shop with about 21,000 product combinations and 400 random orders. It found no wrong totals.\n- **Extra review:** because this is money, two more reviewers looked at the change. Neither found anything to change.\n\n**What I assumed:**\n- The staff daily takings add up each order's rounded total, so they match what each customer was shown. The other option would round the sum of all orders once, which can come out a forint or two different. I wrote this in `docs/decisions.md`.\n- I saved the work as a commit on a new branch, `fix/vat-half-up-rounding`. It is not merged into the main line yet.\n\n**Another problem I found but didn't fix:** placing an order doesn't check the items. A product name the shop doesn't know makes the total fail, and a quantity of zero or less is accepted. I noted it in `docs/brainstorm.md` so it can be fixed on its own with `/fix-bug`.\n\nI also updated the changelog, the project status (this story is marked done), the decision log (including a lesson about money math) and the team ledger."
+}

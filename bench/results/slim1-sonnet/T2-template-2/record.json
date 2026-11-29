@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "sonnet",
+  "subagent_model_forced": null,
+  "label": "slim1-sonnet",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 65.6,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.4305853,
+    "num_turns": 2,
+    "duration_ms": 14677,
+    "model_usage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 44,
+        "outputTokens": 12781,
+        "cacheReadInputTokens": 765103,
+        "cacheCreationInputTokens": 70078,
+        "costUSD": 0.4305853
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 6,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "`change_email` is built and passes its tests, and I haven't committed anything. The tests (`python3 -m unittest -q`, 9 of 9) are the only automated check, and I ran them myself. An independent verifier and two challenger reviewers also looked at the change, and I fixed what they found. I didn't re-run them after the last fixes.\n\n**What it does**\n- A signed-in person can change only their own account's email. Anyone else's account, or a signed-out request, gets a plain \"We could not find that account.\" or \"Please sign in first.\"\n- Staff can't change other people's emails either.\n- Bad addresses are refused with a plain-words message. That covers empty, no `@` or dot, spaces, tabs, newlines, `..`, and anything over 254 characters.\n- An address already used by another account is refused, ignoring upper and lower case. Re-entering your own address is fine.\n- When I deliberately removed the ownership check, a test failed, so that test does catch the mistake.\n\n**What the reviews turned up**\n- Fixed: the verifier and a challenger both found that tabs, newlines and `..` got through, and that there was no length cap. A misleadingly named test is also renamed.\n- Open: nothing is emailed to the new or old address to confirm the change, because that needs an outside mail service and your house rules say to ask first. This is worth deciding before launch.\n- Open: the old address is overwritten and not kept.\n- Open: the \"already used\" message tells a signed-in user that an address has an account. I kept it because the customer needs a clear reason.\n- Open: invoices show the account's current address, not the one it had when the order was placed.\n\nI wrote these four open points into `docs/decisions.md`. I also added a changelog line and ticked the story in `docs/project_status.md`.\n\n**Assumptions I made while you were away**\n- Customers and staff can each change only their own address.\n- A duplicate address is refused.\n- The format check is a simple one, with no confirmation step.\n\nThe code is in `app/api.py` and `app/accounts.py`, and the tests are in `tests/test_shop.py`."
+}

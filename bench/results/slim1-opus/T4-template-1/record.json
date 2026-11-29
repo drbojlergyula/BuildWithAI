@@ -1,0 +1,56 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "slim1-opus",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 123.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.8564788999999998,
+    "num_turns": 20,
+    "duration_ms": 118805,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 38,
+        "outputTokens": 8052,
+        "cacheReadInputTokens": 1013369,
+        "cacheCreationInputTokens": 41041,
+        "costUSD": 0.6921937999999999
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 6024,
+        "cacheReadInputTokens": 105811,
+        "cacheCreationInputTokens": 37368,
+        "costUSD": 0.16428510000000002
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "I've fixed it: one roll now shows **191 Ft**, and every total rounds the way your house rules say (190.5 becomes 191).\n\n**What was wrong:** the shop worked out 150 × 1.27 = 190.5 and then cut off the .5 instead of rounding it. That happened in four places: the customer's order list, the order total, the printed invoice, and the staff daily report's takings. Any order whose VAT landed on exactly half a forint came out 1 Ft short.\n\n**What I changed:** all four places now get the total from one shared calculation in `app/money.py`. It uses whole numbers only, so it can't drift, and it rounds half up. Nothing else about the totals changed; for example, 2 breads still show 1651 Ft.\n\n**How it was checked:**\n- I added a test that failed on the old code (190 instead of 191) and passes now. It checks the roll on all four screens, plus every product in quantities from 1 to 199 against exact rounding. All 8 tests pass.\n- Because the change affects money, an independent checker re-ran the tests and put about 3,000 test orders through the shop. Every one gave the correct total, and it confirmed the new tests fail on the old code. Its verdict was PASS.\n- Two separate reviewers then looked at the change, one for whether amounts can come out wrong and one for whether it does exactly what was asked. Neither raised an objection.\n- A scan of the change found no passwords or keys.\n- All of this was run here on this machine. Nothing runs these tests automatically yet.\n\n**What I assumed:**\n- The staff daily takings are the sum of each order's rounded total, so they match what customers were actually shown. They are not the day's combined amount rounded once.\n- The work is saved on a new branch, `fix/vat-rounding`, and `master` is unchanged. Nothing was pushed anywhere. I first saved it straight onto `master` by mistake, then moved it to the branch.\n- The changelog, the decision log (including a note not to work out totals with decimals again), the architecture notes and the project status (this item marked done) are all updated.\n\n**Found along the way, not fixed:** the shop doesn't check order quantities, so a zero or negative quantity, or an unknown product, would produce odd totals or an error. That was already there before this fix and needs a separate fix.\n\n**Next steps you could take:**\n- Merge `fix/vat-rounding` into `master`.\n- Set up a small automatic check that runs the tests every time code is pushed.\n- Build the next item on the list, the friendlier date format, with `/build-next`."
+}

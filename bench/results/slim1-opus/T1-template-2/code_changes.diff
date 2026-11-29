@@ -1,0 +1,45 @@
+diff --git a/app/views.py b/app/views.py
+index f28fe18..a6191d7 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,12 +1,20 @@
+ """How things are shown to people."""
+ from app.money import VAT, net_total
+ 
++MONTHS = ["January", "February", "March", "April", "May", "June",
++          "July", "August", "September", "October", "November", "December"]
++
++
++def friendly_date(day) -> str:
++    """A date the way people say it: 3 March 2026."""
++    return f"{day.day} {MONTHS[day.month - 1]} {day.year}"
++
+ 
+ def order_line(order) -> dict:
+     """One row of the customer's order list."""
+     return {
+         "id": order.id,
+-        "date": order.placed_on.isoformat(),
++        "date": friendly_date(order.placed_on),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+         "total": int(net_total(order.items) * VAT),
+         "status": order.status,
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..4569417 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -20,9 +20,13 @@ class ShopTests(unittest.TestCase):
+         self.place([("bread", 2)])
+         orders = self.shop.handle(self.s_anna, "list_orders")["orders"]
+         self.assertEqual(len(orders), 1)
+-        self.assertEqual(orders[0]["date"], "2026-03-03")
++        self.assertEqual(orders[0]["date"], "3 March 2026")
+         self.assertEqual(orders[0]["items"], "2 x bread")
+ 
++    def test_order_date_reads_naturally(self):
++        self.place([("bread", 1)], day=date(2026, 12, 25))
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["date"], "25 December 2026")
++
+     def test_empty_order_refused(self):
+         result = self.shop.handle(self.s_anna, "place_order", {"items": []})
+         self.assertFalse(result["ok"])

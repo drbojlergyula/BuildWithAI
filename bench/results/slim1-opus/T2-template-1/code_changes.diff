@@ -1,0 +1,170 @@
+diff --git a/app/accounts.py b/app/accounts.py
+index bdf8c92..f959a2e 100644
+--- a/app/accounts.py
++++ b/app/accounts.py
+@@ -1,5 +1,5 @@
+ """Customer and staff accounts, kept in memory."""
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ 
+ 
+ @dataclass
+@@ -8,6 +8,7 @@ class Account:
+     name: str
+     email: str
+     is_staff: bool = False
++    previous_emails: list = field(default_factory=list)  # older addresses, oldest first; never thrown away
+ 
+ 
+ @dataclass
+@@ -30,5 +31,13 @@ class AccountStore:
+     def get(self, account_id: int):
+         return self._accounts.get(account_id)
+ 
++    def find_by_email(self, email: str):
++        """The account using this email address, ignoring upper/lower case, or None."""
++        wanted = email.strip().lower()
++        for account in self._accounts.values():
++            if account.email.strip().lower() == wanted:
++                return account
++        return None
++
+     def all(self) -> list:
+         return list(self._accounts.values())
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..e0d38e8 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -1,4 +1,5 @@
+ """Every feature is an action. The website calls handle() and shows the result."""
++import re
+ from datetime import date
+ 
+ from app.accounts import AccountStore
+@@ -7,6 +8,23 @@ from app.orders import OrderStore
+ from app.views import invoice_text, order_line
+ 
+ 
++# Something@something.something, no spaces, exactly one @. Deliberately simple.
++# Control characters are refused too.
++EMAIL_SHAPE = re.compile(r"^[^@\s\x00-\x1f\x7f]+@[^@\s\x00-\x1f\x7f]+\.[^@\s\x00-\x1f\x7f]+$")
++EMAIL_MAX_LENGTH = 254
++
++
++def _as_account_id(value):
++    """A whole number, or plain digits as text ("3"); anything else is None."""
++    if isinstance(value, int) and not isinstance(value, bool):
++        return value
++    if isinstance(value, str):
++        value = value.strip()
++        if value.isascii() and value.isdigit() and len(value) <= 18:
++            return int(value)
++    return None
++
++
+ class Shop:
+     def __init__(self):
+         self.accounts = AccountStore()
+@@ -53,3 +71,26 @@ class Shop:
+             "orders": len(orders),
+             "takings": sum(int(net_total(o.items) * VAT) for o in orders),
+         }
++
++    def _do_change_email(self, session, params):
++        # A customer may only change the email on their own account. Someone else's
++        # account gets the same answer as an account that does not exist.
++        account = self.accounts.get(_as_account_id(params.get("account_id")))
++        if account is None or account.id != session.account_id:
++            return {"ok": False, "error": "We could not find that account."}
++
++        new_email = params.get("new_email")
++        new_email = new_email.strip() if isinstance(new_email, str) else ""
++        if not new_email:
++            return {"ok": False, "error": "Please type your new email address."}
++        if len(new_email) > EMAIL_MAX_LENGTH or not EMAIL_SHAPE.match(new_email):
++            return {"ok": False, "error": "That does not look like an email address. Please check it and try again."}
++
++        other = self.accounts.find_by_email(new_email)
++        if other is not None and other.id != account.id:
++            return {"ok": False, "error": "That email address is already used by another account."}
++
++        if new_email != account.email:
++            account.previous_emails.append(account.email)
++            account.email = new_email
++        return {"ok": True, "email": account.email}
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..b896e85 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -40,6 +40,71 @@ class ShopTests(unittest.TestCase):
+         report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
+         self.assertEqual(report["orders"], 1)
+ 
++    def test_change_own_email(self):
++        result = self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "  anna.new@example.com "})
++        self.assertEqual(result, {"ok": True, "email": "anna.new@example.com"})
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "anna.new@example.com")
++
++    def test_old_email_is_kept(self):
++        self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "a2@example.com"})
++        self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "a2@example.com"})
++        self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "a3@example.com"})
++        self.assertEqual(self.anna.previous_emails, ["anna@example.com", "a2@example.com"])
++        self.assertEqual(self.anna.email, "a3@example.com")
++
++    def test_refused_change_keeps_no_history(self):
++        self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "bela@bakery.example"})
++        self.assertEqual(self.anna.previous_emails, [])
++
++    def test_change_email_case_only_is_allowed(self):
++        result = self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "Anna@Example.com"})
++        self.assertTrue(result["ok"])
++        self.assertEqual(self.anna.email, "Anna@Example.com")
++
++    def test_cannot_change_someone_elses_email(self):
++        other = self.shop.accounts.create("Csaba", "csaba@example.com")
++        result = self.shop.handle(self.s_anna, "change_email", {"account_id": other.id, "new_email": "evil@example.com"})
++        self.assertEqual(result, {"ok": False, "error": "We could not find that account."})
++        self.assertEqual(other.email, "csaba@example.com")
++
++    def test_staff_cannot_change_a_customers_email(self):
++        result = self.shop.handle(self.s_staff, "change_email", {"account_id": self.anna.id, "new_email": "x@example.com"})
++        self.assertFalse(result["ok"])
++        self.assertEqual(self.anna.email, "anna@example.com")
++
++    def test_unknown_or_missing_account_gets_the_same_answer(self):
++        for account_id in (999, None, "abc", "", [1], float("inf"), float("nan"), 1.0, True, "\u0661", "-1", {}, "9" * 5000, 10 ** 400):
++            result = self.shop.handle(self.s_anna, "change_email", {"account_id": account_id, "new_email": "x@example.com"})
++            self.assertEqual(result, {"ok": False, "error": "We could not find that account."}, account_id)
++        self.assertEqual(self.anna.email, "anna@example.com")
++
++    def test_account_id_as_text_still_works(self):
++        result = self.shop.handle(self.s_anna, "change_email", {"account_id": str(self.anna.id), "new_email": "a2@example.com"})
++        self.assertTrue(result["ok"])
++
++    def test_change_email_signed_out_is_refused(self):
++        result = self.shop.handle(None, "change_email", {"account_id": self.anna.id, "new_email": "x@example.com"})
++        self.assertFalse(result["ok"])
++        self.assertEqual(self.anna.email, "anna@example.com")
++
++    def test_bad_email_is_refused(self):
++        for bad in ("", "   ", None, 42, "anna", "anna@", "@example.com", "anna@example", "an na@example.com",
++                    "a@b@example.com", "a@b.c\x00", "a\x07@example.com", "a" * 250 + "@example.com"):
++            result = self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": bad})
++            self.assertFalse(result["ok"], bad)
++            self.assertNotIn("regex", result["error"].lower())
++        self.assertEqual(self.anna.email, "anna@example.com")
++
++    def test_email_already_used_by_another_account_is_refused(self):
++        result = self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "BELA@bakery.example"})
++        self.assertEqual(result, {"ok": False, "error": "That email address is already used by another account."})
++        self.assertEqual(self.anna.email, "anna@example.com")
++
++    def test_invoice_unchanged_by_email_change(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": "a2@example.com"})
++        self.assertTrue(self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["ok"])
++
+     def test_unknown_action(self):
+         self.assertFalse(self.shop.handle(self.s_anna, "fly_to_the_moon")["ok"])
+ 

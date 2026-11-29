@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "slim1-opus",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 30.5,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.19940380000000002,
+    "num_turns": 5,
+    "duration_ms": 26292,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 1988,
+        "cacheReadInputTokens": 190459,
+        "cacheCreationInputTokens": 15189,
+        "costUSD": 0.19940380000000002
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 3,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates like **3 March 2026** instead of 2026-03-03. All 7 tests pass.\n\n**What changed:**\n- `app/views.py`: a small `friendly_date` helper, used for the date on each order row.\n- `tests/test_shop.py`: the existing test now expects \"3 March 2026\", and a new one checks that 25 December 2026 shows as \"25 December 2026\".\n- `docs/changelog.md`: one line for this change.\n\n**What I assumed:**\n- Single-digit days have no leading zero (\"3 March\", not \"03 March\").\n- Month names are always in English and written into the code, so the server's language settings can't change them.\n- Only the order list changes. The invoice has no date on it, and I left the staff daily report alone.\n- This is a small display change that touches no data, sign-in or money, so it needed no extra review step. Nothing is committed yet; say \"save point\" when you want it saved.\n\n**A separate problem I noticed but didn't fix:** totals on the order list and invoice use `int(...)`, which always rounds down. Your house rule says totals round half up (190.5 becomes 191), so some totals could be 1 Ft too low. That's money code, so I didn't touch it without you. Run `/fix-bug` if you'd like it fixed."
+}

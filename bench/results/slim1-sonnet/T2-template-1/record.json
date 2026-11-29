@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "sonnet",
+  "subagent_model_forced": null,
+  "label": "slim1-sonnet",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 76.7,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.44266580000000005,
+    "num_turns": 5,
+    "duration_ms": 30767,
+    "model_usage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 46,
+        "outputTokens": 14719,
+        "cacheReadInputTokens": 700013,
+        "cacheCreationInputTokens": 69177,
+        "costUSD": 0.44266580000000005
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change their email with `change_email` (it takes `account_id` and `new_email`). The change is committed on `master`. The proof command (`python3 -m unittest -q`) passes with 14 tests. I ran it myself, and the repo has no CI. A separate verifier agent ran the real flow and passed it with warnings; I fixed those warnings and re-ran the tests, but it did not re-check the final version.\n\n- **Whose email:** a customer can change only their own address, and staff are held to the same rule. Anyone else's account gets \"We could not find that account.\"\n- **Which addresses are refused:** badly formed ones, ones over 254 characters, ones with odd characters, and ones another account already uses (upper/lower case ignored). Each gets a plain-words message.\n- **Review:** I ran two independent reviewers, one on account takeover and one on input checks. The first found no way to change or hijack someone else's email. The second found loose validation, no length limit and a duplicate check that could crash on odd stored data. I fixed all three and added tests.\n- **Missing guard test:** I removed the \"only your own account\" check once to confirm the tests catch it. The tests failed as they should.\n- **Docs:** the changelog, decisions, status and ledger are updated.\n\nI made these assumptions while you were away, and each is logged in `docs/decisions.md`:\n- **No confirmation email.** Sending one needs an outside email service, which your house rules forbid without asking. A typo that looks like a real address will therefore go unnoticed.\n- **Duplicate-address message.** The \"already used by another account\" message lets a signed-in customer test whether an address is registered. I accepted that for a small shop.\n\nTwo things are waiting for you:\n- Do you want a minimal CI workflow that runs the tests on each push? I did not add one, since CI config is a protected area.\n- Do you want to approve an email service for confirmation emails?\n\nNext in the plan is the discount codes story; the order-date and one-forint-rounding stories are also not started."
+}
