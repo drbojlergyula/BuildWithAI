@@ -34,6 +34,7 @@ The core says so in one line: a request to build, fix or add something, in whate
 | Team starts on risky work (mid tier, plain words) | **no** | **yes** |
 
 - 1.48× is at the limit, not comfortably under it: run by run it ranges from 1.3× to 1.7×.
+- **On Fable the limit is not met:** 1.75× and 2.95× in two runs (mean 2.35×, was 2.83×). The dearer run opened the build workflow and sent the routine change to the independent checker — the core's "use the workflows" line and its "routine: build it, check it, done" line pull in different directions there. Open: whether a routine change gets the independent checker at all.
 - The cost of risky work did not move — it is the checker and the reviewers, not the text.
 - A hire request with the team rule no longer loaded by default still produced a card and created nothing, on both tiers (one run each).
 
