@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** November 30, 2026 (v3.5.0 — coordinated runs for multi-story features and a challenge round on load-bearing work; the standing team is seven)
+**Last Updated:** December 1, 2026 (v3.6.0 — learned skills: recipes for jobs a project repeats, bounded so they can never carry a permission or touch a check)
 **Project Start:** April 2026
 
 ---
@@ -30,7 +30,7 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ **Phase 15 — The Evidence Layer** (Sep 2026, v3.1.0): inferred engineering profile, questions only when warranted, ROUTINE / LOAD-BEARING / IRREVERSIBLE change tiers with deterministic triggers, evidence gates with provenance, protected governance class, content-is-data, fitness-for-intended-use go-live with the ceiling flag; executable canonical cases; kill criterion recorded
 - ✅ **Phase 14 — The Portfolio Brain** (Aug 2026, v3.0.0): portfolio mode (`projects/<name>/` self-contained brains, root standards + index, flat context cost), `/add-project` owner-present conversion, project-scoped nights with the multi-project rung, conservative migration (single-project repos unchanged)
 - ✅ **Phase 16 — The Governed Team** (Nov 2026, v3.3.0): cost-and-evidence ledger (`docs/ledger.md`, tokens per delegated agent, labelled a lower bound) and an owner-approved staffing plan with hire cards, cap five, dismissal built in; round table rejected on evidence — outcome of a four-track market study
-- ✅ **Phase 17 — The Fleet Loop, steps 1–2** (Nov 2026, v3.4.0–v3.5.0): field reports from projects back to the template; daytime orchestration for multi-story features and a challenge round (`challenger`, the seventh agent) on load-bearing work — round table still rejected
+- ✅ **Phase 17 — The Fleet Loop, steps 1–3** (Nov–Dec 2026, v3.4.0–v3.6.0): field reports from projects back to the template; daytime orchestration for multi-story features and a challenge round (`challenger`, the seventh agent) on load-bearing work — round table still rejected; learned skills, bounded so they can never touch a check
 - ✅ **Phase 13 — Self-Equipping Nights** (Aug 2026, v2.9.0): browser-verified UI flows via conditional `webapp-testing` hook; vendor-official trusted sources (Anthropic / OpenAI / GitHub, per assistant); capability preflight while the owner is awake; mid-night provisioning under the four-part test, smoke-tested, morning-ratified; decision-card briefings — earned by owner field evidence from real nights
 
 ---
@@ -52,7 +52,9 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ v3.2.3 merged, tagged and released (2026-11-28)
 - ✅ v3.3.0 merged, tagged and released (2026-11-29)
 - ✅ v3.4.0 merged, tagged and released (2026-11-29)
-- Merge the current branch, then tag `v3.5.0` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.5.0 merged, tagged and released (2026-11-30)
+- Merge the current branch, then tag `v3.6.0` (match the version in `.claude-plugin/plugin.json`)
+- **Watch the first twenty learned skills in real projects** — fewer than half used a second time, or one found weakening a check, and the feature goes
 - **Read the first ten real challenge rounds in the ledger** — if none produced an objection that changed the code, switch the default to `irreversible only`
 - **Turn field reports on across the owner's projects**: run `/template-update` in each, add `Field reports: send without asking` to its house rules — the fleet is the template's only real-world evidence, and until now none of it came back
 - **Use the governed team on a real project and read the ledger after ten runs** — the kill criteria in `.claude/rules/team.md` are only worth something if someone checks them

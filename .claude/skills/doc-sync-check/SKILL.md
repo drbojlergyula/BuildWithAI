@@ -46,6 +46,7 @@ Checks that all project documents are consistent with each other and up to date.
    - Every agent file in `.claude/agents/` beyond the standing team (listed in `.claude/rules/team.md`) has a card in the roster, and every card has a file — no ghost hires, no uncarded ones. More than five alive is over the cap.
    - A hire with no ledger line in the last completed phase, or whose *Let go when* condition is met: propose the dismissal (the owner decides).
    - Any hire with `memory`, `model: inherit`, or tools wider than the `builder`'s is out of bounds — flag it.
+   - **Learned skills** (`.claude/skills/learned-*`): each has a row in the ledger's *What the team has learned* table and each row has a folder. Read each one against the rule's *may never contain* list — a permission in its header, a step that skips or loosens a gate, the verifier, the challenge round, a house rule or an owner question, a secret, customer data, or outside content with no named source: propose removing it. One unused through a whole completed phase: propose removing it. More than ten alive is over the cap.
    - Ledger hygiene: a token figure with no source, or a total not labelled *delegated work only*, is a claim, not a measurement.
 
    **Template feedback** *(if `docs/template_feedback.md` exists)*

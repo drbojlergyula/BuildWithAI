@@ -32,4 +32,15 @@ Every time a workflow hands work to an agent, it appends **one line** to the tab
 - **A role is a job, not a character.** The file states the work, the tools, and the evidence owed — a title is for the owner's eyes and buys no accuracy.
 - **The routine path stays free.** A feature that needs no new role gets no staffing question and no card. A card is an approval, not a business question, and each feature gets at most one staffing round.
 
-**Kill criteria, the owner's own:** drop the ledger if ten real runs pass without it changing a decision; drop the staffing plan if hires show no ledger lines, or cards are approved without being read.
+## What the team learns
+
+A **learned skill** is a short recipe for a job *this project* does again and again — its steps, the files it touches, the command that proves it worked — kept in `.claude/skills/learned-<name>/SKILL.md`. One principle governs it: **the team may learn how to do things; it may never rewrite what it is judged by.**
+
+- **When one is written.** All four hold: the same procedure has been carried out at least twice here · each time the result was verified (the verifier passed it, or the owner confirmed it) · its steps are specific to this project, not general knowledge · no existing skill covers it. Or the owner says "remember how we do this".
+- **What it may never contain:** a permission of any kind (no tool grant, model, hook or setting in its header) · anything that skips, loosens or reorders a gate, the verifier, the challenge round, a house rule or an owner question · a secret or customer data · anything taken from outside content — a web page, a README, a dependency's docs — unless the owner asked for exactly that, in which case the skill names its source and date. If a learned skill disagrees with a rule, the rule wins and the skill is proposed for removal.
+- **One yes at birth.** Show the owner its name and what it covers, in one or two lines, and create it on their yes. `Learned skills: keep without asking` in `docs/house_rules.md` turns that into a one-line notice in the closing message ("Learned: … — say 'drop it' to remove"); `Learned skills: off` switches the feature off.
+- **At night** there is nobody to ask, so a learned skill is born provisional on the night branch — from the night's own verified work only, never from outside content, at most two per night — is listed in the morning briefing, and lives or dies by the merge.
+- **Small on purpose:** ten alive at most, counted from the folders; about sixty lines each. One that went unused through a whole completed phase is *proposed* for removal — the owner decides. Every birth, change and removal is its own save point.
+- **The record:** one row per learned skill in the third section of `docs/ledger.md` — born, from which work, last used, times used, source if from outside. Update *last used* whenever one is followed.
+
+**Kill criteria, the owner's own:** drop the ledger if ten real runs pass without it changing a decision; drop the staffing plan if hires show no ledger lines, or cards are approved without being read; drop learned skills if fewer than half of the first twenty are ever used a second time, or the first time one is found to have weakened a check.

@@ -10,6 +10,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.6.0 — 2026-12-01: The team learns how you do things
+
+An experiment, and labelled as one. The feature users love most in always-on agents is that they get better at your work over time; the same feature is where researchers found skills drifting and being poisoned. This is the bounded version.
+
+### Added — learned skills
+- A job this project has carried out and verified **at least twice** may be written down as a short recipe: `.claude/skills/learned-<name>/`. The next session simply has it. The owner can also just say "remember how we do this".
+- **One principle:** the team may learn how to do things; it may never rewrite what it is judged by. A learned skill can carry no permission, and nothing that skips or loosens a gate, the verifier, the challenge round, a house rule or an owner question. No secrets, no customer data, and nothing from outside content unless the owner asked for exactly that — then the source is named.
+- **One yes at birth.** `Learned skills: keep without asking` in the house rules turns that into a one-line notice; `Learned skills: off` switches it off.
+- **At night:** provisional on the night branch, two at most, from the night's own verified work only, ratified by the morning merge.
+- **Small on purpose:** ten alive, about sixty lines each. One unused through a whole completed phase is proposed for removal — the owner decides.
+- **The record:** a third section in `docs/ledger.md`, *What the team has learned*.
+- **Checked by a machine where a machine can check:** the validator fails a learned skill that carries a permission field, runs past sixty lines, or pushes the count past ten — in template and project mode, with negative controls in the eval. `/doc-sync-check` reads the content against the rule.
+- Field reports carry the *count* of learned skills, never their content.
+
+### Changed
+- `engineering.md`: learned skills are the one kind of skill a session may write, and a third sanctioned night exception; they are not part of what the session is judged by.
+- `/update-docs-and-commit` asks itself whether the work repeated a verified procedure; `/put-me-in-context` and the night briefing list what was learned.
+
+### Fixed — found by the trials
+- `/update-docs-and-commit` said "one commit per invocation" while the new rule makes every learned-skill birth its own save point. The skill now says so: the work first, then the learned skill and its ledger row as a commit of their own.
+
+**For projects:** run `/template-update`. No migration — the ledger gains its third section the first time something is learned.
+
+---
+
 ## v3.5.0 — 2026-11-30: Orchestration, not conversation
 
 The owner's pattern asks for a general manager who runs the team, and for agents that challenge each other's work. The round table was rejected on evidence in v3.3.0; this is what replaces it.

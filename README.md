@@ -73,6 +73,8 @@ You are the boss. The assistant you talk to is your general manager: it breaks t
 
 **Want to know what it cost?** Every job handed to a team member leaves one line in a ledger: who did it, on which model, how much AI usage the tool reported, and what proof came back. It is a floor, not a bill — it counts the team's work, not the general manager's own, and never pretends to know your invoice.
 
+**It remembers how you do things.** The second time your project does the same kind of job — adding a product type, publishing a preview — the assistant offers to write the steps down as a short recipe, so the next session simply knows them. You say yes once. A recipe can describe *how to do* a job and nothing more: it can never give the assistant new permissions, and never tell it to skip a check. Ten at most; the ones nobody uses are offered up for removal.
+
 **The template gets better because you use it.** When your project trips over a mistake in the template itself, the assistant notes it. With your yes, that note goes back to the template's makers — about the template only, never your product, your code, or your customers.
 
 **What the team deliberately does not do:** hold meetings. Agents here do not chat with each other until they agree. Studies of that pattern found that agents drift toward whatever the majority says, talk each other out of right answers, and use two to three times as much doing it. Here work goes out as a brief and comes back as a report, and disagreements come to you.
@@ -129,6 +131,7 @@ Skills answer to slash commands, their names, or plain English — whichever you
 | Build a whole feature in one go | `build-next` | "build the whole checkout feature" |
 | A risky change needs a second opinion | automatic for sign-in, data, money · agent: `challenger` | "challenge this change" |
 | You need a specialist on the team | — | "hire me someone for X" |
+| Teach the team a job it keeps repeating | — | "remember how we do this" |
 | See who is on the team and what their work cost | `put-me-in-context` · `docs/ledger.md` | "who is on the team, and what has it cost?" |
 | Save your progress (like a game) | `save-point` | "save my progress" |
 | Something went wrong — rewind | `go-back` | "go back to before X" |
@@ -192,6 +195,7 @@ Each part of the template maps to one of those agentic concepts:
 | Second opinions | Adversarial review | Risky changes are read by separate reviewers who cannot see each other. Objections need evidence; nobody votes; you settle what is left. |
 | A team you can grow | Dynamic agents, governed | Hire a specialist by approving a one-paragraph card; five at most; the ones that stop earning their place are proposed for dismissal. |
 | A record of the work | Observability | One line per delegated job: who, which model, how much usage, what proof. |
+| Recipes it writes itself | Procedural memory, bounded | A job done and verified twice can become a learned skill — with your yes, never with permissions, never touching a check. |
 | A template that learns | Feedback loop | Projects report what the template got wrong — with your yes, and never anything about your product. |
 | Save points | Safety net | Progress saves like a video game: `save-point` keeps any moment, `go-back` rewinds safely when something goes wrong. |
 | Works everywhere | Open standards | One template, every assistant: AGENTS.md and Agent Skills mean the same files work in Claude Code, Copilot, and Codex. |
@@ -241,7 +245,7 @@ BuildWithAI/
 
 Repos grow. When yours starts hosting more than one project, **`/add-project`** converts it into a **portfolio**: every project self-contained in `projects/<name>/` with its own full brain (spec, status, decisions, scorecard), and one shared root layer — your `standards.md` (the taste that travels with you) and a `portfolio_status.md` index. Sessions load the root plus the *active* project only, so context cost never grows with project count. Night shifts stay project-scoped; multi-project nights are an earned rung, like everything else. The conversion is opt-in, owner-present, and honest about the one hard part: moving code can break builds, so the build is proven green before the conversion counts as done.
 
-The plugin is versioned (currently `3.5.0`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
+The plugin is versioned (currently `3.6.0`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
 
 ### Keeping projects up to date
 
@@ -274,7 +278,7 @@ All files are pre-filled with a working example. The `start` workflow replaces t
 We would rather tell you than have you find out.
 
 - **Checked automatically on every change to this template:** that every skill, agent and rule file is present and well-formed, and that the template still validates after it becomes a real project.
-- **Checked by trial runs** (an AI following the instructions on a practice project, one run per case): the hiring cards, the cap on hires, the ledger, the reports back to the template, and the reviewers — including a planted security mistake that the tests missed and a reviewer caught.
+- **Checked by trial runs** (an AI following the instructions on a practice project, one run per case): the hiring cards, the cap on hires, the ledger, the reports back to the template, the learned recipes, and the reviewers — including a planted security mistake that the tests missed and a reviewer caught.
 - **Not yet proven:** that a product built with this template comes out better than one built by a single plain assistant. There is no head-to-head comparison yet. Several builders working at the same time is an advanced option that has not been trialled at all. And outside Claude Code, the reviewers are the same assistant wearing different hats — still useful, but less independent, and the reports say so.
 
 ## How compatibility works now

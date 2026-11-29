@@ -20,6 +20,7 @@ labels: field-report
 
 - **Ledger, delegated work only:** runs · tokens · lines with evidence
 - **Hires:** alive · dismissed
+- **Learned skills:** alive · removed · how many were used a second time (counts only — never their content)
 - **Nights:** built · rulings · accepted · branches merged
 - **Kill criteria:** did the ledger change a decision? did any hire show no ledger lines?
 
