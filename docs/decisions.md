@@ -8,6 +8,7 @@
      The entries below are this template's own history; /start and /adopt-project
      replace them with your project's decisions. -->
 
+- 2026-12-01 — REVERSED BY MEASUREMENT (further) — assumed 2026-07-19 and 2026-11-29: a run's full spend, the coordinator's included, cannot be seen from inside → measured 2026-12-01: run from the command line with no person present, the assistant reports the whole run — dollars at list price, tokens per model, subagents started (a one-word reply: $0.196 on the strongest model). True for unattended command-line runs; an interactive session's ledger still sees delegated work only. This is what makes a benchmark of the template measurable
 - 2026-12-01 — business decision — learned skills: one yes at birth is the template default (public template, beginners); `Learned skills: keep without asking` in the house rules waives it for the owner's own projects — same shape as field reports
 - 2026-12-01 — business decision — an unused learned skill is *proposed* for removal, never removed on the session's own say (owner's choice; automatic removal was proposed)
 - 2026-12-01 — business decision — a night may write learned skills: provisional on the night branch, two at most, from the night's own verified work, never from outside content, ratified by the morning merge. No extra consent step: the merge is the consent. A third sanctioned night exception, reconciled in `engineering.md` and `night-shift` in the same change. An experiment — judged by how many survive the morning

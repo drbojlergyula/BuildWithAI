@@ -53,7 +53,8 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ v3.3.0 merged, tagged and released (2026-11-29)
 - ✅ v3.4.0 merged, tagged and released (2026-11-29)
 - ✅ v3.5.0 merged, tagged and released (2026-11-30)
-- Merge the current branch, then tag `v3.6.0` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.6.0 merged, tagged and released (2026-12-01)
+- **Decide on the benchmark design** in `docs/brainstorm.md` — three decisions for the owner there, one of them a budget
 - **Watch the first twenty learned skills in real projects** — fewer than half used a second time, or one found weakening a check, and the feature goes
 - **Read the first ten real challenge rounds in the ledger** — if none produced an objection that changed the code, switch the default to `irreversible only`
 - **Turn field reports on across the owner's projects**: run `/template-update` in each, add `Field reports: send without asking` to its house rules — the fleet is the template's only real-world evidence, and until now none of it came back
