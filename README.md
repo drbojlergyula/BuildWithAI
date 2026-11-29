@@ -285,8 +285,8 @@ We would rather tell you than have you find out.
   |---|---|---|
   | Hidden tests passed (three usable tasks) | all, in every run | all, in every run |
   | Cost of an everyday change | 1× | **2.8×** |
-  | Cost of a risky change or a bug fix | 1× | **4× to 9×**, depending on the models used |
-  | Time | 1× | 2× to 10× |
+  | Cost of a risky change or a bug fix | 1× | **2.4× to 9.4×** — lowest on the mid tier, where the team never started; highest with reviewers on a strong model |
+  | Time | 1× | 1.8× to 10× |
 
   Read it plainly: on small, single-sitting tasks, a strong plain assistant already gets everything right, and the template adds cost without adding correctness. The everyday-change figure breaks our own limit (1.5×) and is the next thing we fix. One of the four tasks had to be withdrawn — it contained a real security hole, and the tests punished the runs that closed it; that was our mistake, not theirs. Two runs per cell: this is a direction, not proof.
 - **Not measured at all yet:** the thing this template is built for — a project that still makes sense in week two, across many sessions, when no single session can see everything. Every benchmark run was one sitting on a tiny codebase. Until that is measured, we do not claim the template produces a better product. What it does produce, visibly, is a record: what was decided, what was checked and by whom, and what is waiting for you.
