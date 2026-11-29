@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** November 28, 2026 (v3.2.3 — the project-mode eval no longer fails every finished project: handoff contract checked in both modes, eval tested against itself in project and portfolio mode)
+**Last Updated:** November 29, 2026 (v3.2.3 released; market study done — direction set: the governed team, cost ledger first, round table rejected; design awaits the owner in `docs/brainstorm.md`)
 **Project Start:** April 2026
 
 ---
@@ -47,7 +47,8 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ Product consolidation: BuildWithClaude deprecated; beginner on-ramp absorbed as `docs/start_here_with_claude.md`
 
 **Next (manual steps for the owner):**
-- Merge the current branch, then tag `v3.2.3` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.2.3 merged, tagged and released (2026-11-28)
+- **Decide on the governed-team design** in `docs/brainstorm.md` (cost ledger + staffing plan with hire cards) — two open questions for the owner there
 - Archive the BuildWithClaude repository on GitHub (Settings → Archive) after merging its deprecation README
 - Mark this repo as a Template repository (Settings → Template repository)
 - Record a short demo GIF for the README (fresh clone → welcome → /start → team reveal)
