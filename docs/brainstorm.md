@@ -21,6 +21,51 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
+### The governed team — cost ledger, then a staffing plan *(designed 2026-11-29; parts 1 and 2 built in v3.3.0)*
+
+**Prompted by:** the owner's standing pattern across many projects. The owner acts as chief operating officer; a chief-of-staff agent breaks the product down, hires virtual co-workers, researches the skills they need, seats them at a round table to reach consensus, and re-staffs as the project changes. The owner asked for it out of the box, and asked for it to be challenged first. A four-track market study followed (2026-11-28; full report in git: `git show ef673af:"reports/AI agent team market research.md"`).
+
+**What the evidence supports, and what it does not:**
+
+| Part of the pattern | Evidence | Verdict |
+|---|---|---|
+| Orchestrator breaks the product down | Recommended practice; `/start` and `night-shift` already do it | Keep |
+| Hiring specialists per project | Supported when selective, capped and approved by a person | Build |
+| Researching the skills a hire needs | No direct test either way | Build as a checklist, under trusted-sources |
+| Round table, talking until consensus | Controlled studies argue against it: conformity to the majority up to 85%, correct answers talked away, 2–3x the tokens; on a coding benchmark every multi-agent variant scored below one agent | **Rejected** |
+| Re-staffing: letting a role go | Supported — removal matters more than hiring | Build |
+| Job titles and personas | No accuracy gain | Presentation only |
+| Model changes with task complexity | Measured savings about 12–14%, not half; a mid-task switch throws away the cached conversation | Narrow form only |
+
+**What already exists (so this is a promotion, not an invention):** `night-shift` step 3.6 drafts a bounded specialist under a four-question test, capped at two per night, ratified by the morning merge. `/start` Phase 6 lets the owner create a skill or agent for a repeating task. The 2026-08-01 decision already says the five-agents principle governs the *shipped* roster, not a project's own team. Nothing here changes the shipped six.
+
+**Part 1 — the cost-and-evidence ledger (build first).** Every delegated piece of work gets one line in `docs/ledger.md`: date · agent · model tier · tokens · duration · what it was for · the evidence it produced, with provenance (`CI` / `agent-local` / `claimed`). Briefings lead with the totals.
+- *Measured before designing (2026-11-28, this repo, one Claude Code cloud session):* the orchestrating session **does** receive a usage figure for each subagent it starts. Five research agents reported 833,400 tokens, 120 tool calls, and 141–312 seconds each.
+- *What it cannot see:* dollars, the split between cached and fresh tokens, and the orchestrating session's own spend — which outside tests put at most of the bill. So the ledger reports **tokens per delegated agent, labelled as a lower bound on the run**, never a cost in money. Codex and Copilot were not measured; there the column may read `not reported`.
+- *Still to measure before building:* whether the same figures arrive for foreground subagents and in a local (non-cloud) session.
+
+**Part 2 — the staffing plan with hire cards.** A chief-of-staff pass inside `/start` and `/new-feature` (no new agent: it is a step, played by the session) reads the plan and proposes hires and dismissals. Each proposal is a card:
+
+> **Role:** what gap it fills, in one line · **Why not an existing agent:** … · **Tools:** no wider than the `builder`'s · **Model tier:** with the reason · **Expected use:** which stories · **Must produce:** the evidence that proves it earned its place · **Let go when:** the stated condition
+
+- The owner approves each card, awake — a hire adds a file to the governance class. The chief of staff proposes; it never appoints.
+- Cap: five project-specific agents alive at once — the owner's choice (2026-11-29) over a proposed three; the night cap of two drafted per night stays. A sixth hire needs a dismissal first.
+- A hire is never a verifier or a judge, has no `memory`, and edits nothing that exists — the night's specialist test, unchanged.
+- Dismissal is part of the same pass: an agent with no ledger line in the last phase is proposed for removal.
+- "Researching the skills they need" follows `.claude/rules/trusted-sources.md` exactly as today: vendor-official sources only, smoke-tested.
+
+**Part 3 — model tier by risk, escalation by failed gate.** The tier is chosen *before* the work starts, from the change tier the template already computes. It rises only on an outside signal — a failed proof command, a verifier rejection, an attempt cap — and by starting a fresh, stronger agent with the failed attempt in its packet. Never mid-session; never on the agent's own opinion of the difficulty; the verifier never runs below the builder. Every shipped and drafted agent names its model.
+
+**Deferred — the challenge panel.** The supported form of "they challenge each other": two or three reviewers who never see each other's answers, one decider, dissent recorded word for word, only on LOAD-BEARING or IRREVERSIBLE decisions. Inferred from the studies, not tested. Not before the ledger can show what one costs.
+
+**Deferred — a public benchmark** of the template against a plain single agent on the same tasks, cost and result both. The template has no outcome numbers of its own; until it does, every claim that it produces better products is unproven.
+
+**Kill criteria, set now:** the ledger is dropped if, after ten real runs, nobody has changed a decision because of it. The staffing plan is dropped if hired agents show no ledger lines, or if owners approve every card without reading (the approval has become a ritual).
+
+**Answered by the owner (2026-11-29):** cap five; ledger in the repo with totals leading every briefing; build parts 1 and 2 together.
+
+**Decision:** *parts 1 and 2 built in v3.3.0 — the normative text is `.claude/rules/team.md`. Part 3 (tier by risk, escalation by failed gate), the challenge panel and the benchmark stay here, not built. Still unmeasured: whether per-agent usage figures arrive in a local session and in Codex or Copilot.*
+
 ### Competitive-research harvest *(deep market scan, parked 2026-08-23)*
 
 Full landscape reviewed (Spec Kit, BMAD v6, Agent OS, Kiro, Cline Memory Bank, Taskmaster, Ralph loops, claude-flow). Positioning confirmed: nobody combines non-technical persona + earned autonomy + cross-assistant single definition. Five refinements worth keeping, none urgent:
@@ -43,7 +88,9 @@ Full landscape reviewed (Spec Kit, BMAD v6, Agent OS, Kiro, Cline Memory Bank, T
 
 **What the article gets wrong, and the template must not copy:** majority voting across *correct / current / source real* is unsound — they are conjunctive requirements, not three opinions (a wrong claim with a fresh, real source wins 2–1); deduplicating by source URL discards distinct claims from one page; a failed lookup leaves a claim unverified, never refuted; and topology buys width, not judgment — a fleet does not remove a single point of failure, it moves it to the synthesizer. The first three are now rules in `research-analyst`, independent of any parallelism.
 
-**Decision:** *(deferred — a proposed pilot is not a measured improvement; run it only on a real question, and record the numbers here before anyone calls it faster or better)*
+**First real workload, recorded (2026-11-28):** the market study above ran four research agents in parallel plus one report writer — through the assistant vendor's own research workflow, not the template's `research-analyst`. Measured: 667,268 tokens for the four researchers and 166,132 for the writer; the four took 219–312 seconds each, so about 5 minutes side by side against about 17 minutes one after another. *Not measured:* quality against a single agent — no baseline was run. Every researcher handed back a list of claims it could not verify, which is the fan-in honesty this entry asked for. So: faster is measured, better is not.
+
+**Decision:** *(still deferred as a template feature — one run shows the speed, nothing shows the quality; the vendor workflow already does the fan-out, so the template would be wrapping a native feature)*
 
 ### `/verification-record` — a shareable audit trail *(parked 2026-09-03, one strong data point)*
 

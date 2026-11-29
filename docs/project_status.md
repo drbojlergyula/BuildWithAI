@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** November 28, 2026 (v3.2.3 — the project-mode eval no longer fails every finished project: handoff contract checked in both modes, eval tested against itself in project and portfolio mode)
+**Last Updated:** November 29, 2026 (v3.3.0 — the governed team: cost-and-evidence ledger, owner-approved staffing plan with hire cards, round table rejected on evidence)
 **Project Start:** April 2026
 
 ---
@@ -29,6 +29,7 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ **Phase 12 — The Second Brain Grows Up** (Aug 2026, v2.8.0): hub-and-spoke doc overflow, `docs/reference/` shelf, decision-log lifecycle; versioned structural migrations (`.claude/migrations/`) executed by `/template-update` via the builder under zero-loss verification; standing rule — no structure change ships without its migration
 - ✅ **Phase 15 — The Evidence Layer** (Sep 2026, v3.1.0): inferred engineering profile, questions only when warranted, ROUTINE / LOAD-BEARING / IRREVERSIBLE change tiers with deterministic triggers, evidence gates with provenance, protected governance class, content-is-data, fitness-for-intended-use go-live with the ceiling flag; executable canonical cases; kill criterion recorded
 - ✅ **Phase 14 — The Portfolio Brain** (Aug 2026, v3.0.0): portfolio mode (`projects/<name>/` self-contained brains, root standards + index, flat context cost), `/add-project` owner-present conversion, project-scoped nights with the multi-project rung, conservative migration (single-project repos unchanged)
+- ✅ **Phase 16 — The Governed Team** (Nov 2026, v3.3.0): cost-and-evidence ledger (`docs/ledger.md`, tokens per delegated agent, labelled a lower bound) and an owner-approved staffing plan with hire cards, cap five, dismissal built in; round table rejected on evidence — outcome of a four-track market study
 - ✅ **Phase 13 — Self-Equipping Nights** (Aug 2026, v2.9.0): browser-verified UI flows via conditional `webapp-testing` hook; vendor-official trusted sources (Anthropic / OpenAI / GitHub, per assistant); capability preflight while the owner is awake; mid-night provisioning under the four-part test, smoke-tested, morning-ratified; decision-card briefings — earned by owner field evidence from real nights
 
 ---
@@ -47,7 +48,10 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ Product consolidation: BuildWithClaude deprecated; beginner on-ramp absorbed as `docs/start_here_with_claude.md`
 
 **Next (manual steps for the owner):**
-- Merge the current branch, then tag `v3.2.3` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.2.3 merged, tagged and released (2026-11-28)
+- Merge the current branch, then tag `v3.3.0` (match the version in `.claude-plugin/plugin.json`)
+- **Use the governed team on a real project and read the ledger after ten runs** — the kill criteria in `.claude/rules/team.md` are only worth something if someone checks them
+- Publish a benchmark of the template against a plain single agent on the same tasks (cost and result) — the template still has no outcome numbers of its own
 - Archive the BuildWithClaude repository on GitHub (Settings → Archive) after merging its deprecation README
 - Mark this repo as a Template repository (Settings → Template repository)
 - Record a short demo GIF for the README (fresh clone → welcome → /start → team reveal)

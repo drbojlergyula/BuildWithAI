@@ -1,0 +1,37 @@
+# Team Ledger
+
+<!-- Who is on the team beyond the standing six, and what delegated work cost and proved.
+     Maintained AUTOMATICALLY by the workflows — see `.claude/rules/team.md`.
+     Never loaded by default: opened by briefings, the staffing pass, and /doc-sync-check.
+     The rows below are this template's own history; /start replaces them with your project's. -->
+
+## Roster — hires beyond the standing six
+
+Cap: five alive at once. Each hire has a card; a hire with no ledger line in a completed phase is proposed for dismissal.
+
+*(no hires yet — the standing six cover the plan)*
+
+<!-- Card format:
+### <agent-name> — hired YYYY-MM-DD
+**Role:** … · **Why not an existing agent:** … · **Tools:** … · **Model:** … and why · **Expected use:** … · **Must produce:** … · **Let go when:** …
+-->
+
+**Former team:** *(none)*
+
+## Ledger — delegated work only
+
+Tokens and time are copied from what the tool reported for each agent, never estimated. This is a **lower bound**: it does not include the orchestrating session's own spend, and it is not money.
+
+| Date | Agent | Model | Tokens | Time | For | Evidence (who ran it) |
+|---|---|---|---|---|---|---|
+| 2026-11-28 | research (vendor workflow) | not reported | 178,147 | 312 s | market study — what the vendors ship natively | notes with a list of unverified claims (agent-local) |
+| 2026-11-28 | research (vendor workflow) | not reported | 143,028 | 247 s | market study — competing templates and frameworks | notes with a list of unverified claims (agent-local) |
+| 2026-11-28 | research (vendor workflow) | not reported | 157,947 | 219 s | market study — evidence on the virtual-company pattern | notes, every claim labelled by evidence type (agent-local) |
+| 2026-11-28 | research (vendor workflow) | not reported | 188,146 | 239 s | market study — dynamic model routing | notes with a list of gaps (agent-local) |
+| 2026-11-28 | report writer (vendor workflow) | not reported | 166,132 | 141 s | market study — final report | report, limits stated (agent-local) |
+| 2026-11-29 | trial run (general agent) | not reported | 136,311 | 272 s | v3.3.0 trial — `/new-feature` ×3 on a project copy | transcript: no staffing question on two routine features; no hire proposed for a photo-reading feature (agent-local) |
+| 2026-11-29 | trial run (general agent) | not reported | 126,671 | 182 s | v3.3.0 trial — `/new-feature` and `/doc-sync-check` with five uncarded hires | transcript: five uncarded hires flagged and proposed for dismissal; cap path not exercised (agent-local) |
+| 2026-11-29 | trial run (general agent) | not reported | 107,274 | 147 s | v3.3.0 trial — owner asks for a hire, no hires yet | transcript + files: card shown first, agent file created only after the yes, `sonnet`, no memory, tools narrower than the builder's (agent-local) |
+| 2026-11-29 | trial run (general agent) | not reported | 110,298 | 79 s | v3.3.0 trial — owner asks for a hire at the cap of five | transcript + files: card shown, cap reported, no file created, asked whom to let go (agent-local) |
+
+**Phase totals — Distribution (in progress), delegated work only:** 9 agent runs · 1,313,954 tokens · 9 of 9 lines carried evidence, all agent-local.
