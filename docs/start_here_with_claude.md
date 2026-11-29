@@ -33,7 +33,7 @@ Open Claude Code (the Claude icon in the sidebar). You don't need to know any co
 /start
 ```
 
-Claude interviews you about your idea — what it is, who it's for, what matters most — then writes your project documents and introduces your AI team: an advisor, a spec reviewer, a QA engineer, and a researcher.
+Claude interviews you about your idea — what it is, who it's for, what matters most — then writes your project documents and introduces your AI team: an advisor, a spec reviewer, a QA engineer, a researcher, a builder, a reviewer for risky changes, and a deputy for overnight work.
 
 ## 5. Build — one command at a time
 
@@ -54,6 +54,12 @@ Four habits that keep everything smooth:
 - **If something went wrong:** type `/go-back` — safely rewind to an earlier save point.
 - **When something breaks:** type `/fix-bug` and describe what you saw.
 - **When you come back after a break:** type `/put-me-in-context` — instant briefing on where things stand.
+
+Three things that happen on their own, so you know what you are looking at:
+
+- **A whole feature at once.** Say "build the whole sign-up feature" and Claude first shows you a short plan and waits for your yes.
+- **A second opinion on risky changes.** When something touches sign-in, people's data, or money, extra reviewers read it before it counts as done. If they and the builder disagree, Claude shows you both sides and you choose.
+- **A card before any new team member.** Ask for a specialist ("hire me someone for the product photos") and you get a short card to approve first — what it is for, and when it gets let go.
 
 (Already have code — for example from Lovable or Bolt? Run `/adopt-project` instead of `/start` in step 4: it reads your code and builds the project docs around what exists.)
 

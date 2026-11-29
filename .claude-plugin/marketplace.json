@@ -5,13 +5,13 @@
     "url": "https://github.com/drbojlergyula"
   },
   "metadata": {
-    "description": "BuildWithAI marketplace — install the AI team (advisor, spec reviewer, build verifier, research analyst, owner-proxy) and guided project workflows into any project."
+    "description": "BuildWithAI marketplace — install the AI team (advisor, spec reviewer, QA verifier, researcher, builder, challenger, overnight deputy) and guided project workflows into any project."
   },
   "plugins": [
     {
       "name": "buildwithai-team",
       "source": "./",
-      "description": "An AI team for any project: project advisor with memory, spec reviewer, independent build verifier, web research analyst, and an owner-proxy deputy for autonomous night-shift runs — plus guided workflows from setup (or adopting existing code) through verified feature builds to go-live, with founder-friendly save points.",
+      "description": "An AI team for any project: an advisor with memory, a spec reviewer, an independent QA verifier, a web researcher, a builder, a reviewer who challenges risky changes, and a deputy for overnight runs — plus guided workflows from setup (or adopting existing code) through verified builds to go-live. Grow the team by approving a card, see what the team's work cost, and save progress like a game.",
       "category": "productivity",
       "tags": [
         "project-management",

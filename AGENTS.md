@@ -18,7 +18,7 @@ These documents are the project's long-term memory. Prefer updating them over le
 | `docs/architecture.md` | System design, data flow, component breakdown, file structure |
 | `docs/house_rules.md` | The owner's non-negotiables — re-read before adding costs, dependencies, or touching anything sensitive |
 | `docs/decisions.md` | One-line decision log — appended automatically by the workflows whenever a decision is made |
-| `docs/ledger.md` | The team beyond the standing six (each hire with a card) and what delegated work cost and proved — maintained by the workflows; opened on demand, never loaded by default |
+| `docs/ledger.md` | The team beyond the standing agents (each hire with a card) and what delegated work cost and proved — maintained by the workflows; opened on demand, never loaded by default |
 | `docs/template_feedback.md` | What this project learned about the *template* — one line per defect or workaround, sent upstream as a field report on the owner's yes; created on first use |
 | `docs/brainstorm.md` | Scratchpad for ideas before they are ready for the spec |
 | `docs/project_status.md` | Current progress, active phase, upcoming milestones |
@@ -29,7 +29,9 @@ The spec and architecture are the source of truth. After meaningful work: update
 
 **Engineering by risk** (`.claude/rules/engineering.md`): every project carries a plain-English Engineering Profile in its spec, inferred — never asked as a questionnaire. Each change is tiered — ROUTINE (build and verify, nothing added), LOAD-BEARING (evidence gates: tests, secret scan, lockfile, dependency audit, migration rehearsal), IRREVERSIBLE (owner approval) — with deterministic path triggers as the floor. Agents make claims; gates produce evidence; every evidence line says who ran it. Business questions are asked only when risky *and* not inferable *and* decisive, at feature entry, once. Go-live judges *fitness for intended use* and says plainly when a product is above what the template can honestly certify.
 
-**The governed team** (`.claude/rules/team.md`): the six agents below are the standing team; a project may hire beyond them, but only by card — role, tools, model, the evidence owed, and the condition for letting it go — proposed by the session acting as chief of staff, approved by the owner, capped at five alive. Every delegated piece of work leaves one ledger line: agent, model, the tokens the tool reported, the evidence produced. Hires do not confer or vote; they take packets and return reports. A role that stops earning its place is proposed for dismissal.
+**The governed team** (`.claude/rules/team.md`): the agents in the table below are the standing team; a project may hire beyond them, but only by card — role, tools, model, the evidence owed, and the condition for letting it go — proposed by the session acting as chief of staff, approved by the owner, capped at five alive. Every delegated piece of work leaves one ledger line: agent, model, the tokens the tool reported, the evidence produced. Hires do not confer or vote; they take packets and return reports. A role that stops earning its place is proposed for dismissal.
+
+**Orchestration, not conversation** (`.claude/skills/build-next/orchestration.md`, opened on demand): a feature of several stories is built as a coordinated run — the session plans, hands one packet at a time to a builder, reconciles each report, and has it verified. Every LOAD-BEARING or IRREVERSIBLE change then meets a **challenge round**: two or three `challenger` reviewers with different lenses who never see each other; objections are merged by claim, never by count; the builder answers once; one decider rules on what is left. Agents do not message each other and do not vote. A single ROUTINE story is untouched by all of this.
 
 **Portfolio mode** (repos hosting many projects — marker: a root `portfolio_status.md`): every project is self-contained in `projects/<name>/` with its own full docs brain; the root holds only the shared layer — `standards.md` (the owner's universal taste, traveling between projects) and `portfolio_status.md` (the index). **Loading rule:** sessions always load the root layer plus the *active* project's brain, never the other projects — context cost does not grow with project count. **Active-project protocol:** infer from the task and working directory, confirm once in the first reply; switching is just saying so. Without the root marker, everything behaves as the classic single-project template. **Path resolution:** in portfolio mode, every `docs/...` path in skills and agents means the *active project's* docs (`projects/<name>/docs/...`); the only root-level docs are `standards.md` and `portfolio_status.md`. The `.claude/` toolkit is shared by all projects — one team, many brains.
 
@@ -41,7 +43,7 @@ Reusable workflows live in `.claude/skills/<name>/SKILL.md` in the [Agent Skills
 |---|---|
 | `start` | Once, at the beginning — interview that populates all project docs |
 | `adopt-project` | There is already code but no docs — reverse-engineers the project brain from an existing codebase (incl. Lovable/Bolt/v0 exports) |
-| `build-next` | Building the plan — picks the next story, builds it, has QA verify it, records progress |
+| `build-next` | Building the plan — picks the next story, builds it, has QA verify it, records progress; a whole feature runs as a coordinated run, and load-bearing work goes through a challenge round |
 | `new-feature` | Adding anything new — clarify ambiguities, user stories, version placement, spec update |
 | `save-point` | Quick save — commits everything with a plain-English label |
 | `go-back` | Something went wrong — safely rewind to an earlier save point (user-invoked only) |
@@ -71,9 +73,10 @@ Specialist personas live in `.claude/agents/*.md`. Claude Code runs them as nati
 | `build-verifier` | Independent QA — runs what was built and verifies it against the spec |
 | `research-analyst` | Web researcher — investigates competitors, pricing, tech choices; cites sources |
 | `owner-proxy` | Deputy owner — during `night-shift` runs: decides what the docs prove, assumes what is cheap, implements expensive-but-containable calls on provisional feature branches, parks what is meaningless without the owner, stops on danger |
+| `challenger` | Independent reviewer — reads a load-bearing change through one lens (data and safety, promise, fragility), never sees the other reviewers, reports objections with evidence or says it found none |
 | `builder` | Implementation specialist — takes a self-contained work packet and builds exactly that in a fresh context, reporting back with evidence; the workhorse the night-shift orchestrator delegates stories to |
 
-**The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, and `builder` do routine work and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest model, because judgment is what is worth paying for.
+**The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, `builder`, and `challenger` do routine work and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest model, because judgment is what is worth paying for.
 
 **The delegation matrix** (used by the `night-shift` orchestrator, and good guidance any time work is delegated). Tiers are model *classes*, not product names, so the matrix survives model generations:
 

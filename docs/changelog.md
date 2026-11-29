@@ -10,6 +10,47 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.5.0 — 2026-11-30: Orchestration, not conversation
+
+The owner's pattern asks for a general manager who runs the team, and for agents that challenge each other's work. The round table was rejected on evidence in v3.3.0; this is what replaces it.
+
+### Added — the coordinated run
+Name a feature holding two or more stories and `/build-next` runs it as one coordinated run: the session plans, shows a short run plan for one yes, hands one packet at a time to a builder with a fresh context, reconciles each report against its packet, and has each story verified independently. One writer at a time; only read-only work runs side by side.
+- **A single story is untouched.** Routine work gets no plan, no packets, no extra question.
+
+### Added — the challenge round, and a seventh agent
+Every LOAD-BEARING or IRREVERSIBLE change, once the verifier has passed it, is read by two or three `challenger` reviewers — each through a different lens (data and safety · promise · fragility), each in its own context, none seeing the others.
+- Objections need a location, evidence, and a reason that ties to a criterion, a rule, or a decision. "Found nothing" is a valid report.
+- The coordinator merges objections **by claim, never by count** — no voting.
+- The builder answers once: fix it, or rebut it in writing. The verifier runs again.
+- What stays disputed goes to one decider — the owner by day, the owner-proxy at night — with the reviewer's words quoted exactly. One round.
+- **The owner's switch**, in the house rules: `Challenge round: off / irreversible only / always`.
+- `challenger` is read-only and runs on the mid tier. The standing team is now seven.
+
+### Added — several builders at once (advanced, off by default)
+Claude Code only, switched on by the owner with `Parallel building: allowed` in the house rules, and only for independent stories in isolated copies, at most three, brought in one at a time. **Not trialled before this release.**
+
+### Changed
+- `engineering.md` names the challenge round as the "adversarial verification" the LOAD-BEARING tier has always asked for.
+- `/night-shift`: load-bearing stories go through the same round; the proxy rules on disputes. The night's own loop text was left in place.
+- `team.md`, the rosters, the welcome hook and the `/start` team reveal know the seventh agent. Migration `v3.3.0` counts `challenger` as standing, not as a hire.
+- Validator: the challenger report and the orchestration file join the contract check.
+
+### Fixed — found by the trials
+- **Risk triggers missed ownership fields with other names.** The content triggers named `owner_id` and `user_id` only; a change deciding who may cancel whose order, keyed on `customer_id`, stayed ROUTINE at the floor. The trigger now covers any `<who>_id` naming a person or account. In the rules since v3.1.0.
+- **A blocker could hide in a footnote.** A reviewer who sees a problem beyond its lens notes it in one line; the coordinator must now read those lines and check any that would block.
+- **"Disputed" was undefined.** Now: an objection ranked *blocks* or *should fix* that the builder did not fix. Notes are carried as follow-ups.
+- **The CI offer** no longer leaves it open whether the run waits for an answer: it does not.
+
+### Changed — the docs say it in plain words
+The README gained *How the team works together* (one small thing, a whole feature, something risky, hiring a specialist, what it cost, how the template learns — and why the team holds no meetings) and *What is proven, and what is not*. The day-to-day table, the cost section, the beginner guide and the plugin description cover v3.3.0–v3.5.0.
+
+**Honest limits:** reviewers on one model share blind spots; in Codex and Copilot they are same-session roles; a round costs two or three extra agent runs.
+
+**For projects:** run `/template-update`. No migration.
+
+---
+
 ## v3.4.0 — 2026-11-30: The template learns from the field
 
 The owner runs many projects on this template; until now none of them told the template anything. The one field bug that did arrive (v3.2.3) came by hand.

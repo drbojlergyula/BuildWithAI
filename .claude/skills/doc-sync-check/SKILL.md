@@ -43,7 +43,7 @@ Checks that all project documents are consistent with each other and up to date.
    - In a multi-assistant template repo, re-run the canonical cases in `.claude/rules/engineering.md` against the current rules: every ROUTINE case must still produce zero gates and zero questions. A drift here is a template bug.
 
    **Team integrity** *(if `docs/ledger.md` exists — `.claude/rules/team.md`)*
-   - Every agent file in `.claude/agents/` beyond the standing six has a card in the roster, and every card has a file — no ghost hires, no uncarded ones. More than five alive is over the cap.
+   - Every agent file in `.claude/agents/` beyond the standing team (listed in `.claude/rules/team.md`) has a card in the roster, and every card has a file — no ghost hires, no uncarded ones. More than five alive is over the cap.
    - A hire with no ledger line in the last completed phase, or whose *Let go when* condition is met: propose the dismissal (the owner decides).
    - Any hire with `memory`, `model: inherit`, or tools wider than the `builder`'s is out of bounds — flag it.
    - Ledger hygiene: a token figure with no source, or a total not labelled *delegated work only*, is a claim, not a measurement.
