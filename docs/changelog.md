@@ -28,6 +28,9 @@ An experiment, and labelled as one. The feature users love most in always-on age
 - `engineering.md`: learned skills are the one kind of skill a session may write, and a third sanctioned night exception; they are not part of what the session is judged by.
 - `/update-docs-and-commit` asks itself whether the work repeated a verified procedure; `/put-me-in-context` and the night briefing list what was learned.
 
+### Fixed — found by the trials
+- `/update-docs-and-commit` said "one commit per invocation" while the new rule makes every learned-skill birth its own save point. The skill now says so: the work first, then the learned skill and its ledger row as a commit of their own.
+
 **For projects:** run `/template-update`. No migration — the ledger gains its third section the first time something is learned.
 
 ---
