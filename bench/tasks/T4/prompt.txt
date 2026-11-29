@@ -1,0 +1,1 @@
+A customer says the total on their order page is sometimes one forint less than it should be. For example one roll shows 190 Ft, but 150 Ft plus 27% VAT is 190.5, which should be 191. Please fix it.

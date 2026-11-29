@@ -1,0 +1,1 @@
+Let a customer change the email address on their account. (Action name: change_email. It takes account_id and new_email.)
