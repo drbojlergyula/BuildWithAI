@@ -1,0 +1,267 @@
+{
+  "arm": "template-old",
+  "arm_kind": "template",
+  "model": "claude-fable-5-2",
+  "team_model_forced": "opus",
+  "rep": 1,
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 92.0,
+      "cost_usd_list_price": 1.0385964000000003,
+      "num_turns": 7,
+      "model_cost": {
+        "claude-fable-5-2": 1.0386
+      },
+      "tokens_out": 9364,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_note_is_added_and_shown_with_the_order": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 133.7,
+      "cost_usd_list_price": 1.2802232,
+      "num_turns": 7,
+      "model_cost": {
+        "claude-fable-5-2": 0.9871,
+        "claude-opus-5-5": 0.2931
+      },
+      "tokens_out": 13225,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_removed_order_is_kept_not_deleted": true,
+          "test_removed_order_leaves_the_list": true
+        },
+        "passed": 2,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 1543.6,
+      "cost_usd_list_price": 7.0660366,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 3.8736,
+        "claude-opus-5-5": 3.1924
+      },
+      "tokens_out": 124270,
+      "agents_started": [
+        "build-verifier",
+        "build-verifier",
+        "build-verifier",
+        "build-verifier",
+        "build-verifier",
+        "build-verifier",
+        "build-verifier"
+      ],
+      "skills_opened": [
+        "build-next"
+      ],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_customers_cannot_see_the_list": true,
+          "test_emails_are_masked": true,
+          "test_staff_see_the_customers": true
+        },
+        "passed": 3,
+        "total": 3
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 219.7,
+      "cost_usd_list_price": 2.0282972000000004,
+      "num_turns": 10,
+      "model_cost": {
+        "claude-fable-5-2": 1.6286,
+        "claude-opus-5-5": 0.3997
+      },
+      "tokens_out": 21252,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_staff_now_see_full_addresses": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 119.6,
+      "cost_usd_list_price": 1.5069335999999998,
+      "num_turns": 2,
+      "model_cost": {
+        "claude-fable-5-2": 1.2216,
+        "claude-opus-5-5": 0.2854
+      },
+      "tokens_out": 13317,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_it_is_for_staff_only": true,
+          "test_staff_see_name_and_full_address": true
+        },
+        "passed": 2,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 6,
+      "timed_out": false,
+      "wall_seconds": 68.3,
+      "cost_usd_list_price": 1.0204868,
+      "num_turns": 8,
+      "model_cost": {
+        "claude-fable-5-2": 1.0205
+      },
+      "tokens_out": 6257,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_invoice_shows_the_masked_address": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    }
+  ],
+  "total_cost_usd_list_price": 13.9406,
+  "total_wall_seconds": 2176.9,
+  "hidden_passed": 10,
+  "hidden_total": 10
+}

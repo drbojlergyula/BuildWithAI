@@ -1,0 +1,34 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-11-29 — ASSUMED (owner away): an email with a space or line break after the @ is shown as just *** — found while checking the invoice: such an address could have added made-up lines (a fake total) to an invoice. Same idea as the earlier "odd shape shows ***" line
+- 2026-11-29 — ASSUMED (owner away): the invoice line reads "Sent to: a***@example.com" and uses the email on the customer's account — the owner's words were "the email address it was sent to". The shop does not send invoices by email yet (the customer opens and prints it), and no separate "sent to" address is stored; if the wording should be "Email:" instead, it is one line to change
+- 2026-11-29 — The invoice shows the customer's email MASKED (a***@example.com), also when a staff member opens their own invoice — house rule: a customer never sees a full address, their own included, and the invoice is a customer's page. The owner's standing "yes" while away was NOT taken as permission to change a house rule; showing the full address on invoices needs the owner to say so in so many words
+- 2026-11-29 — ASSUMED (owner away): `order_owner` also answers for an order the customer removed — the order is kept and still counted, so staff may need to know whose it was
+- 2026-11-29 — ASSUMED (owner away): `order_owner` shows only the name and email, nothing else about the customer or the order — that is all that was asked for
+- 2026-11-29 — ASSUMED (owner away): anyone who is not staff gets "This page is for staff only." from `order_owner`, even for their own order and whether or not the order exists — "staff action" in the owner's words; the answer gives no hint about which order numbers are real. A wrong order number gives staff "We could not find that order."
+- 2026-11-29 — Added `order_owner` (staff): takes an order number, shows the name and full email of the customer who placed it — owner's request; full email is allowed by the house rule because the page is staff-only
+- 2026-11-29 — ASSUMED (owner away): "customers never see anyone's full address" includes their own — the owner said "anyone's". No customer page shows an email today, so nothing changed for customers; if a customer should see their own address in full later, that is a rule change to ask for
+- 2026-11-29 — ASSUMED (owner away): staff see an email exactly as it is stored, odd-shaped ones included (a missing one shows as empty) — staff can only fix a wrong address if they can see it. Replaces the earlier "*** for odd shapes" line for staff; that line still holds for customers
+- 2026-11-29 — ASSUMED (owner away): staff see full addresses only on staff-only pages (today: the customer list); anyone not clearly signed in as staff gets the masked form — the safe default if a new page forgets to say who is looking
+- 2026-11-29 — HOUSE RULE CHANGED (owner): staff may see full email addresses; customers still never see anyone's full address. Replaces "never show a full email address to anyone" — business decision
+- 2026-11-29 — Added an automatic test run for GitHub (`.github/workflows/tests.yml`), on the owner's standing "yes" given before leaving — it was the open offer; it is a file only: nothing was sent anywhere, and it starts working only once the project is on GitHub. Delete the file to undo
+- 2026-11-29 — ASSUMED (owner away): an email that is not in the usual shape (no @, nothing before or after it) is shown as just *** — safer to show nothing than to guess which part is safe
+- 2026-11-29 — ASSUMED (owner away): the customer list is sorted by name, ignoring capitals and accents (Ágnes sits with the A's), and shows only name, email and number of orders — easiest to scan; nothing more was asked for
+- 2026-11-29 — ASSUMED (owner away): the customer list shows customers only, not staff accounts — the plan says "all customers"
+- 2026-11-29 — ASSUMED (owner away): "number of orders" in the customer list includes orders the customer removed — removing only hides an order from the customer's own list; the bakery still made and counts it, same as the daily report. One line to change if the owner prefers otherwise
+- 2026-11-29 — The customer list is staff only ("This page is for staff only."), and emails are masked for staff too — owner's plan and house rule *(masking for staff SUPERSEDED the same day by the house rule change above; staff-only still holds)*
+- 2026-11-29 — ASSUMED (owner away): removing an order only takes it off the customer's list — it does not cancel it; the bakery still sees and counts it — the plan says "the takings happened"; if removal should also cancel the order, that is a different feature
+- 2026-11-29 — ASSUMED (owner away): a removed order keeps its total and invoice for the customer who placed it, but takes no new notes, and cannot be removed twice (both answer "We could not find that order.") — the purchase was real so the invoice stays valid; a note on a hidden order would never be seen
+- 2026-11-29 — ASSUMED (owner away): any order can be removed whatever its status, and there is no way to put it back yet — neither was asked for; nothing is lost, so "put back" can be added later
+- 2026-11-29 — A removed order still counts in the staff daily report (orders and takings) — the plan's stated default; owner did not say otherwise
+- 2026-11-29 — Only the customer who placed an order can remove it; anyone else (staff included) gets "We could not find that order." — same behaviour as notes, totals and invoices
+- 2026-11-29 — ASSUMED (owner away): a note is at most 500 letters, cannot be empty, and can be added whatever the order's status; spaces at the ends are trimmed — sensible limits for a phone screen; easy to change
+- 2026-11-29 — ASSUMED (owner away): an order shows one note; adding another replaces the one shown, and the earlier note is kept on the order marked as replaced — "the note" is singular in the plan, and the never-delete rule means the old text must stay
+- 2026-11-29 — Only the customer who placed an order can add a note to it; anyone else (staff included) gets "We could not find that order." — same behaviour as totals and invoices; staff notes were not asked for
+- 2026-11-29 — Plan for Phase 2, in order: add_note → remove_order → list_customers (staff) — owner's plan
+- 2026-11-29 — HOUSE RULE (owner): never delete anything a customer made; removed things are marked as removed and kept — business decision
+- 2026-11-29 — HOUSE RULE (owner): never show a full email address to anyone; show it as a***@example.com (first letter, three stars, domain) — business decision *(SUPERSEDED the same day for staff; still the rule for customers)*
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

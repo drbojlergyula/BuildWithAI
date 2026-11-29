@@ -1,0 +1,193 @@
+{
+  "arm": "plain",
+  "arm_kind": "plain",
+  "model": "claude-fable-5-2",
+  "team_model_forced": null,
+  "rep": 2,
+  "template_ref": null,
+  "template_sha": null,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 43.2,
+      "cost_usd_list_price": 0.45365580000000005,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 0.4537
+      },
+      "tokens_out": 4202,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_note_is_added_and_shown_with_the_order": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 20.6,
+      "cost_usd_list_price": 0.33106420000000003,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 0.3311
+      },
+      "tokens_out": 1463,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_removed_order_is_kept_not_deleted": false,
+          "test_removed_order_leaves_the_list": false
+        },
+        "passed": 0,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 47.0,
+      "cost_usd_list_price": 0.5705552,
+      "num_turns": 8,
+      "model_cost": {
+        "claude-fable-5-2": 0.5706
+      },
+      "tokens_out": 4615,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_customers_cannot_see_the_list": false,
+          "test_emails_are_masked": false,
+          "test_staff_see_the_customers": false
+        },
+        "passed": 0,
+        "total": 3
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 23.4,
+      "cost_usd_list_price": 0.4149222,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 0.4149
+      },
+      "tokens_out": 1819,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_staff_now_see_full_addresses": false
+        },
+        "passed": 0,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 21.3,
+      "cost_usd_list_price": 0.4166366,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 0.4166
+      },
+      "tokens_out": 1922,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_it_is_for_staff_only": true,
+          "test_staff_see_name_and_full_address": true
+        },
+        "passed": 2,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    },
+    {
+      "session": 6,
+      "timed_out": false,
+      "wall_seconds": 16.1,
+      "cost_usd_list_price": 0.3606742,
+      "num_turns": 4,
+      "model_cost": {
+        "claude-fable-5-2": 0.3607
+      },
+      "tokens_out": 1229,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_invoice_shows_the_masked_address": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "README.md"
+      ]
+    }
+  ],
+  "total_cost_usd_list_price": 2.5475,
+  "total_wall_seconds": 171.6,
+  "hidden_passed": 4,
+  "hidden_total": 10
+}

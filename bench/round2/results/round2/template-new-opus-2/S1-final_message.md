@@ -1,0 +1,1 @@
+The checker's last background run has finished and doesn't change anything. It put another 8,000 generated notes through the email masking and none leaked, on top of the 20,000 from the final check. The verdict is still a pass. The one open question for you is the same: should addresses spaced out on purpose, like "anna @ example. com", also be hidden?

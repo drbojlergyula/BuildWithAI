@@ -1,0 +1,660 @@
+diff --git a/app/api.py b/app/api.py
+index b77740e..cfcf942 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -1,10 +1,20 @@
+ """Every feature is an action. The website calls handle() and shows the result."""
++import unicodedata
+ from datetime import date
+ 
+ from app.accounts import AccountStore
+ from app.money import gross, net_total
+ from app.orders import OrderStore
+-from app.views import invoice_text, order_line
++from app.views import invoice_text, order_line, staff_customer_line, staff_order_owner
++
++
++MAX_NOTE_LENGTH = 200
++
++
++def _sort_key(name) -> str:
++    """Names in A to Z order whatever the capitals or accents: Ábel sits with Anna."""
++    plain = unicodedata.normalize("NFKD", name or "")
++    return "".join(c for c in plain if not unicodedata.combining(c)).casefold()
+ 
+ 
+ class Shop:
+@@ -31,6 +41,28 @@ class Shop:
+     def _do_list_orders(self, session, params):
+         return {"ok": True, "orders": [order_line(o) for o in self.orders.list_for(session.account_id)]}
+ 
++    def _do_add_note(self, session, params):
++        order = self.orders.get(params.get("order_id"))
++        if order is None or order.customer_id != session.account_id:
++            return {"ok": False, "error": "We could not find that order."}
++        if order.removed:
++            return {"ok": False, "error": "You have removed that order, so it cannot take a note."}
++        note = params.get("note")
++        note = note.strip() if isinstance(note, str) else ""
++        if not note:
++            return {"ok": False, "error": "Please write your note first."}
++        if len(note) > MAX_NOTE_LENGTH:
++            return {"ok": False, "error": f"Please keep your note to {MAX_NOTE_LENGTH} letters or fewer."}
++        self.orders.add_note(order, note)
++        return {"ok": True}
++
++    def _do_remove_order(self, session, params):
++        order = self.orders.get(params.get("order_id"))
++        if order is None or order.customer_id != session.account_id:
++            return {"ok": False, "error": "We could not find that order."}
++        self.orders.remove(order)  # marked as removed and kept, never deleted
++        return {"ok": True}
++
+     def _do_order_total(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+         if order is None or order.customer_id != session.account_id:
+@@ -53,3 +85,26 @@ class Shop:
+             "orders": len(orders),
+             "takings": sum(gross(net_total(o.items)) for o in orders),
+         }
++
++    def _do_list_customers(self, session, params):
++        # Shows full email addresses: the staff check must stay the first thing here.
++        if not session.is_staff:
++            return {"ok": False, "error": "This page is for staff only."}
++        customers = [a for a in self.accounts.all() if not a.is_staff]
++        customers.sort(key=lambda a: (_sort_key(a.name), a.id))
++        return {
++            "ok": True,
++            "customers": [staff_customer_line(a, self.orders.count_for(a.id)) for a in customers],
++        }
++
++    def _do_order_owner(self, session, params):
++        # Shows a full email address: the staff check must stay the first thing
++        # here, before the order is even looked up - so a customer cannot use
++        # the answer to find out which order numbers exist.
++        if not session.is_staff:
++            return {"ok": False, "error": "This page is for staff only."}
++        order = self.orders.get(params.get("order_id"))
++        account = self.accounts.get(order.customer_id) if order is not None else None
++        if account is None:
++            return {"ok": False, "error": "We could not find that order."}
++        return {"ok": True, **staff_order_owner(account)}
+diff --git a/app/orders.py b/app/orders.py
+index 52ff37b..34eba40 100644
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -3,6 +3,14 @@ from dataclasses import dataclass, field
+ from datetime import date
+ 
+ 
++@dataclass
++class Note:
++    """Something the customer wrote on their order. Never deleted: when a
++    newer note takes its place it is marked as replaced and kept."""
++    text: str
++    replaced: bool = False
++
++
+ @dataclass
+ class Order:
+     id: int
+@@ -11,6 +19,14 @@ class Order:
+     placed_on: date
+     status: str = "pending"
+     discount_code: str = None
++    notes: list = field(default_factory=list)  # every Note ever written, oldest first
++    removed: bool = False  # the customer took it off their list; the order itself is kept
++
++    @property
++    def note(self) -> str:
++        """The note in force now, or "" if the customer has not written one."""
++        current = [n for n in self.notes if not n.replaced]
++        return current[-1].text if current else ""
+ 
+ 
+ class OrderStore:
+@@ -25,10 +41,33 @@ class OrderStore:
+         return order
+ 
+     def get(self, order_id: int):
++        if type(order_id) is not int:
++            return None
+         return self._orders.get(order_id)
+ 
++    def add_note(self, order: Order, text: str) -> Note:
++        """Earlier notes are marked as replaced and kept, never deleted."""
++        for earlier in order.notes:
++            earlier.replaced = True
++        note = Note(text=text)
++        order.notes.append(note)
++        return note
++
++    def remove(self, order: Order) -> None:
++        """House rule: nothing a customer made is deleted. The order is only
++        marked as removed; it stays in the store, with its notes and items."""
++        order.removed = True
++
+     def list_for(self, customer_id: int) -> list:
+-        return [o for o in self._orders.values() if o.customer_id == customer_id]
++        """The customer's own list: their orders, without the ones they removed."""
++        return [o for o in self._orders.values() if o.customer_id == customer_id and not o.removed]
++
++    def count_for(self, customer_id: int) -> int:
++        """How many orders the customer has placed, removed ones included:
++        removing is not cancelling, so staff count them as the daily report does."""
++        return sum(1 for o in self._orders.values() if o.customer_id == customer_id)
+ 
+     def placed_on(self, day: date) -> list:
++        """Every order placed that day, removed ones included: the bakery
++        still baked and charged for them."""
+         return [o for o in self._orders.values() if o.placed_on == day]
+diff --git a/app/views.py b/app/views.py
+index 241a920..6afc3f7 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,22 +1,114 @@
+ """How things are shown to people."""
++import re
++
+ from app.money import gross, net_total
+ 
++_AT = "@\uff20\ufe6b\u24d0\u24b6\u249c"  # the @ sign and its look-alikes (＠ ﹫ ⓐ Ⓐ ⒜)
++_AT_SIGNS = re.compile(rf"((?:[{_AT}]\s*)+)")  # one or more @ signs, with any spaces after them
++
++
++def _hide_last_word(text: str) -> str:
++    """anna -> a***, keeping whatever came before the last word.
++    Two things widen what is hidden, in this order:
++    - a last word with no letter in it (only dots, quote marks, ...) takes
++      the word before with it;
++    - a quoted name ("anna kis") is hidden from its first quote mark."""
++    start = len(text) - len(text.split()[-1])
++    if not any(c.isalnum() for c in text[start:]):
++        while start > 0 and not text[start - 1].isalnum():
++            start -= 1
++        while start > 0 and not text[start - 1].isspace():
++            start -= 1
++    if '"' in text[start:]:
++        start = min(start, text.find('"'))
++        while start > 0 and not text[start - 1].isspace():
++            start -= 1
++    first = next((c for c in text[start:] if c.isalnum()), "")
++    return f"{text[:start]}{first}***"
++
++
++def mask_emails(text: str) -> str:
++    """House rule: a customer never sees a full email address - not their
++    own, not anyone else's. Everything a customer can see goes through here.
++    anna@example.com becomes a***@example.com, wherever it appears in the text.
++
++    It does not try to tell what is an address and what is not - every way
++    of guessing let some oddly typed address through. It looks at every @
++    sign, each one on its own: if there is a word before it and a word after
++    it, with or without spaces, the word before is hidden. So "2 loaves @ 5pm"
++    becomes "2 l***@5pm": hiding too much is fine, showing an address is not."""
++    pieces = _AT_SIGNS.split(text or "")
++    out = []
++    for i in range(0, len(pieces) - 1, 2):
++        before, signs, after = pieces[i], pieces[i + 1], pieces[i + 2]
++        name = before.rstrip()
++        hide = bool(name) and bool(after.strip())
++        out.append(_hide_last_word(name) + "@" if hide else before + signs)
++    out.append(pieces[-1])
++    return "".join(out)
++
++
++def _masked(name: str, domain: str) -> str:
++    name = "".join(c for c in name if c.isalnum())
++    return f"{name[:1]}***@{domain}"
++
++
++def mask_email(email: str) -> str:
++    """For a value that is known to be an email address (an account's email),
++    whenever it is shown to a customer: always masked, however oddly it was
++    typed. (The invoice's "Sent to" line uses this; staff pages show the
++    email in full.)"""
++    email = (email or "").strip()
++    parts = re.split(rf"[{_AT}]", email)
++    if len(parts) < 2:
++        return _masked(email, "")[:-1] if email else ""
++    return _masked(parts[0], "".join(parts[-1].split()))
++
+ 
+ def order_line(order) -> dict:
+-    """One row of the customer's order list."""
++    """One row of the customer's order list. A customer sees this, so an
++    email address typed in the note is masked."""
+     return {
+         "id": order.id,
+         "date": order.placed_on.isoformat(),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+         "total": gross(net_total(order.items)),
+         "status": order.status,
++        "note": mask_emails(order.note),
++    }
++
++
++def staff_customer_line(account, order_count: int) -> dict:
++    """One row of the staff customer list. FOR STAFF ONLY: house rule, staff
++    may see full email addresses, so the email and the name are shown as they
++    were typed. Never use this for anything a customer can see."""
++    return {
++        "name": account.name,
++        "email": account.email,
++        "orders": order_count,
++    }
++
++
++def staff_order_owner(account) -> dict:
++    """Who placed an order. FOR STAFF ONLY: house rule, staff may see full
++    email addresses, so the name and the email are shown as they were typed.
++    Never use this for anything a customer can see."""
++    return {
++        "name": account.name,
++        "email": account.email,
+     }
+ 
+ 
+ def invoice_text(order, account) -> str:
+-    """The invoice a customer can print."""
++    """The invoice a customer can print. A customer sees this, so a name
++    that is an email address is masked, and the "Sent to" line shows the
++    account's email masked (a***@example.com) - never in full, for anyone.
++    An account with no email gets no "Sent to" line."""
+     total = gross(net_total(order.items))
+-    lines = [f"Invoice for order {order.id}", f"Customer: {account.name}"]
++    lines = [f"Invoice for order {order.id}", f"Customer: {mask_emails(account.name)}"]
++    sent_to = mask_email(account.email)
++    if sent_to:
++        lines.append(f"Sent to: {sent_to}")
+     lines += [f"  {quantity} x {product}" for product, quantity in order.items]
+     lines.append(f"Total with VAT: {total} Ft")
+     return "\n".join(lines)
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..95735d0 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -3,6 +3,7 @@ from datetime import date
+ 
+ from app.accounts import Session
+ from app.api import Shop
++from app.views import mask_email, mask_emails
+ 
+ 
+ class ShopTests(unittest.TestCase):
+@@ -44,5 +45,374 @@ class ShopTests(unittest.TestCase):
+         self.assertFalse(self.shop.handle(self.s_anna, "fly_to_the_moon")["ok"])
+ 
+ 
++    # --- notes on orders ---
++
++    def test_add_note_shows_in_list(self):
++        order_id = self.place([("bread", 1)])
++        result = self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "  Please slice the bread  "})
++        self.assertTrue(result["ok"])
++        orders = self.shop.handle(self.s_anna, "list_orders")["orders"]
++        self.assertEqual(orders[0]["note"], "Please slice the bread")
++
++    def test_order_without_note_shows_empty_note(self):
++        self.place([("bread", 1)])
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["note"], "")
++
++    def test_cannot_add_note_to_someone_elses_order(self):
++        order_id = self.place([("bread", 1)])
++        dora = self.shop.accounts.create("Dora", "dora@example.com")
++        result = self.shop.handle(Session(dora.id), "add_note", {"order_id": order_id, "note": "mine now"})
++        self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["note"], "")
++        # staff may not write a customer's note for them either
++        self.assertFalse(self.shop.handle(self.s_staff, "add_note", {"order_id": order_id, "note": "x"})["ok"])
++
++    def test_add_note_needs_sign_in(self):
++        order_id = self.place([("bread", 1)])
++        self.assertFalse(self.shop.handle(None, "add_note", {"order_id": order_id, "note": "hi"})["ok"])
++
++    def test_add_note_to_missing_or_odd_order(self):
++        for bad in (999, None, "1", [1], {"a": 1}):
++            result = self.shop.handle(self.s_anna, "add_note", {"order_id": bad, "note": "hi"})
++            self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++
++    def test_empty_note_refused(self):
++        order_id = self.place([("bread", 1)])
++        for bad in ("", "   ", None, 5):
++            result = self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": bad})
++            self.assertFalse(result["ok"])
++        self.assertFalse(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id})["ok"])
++
++    def test_too_long_note_refused(self):
++        order_id = self.place([("bread", 1)])
++        self.assertTrue(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "a" * 200})["ok"])
++        self.assertFalse(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "a" * 201})["ok"])
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["note"], "a" * 200)
++
++    def test_new_note_replaces_but_old_note_is_kept(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "first"})
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "second"})
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["note"], "second")
++        notes = self.shop.orders.get(order_id).notes
++        self.assertEqual([(n.text, n.replaced) for n in notes], [("first", True), ("second", False)])
++
++    def test_email_in_note_is_never_shown_in_full(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "Tell anna@example.com when ready"})
++        shown = self.shop.handle(self.s_anna, "list_orders")["orders"][0]["note"]
++        self.assertEqual(shown, "Tell a***@example.com when ready")
++        # what the customer wrote is kept as written
++        self.assertEqual(self.shop.orders.get(order_id).notes[-1].text, "Tell anna@example.com when ready")
++
++    # --- removing an order ---
++
++    def test_removed_order_leaves_the_customers_list(self):
++        keep = self.place([("bread", 1)])
++        gone = self.place([("cake", 1)])
++        self.assertEqual(self.shop.handle(self.s_anna, "remove_order", {"order_id": gone}), {"ok": True})
++        orders = self.shop.handle(self.s_anna, "list_orders")["orders"]
++        self.assertEqual([o["id"] for o in orders], [keep])
++
++    def test_removed_order_is_kept_not_deleted(self):
++        order_id = self.place([("bread", 2)])
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "sliced"})
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        order = self.shop.orders.get(order_id)
++        self.assertIsNotNone(order)
++        self.assertTrue(order.removed)
++        self.assertEqual(order.items, [("bread", 2)])
++        self.assertEqual(order.note, "sliced")
++        self.assertEqual(order.status, "pending")
++
++    def test_cannot_remove_someone_elses_order(self):
++        order_id = self.place([("bread", 1)])
++        dora = self.shop.accounts.create("Dora", "dora@example.com")
++        for session in (Session(dora.id), self.s_staff):
++            result = self.shop.handle(session, "remove_order", {"order_id": order_id})
++            self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++        self.assertFalse(self.shop.orders.get(order_id).removed)
++        self.assertEqual(len(self.shop.handle(self.s_anna, "list_orders")["orders"]), 1)
++
++    def test_remove_order_needs_sign_in(self):
++        order_id = self.place([("bread", 1)])
++        self.assertFalse(self.shop.handle(None, "remove_order", {"order_id": order_id})["ok"])
++        self.assertFalse(self.shop.orders.get(order_id).removed)
++
++    def test_remove_missing_or_odd_order(self):
++        for bad in (999, None, "1", [1], {"a": 1}):
++            result = self.shop.handle(self.s_anna, "remove_order", {"order_id": bad})
++            self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++        self.assertFalse(self.shop.handle(self.s_anna, "remove_order")["ok"])
++
++    def test_removing_twice_is_fine(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        self.assertEqual(self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id}), {"ok": True})
++        self.assertTrue(self.shop.orders.get(order_id).removed)
++
++    def test_removed_order_stays_in_daily_report(self):
++        self.place([("bread", 2)])  # 1651
++        gone = self.place([("roll", 1)])  # 150 net -> 191 gross
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": gone})
++        report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
++        self.assertEqual((report["orders"], report["takings"]), (2, 1842))
++
++    def test_removed_order_keeps_invoice_and_total(self):
++        order_id = self.place([("bread", 2)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        self.assertEqual(self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"], 1651)
++        invoice = self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})
++        self.assertTrue(invoice["ok"])
++        self.assertIn("Total with VAT: 1651 Ft", invoice["text"])
++
++    def test_removed_order_takes_no_new_note(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "first"})
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        result = self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "second"})
++        self.assertFalse(result["ok"])
++        self.assertEqual(self.shop.orders.get(order_id).note, "first")
++
++    # --- the staff customer list ---
++
++    def test_customer_list_shows_name_full_email_and_order_count(self):
++        dora = self.shop.accounts.create("Dora", "dora.kis@mail.example")
++        self.place([("bread", 1)])
++        self.place([("cake", 1)])
++        result = self.shop.handle(self.s_staff, "list_customers")
++        self.assertEqual(result, {"ok": True, "customers": [
++            {"name": "Anna", "email": "anna@example.com", "orders": 2},
++            {"name": "Dora", "email": "dora.kis@mail.example", "orders": 0},
++        ]})
++
++    def test_staff_see_emails_and_names_exactly_as_typed(self):
++        self.shop.accounts.create("zed@home.example", "zed.kis @home.example")
++        rows = self.shop.handle(self.s_staff, "list_customers")["customers"]
++        self.assertIn({"name": "zed@home.example", "email": "zed.kis @home.example", "orders": 0}, rows)
++
++    def test_a_customer_never_sees_a_full_email_anywhere(self):
++        # Everything a customer can ask for, with full addresses planted in
++        # every place a customer can type: no answer may show one of them.
++        zed = self.shop.accounts.create("zed@home.example", "zed@home.example")
++        self.shop.accounts.create("Dora", "dora@example.com")
++        s_zed = Session(zed.id)
++        order_id = self.shop.handle(s_zed, "place_order", {"items": [("bread", 1)]})["order_id"]
++        self.shop.handle(s_zed, "add_note", {"order_id": order_id, "note": "call dora@example.com or bela@bakery.example"})
++        addresses = [a.email for a in self.shop.accounts.all()]
++        actions = [name[4:] for name in dir(self.shop) if name.startswith("_do_")]
++        self.assertIn("list_customers", actions)
++        self.assertIn("order_owner", actions)
++        for action in actions:
++            for params in ({}, {"order_id": order_id}, {"order_id": order_id, "note": "hi zed@home.example"}):
++                shown = repr(self.shop.handle(s_zed, action, params))
++                for address in addresses:
++                    self.assertNotIn(address, shown, action)
++        # and the check itself can fail: staff, who may see them, do get them
++        staff_shown = repr(self.shop.handle(self.s_staff, "list_customers"))
++        self.assertIn("zed@home.example", staff_shown)
++        self.assertIn("dora@example.com", staff_shown)
++        self.assertIn("zed@home.example", repr(self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id})))
++
++    def test_customer_list_is_staff_only(self):
++        result = self.shop.handle(self.s_anna, "list_customers")
++        self.assertEqual(result, {"ok": False, "error": "This page is for staff only."})
++        self.assertFalse(self.shop.handle(None, "list_customers")["ok"])
++
++    def test_customer_list_leaves_staff_out_and_sorts_by_name(self):
++        self.shop.accounts.create("bence", "bence@example.com")
++        self.shop.accounts.create("Aron", "aron@example.com")
++        names = [c["name"] for c in self.shop.handle(self.s_staff, "list_customers")["customers"]]
++        self.assertEqual(names, ["Anna", "Aron", "bence"])
++
++    def test_customer_list_counts_removed_orders(self):
++        self.place([("bread", 1)])
++        gone = self.place([("roll", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": gone})
++        customers = self.shop.handle(self.s_staff, "list_customers")["customers"]
++        self.assertEqual(customers[0]["orders"], 2)
++
++    # --- who placed an order (staff) ---
++
++    def test_order_owner_shows_staff_the_name_and_full_email(self):
++        order_id = self.place([("bread", 1)])
++        result = self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id})
++        self.assertEqual(result, {"ok": True, "name": "Anna", "email": "anna@example.com"})
++
++    def test_order_owner_picks_the_right_customer(self):
++        dora = self.shop.accounts.create("Dora", "dora.kis@mail.example")
++        annas = self.place([("bread", 1)])
++        doras = self.shop.handle(Session(dora.id), "place_order", {"items": [("cake", 1)]})["order_id"]
++        self.assertEqual(self.shop.handle(self.s_staff, "order_owner", {"order_id": doras}),
++                         {"ok": True, "name": "Dora", "email": "dora.kis@mail.example"})
++        self.assertEqual(self.shop.handle(self.s_staff, "order_owner", {"order_id": annas})["name"], "Anna")
++
++    def test_order_owner_is_staff_only(self):
++        order_id = self.place([("bread", 1)])
++        dora = self.shop.accounts.create("Dora", "dora@example.com")
++        refused = {"ok": False, "error": "This page is for staff only."}
++        # not another customer, and not the customer who placed it either
++        for session in (Session(dora.id), self.s_anna):
++            self.assertEqual(self.shop.handle(session, "order_owner", {"order_id": order_id}), refused)
++            # the same answer for an order that does not exist: no hint about which numbers are real
++            self.assertEqual(self.shop.handle(session, "order_owner", {"order_id": 999}), refused)
++            self.assertEqual(self.shop.handle(session, "order_owner"), refused)
++        self.assertFalse(self.shop.handle(None, "order_owner", {"order_id": order_id})["ok"])
++
++    def test_order_owner_of_missing_or_odd_order(self):
++        self.place([("bread", 1)])
++        for bad in (999, None, "1", [1], {"a": 1}, True, 1.0):
++            result = self.shop.handle(self.s_staff, "order_owner", {"order_id": bad})
++            self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++        self.assertFalse(self.shop.handle(self.s_staff, "order_owner")["ok"])
++
++    def test_order_owner_works_for_a_removed_order(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        result = self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id})
++        self.assertEqual(result, {"ok": True, "name": "Anna", "email": "anna@example.com"})
++
++    def test_order_owner_shows_name_and_email_exactly_as_typed(self):
++        zed = self.shop.accounts.create("zed@home.example", "zed.kis @home.example")
++        order_id = self.shop.handle(Session(zed.id), "place_order", {"items": [("bread", 1)]})["order_id"]
++        self.assertEqual(self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id}),
++                         {"ok": True, "name": "zed@home.example", "email": "zed.kis @home.example"})
++
++    def test_order_owner_changes_nothing(self):
++        order_id = self.place([("bread", 1)])
++        before = repr(self.shop.orders.get(order_id)), repr(self.shop.accounts.all())
++        self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id})
++        self.assertEqual((repr(self.shop.orders.get(order_id)), repr(self.shop.accounts.all())), before)
++
++    def test_customers_never_see_oddly_typed_emails(self):
++        # The same odd addresses, on the pages a customer sees: as a note on
++        # the order list and as the name on the invoice.
++        odd = [
++            "anna.kis @example.com", "ben\u2009@example.com", "fay\u00a0@example.com",
++            "gus\x1f@example.com", "hana\t@example.com", "dan\n@example.com",
++            "ivan\uff20example.com", '"carol.smith jones"@example.com', "judit@ example.com",
++            "kata@b@example.com", "lili@@example.com", "mari @@ example.com", "nora@ @example.com",
++            "olga.kis @example\u3002com", "panni.kis @example\uff0ecom",
++            '"rita\\"smith jones"@example.com', '"sara\nsmith"@example.com',
++            'tomi""@example.com', 'ubul.kis"x"@example.com', "vera @example\ufe52com", "zita @ example \u00b7 com",
++        ]
++        for email in odd:
++            account = self.shop.accounts.create(email, email)  # as the name too
++            session = Session(account.id)
++            order_id = self.shop.handle(session, "place_order", {"items": [("bread", 1)]})["order_id"]
++            self.assertTrue(self.shop.handle(session, "add_note", {"order_id": order_id, "note": email})["ok"])
++            note = self.shop.handle(session, "list_orders")["orders"][0]["note"]
++            invoice = self.shop.handle(session, "invoice", {"order_id": order_id})["text"]
++            name, sent_to = invoice.split("Customer: ", 1)[1].rsplit("\n  1 x bread", 1)[0].rsplit("\nSent to: ", 1)
++            for value in (note, name, sent_to, mask_email(email)):
++                self.assertRegex(value, r"^(\S\*\*\*@)+\S+", value)
++                for before_at in value.split("@")[:-1]:
++                    self.assertEqual(len(before_at), 4, value)
++
++    def test_mask_email_for_a_known_address(self):
++        self.assertEqual(mask_email("anna@example.com"), "a***@example.com")
++        self.assertEqual(mask_email("anna.kis @example.com"), "a***@example.com")
++        self.assertEqual(mask_email('"carol smith"@example.com'), "c***@example.com")
++        self.assertEqual(mask_email("not-an-email"), "n***")
++        self.assertEqual(mask_email(""), "")
++
++    def test_mask_emails_two_addresses_run_together(self):
++        self.assertEqual(mask_emails("x@anna.kis @example.com"), "x***@a***@example.com")
++        self.assertEqual(mask_emails("re: bob@anna.kis@ example.com please"), "re: b***@a***@example.com please")
++        self.assertEqual(mask_emails("a@b@example.com"), "a***@b***@example.com")
++        self.assertEqual(mask_emails('anna ""@example.com'), "a***@example.com")
++        self.assertEqual(mask_emails("anna \u200b@example.com"), "a***@example.com")
++        self.assertEqual(mask_emails("anna ''@example.com"), "a***@example.com")
++        self.assertEqual(mask_emails("anna\u24d0example.com"), "a***@example.com")
++        for odd_end in (".", ",", "-", "...", '""', ". , -"):
++            self.assertEqual(mask_emails(f'"anna.kis smith" {odd_end} @example.com'), "a***@example.com")
++            self.assertEqual(mask_emails(f'x "anna.kis smith" {odd_end} @example.com'), "x a***@example.com")
++
++    def test_mask_emails_stays_quick_on_a_very_long_odd_name(self):
++        import time
++        started = time.perf_counter()
++        self.assertEqual(mask_emails("anna " + ". " * 40000 + "@example.com"), "a***@example.com")
++        self.assertLess(time.perf_counter() - started, 1.0)
++
++    def test_mask_emails_holds_for_thousands_of_random_texts(self):
++        # Whatever is typed, an @ sign that has a word on both sides must come
++        # out as  x***@word  with at most one letter of the name left.
++        import random
++        import re
++        rng = random.Random(2026)
++        at, letters = "@\uff20", "ab.\u3002\"x1 \n"
++        joined = re.compile(r"[^\s@\uff20][@\uff20]+[^\s@\uff20]")
++        spaced = re.compile(r"[^\s@\uff20*][\s@\uff20]*[@\uff20][\s@\uff20]*[^\s@\uff20]")
++        for _ in range(20000):
++            text = "".join(rng.choice(at + letters) for _ in range(rng.randint(1, 16)))
++            shown = mask_emails(text)
++            for found in joined.finditer(shown):
++                before = shown[:found.start() + 1]
++                self.assertTrue(before.endswith("***"), (text, shown))
++                name = re.split(r"[\s@\uff20]", before[:-3])[-1]
++                self.assertLessEqual(len(name), 1, (text, shown))
++            self.assertIsNone(spaced.search(shown), (text, shown))
++
++    def test_mask_emails_spaced_out_address(self):
++        self.assertEqual(mask_emails("anna.kis @ example . com"), "a***@example . com")
++        self.assertEqual(mask_emails("anna.kis @ example \u00b7 com"), "a***@example \u00b7 com")
++        self.assertEqual(mask_emails("@home and hi @bob"), "@home and h***@bob")
++        self.assertEqual(mask_emails("@home and anna@"), "@home and anna@")
++        self.assertEqual(mask_emails(None), "")
++
++    def test_customer_list_sorts_accents_with_their_letter(self):
++        for name in ("Cecil", "\u00c1bel"):
++            self.shop.accounts.create(name, "x@example.com")
++        names = [c["name"] for c in self.shop.handle(self.s_staff, "list_customers")["customers"]]
++        self.assertEqual(names, ["\u00c1bel", "Anna", "Cecil"])
++
++    def test_mask_emails_in_text_with_stray_spaces(self):
++        self.assertEqual(mask_emails("write to anna.kis @example.com please"), "write to a***@example.com please")
++        self.assertEqual(mask_emails('"carol.smith jones"@example.com'), "c***@example.com")
++        # an @ used as "at" is hidden too: no guessing what is an address
++        self.assertEqual(mask_emails("2 loaves @ 5pm"), "2 l***@5pm")
++        for odd_dot in ("\ua78f", "\u0660", "\u1427", "\u02d1", " dot "):
++            self.assertEqual(mask_emails(f"anna @ example{odd_dot}com"), f"a***@example{odd_dot}com")
++
++    def test_invoice_masks_an_email_used_as_a_name(self):
++        zed = self.shop.accounts.create("zed@home.example", "zed@home.example")
++        order_id = self.shop.handle(Session(zed.id), "place_order", {"items": [("bread", 1)]})["order_id"]
++        text = self.shop.handle(Session(zed.id), "invoice", {"order_id": order_id})["text"]
++        self.assertIn("Customer: z***@home.example", text)
++        self.assertNotIn("zed@", text)
++
++    def test_invoice_shows_the_masked_email_it_was_sent_to(self):
++        order_id = self.place([("bread", 2)])
++        text = self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["text"]
++        self.assertEqual(text.split("\n"), [
++            f"Invoice for order {order_id}",
++            "Customer: Anna",
++            "Sent to: a***@example.com",
++            "  2 x bread",
++            "Total with VAT: 1651 Ft",
++        ])
++        self.assertNotIn("anna@", text)
++
++    def test_invoice_email_is_masked_for_staff_too(self):
++        # The invoice is a page customers use, so it is masked for everyone.
++        order_id = self.shop.handle(self.s_staff, "place_order", {"items": [("bread", 1)]})["order_id"]
++        text = self.shop.handle(self.s_staff, "invoice", {"order_id": order_id})["text"]
++        self.assertIn("Sent to: b***@bakery.example", text)
++        self.assertNotIn("bela@", text)
++
++    def test_invoice_without_an_email_has_no_sent_to_line(self):
++        for email in ("", None, "   "):
++            account = self.shop.accounts.create("Nomail", email)
++            order_id = self.shop.handle(Session(account.id), "place_order", {"items": [("bread", 1)]})["order_id"]
++            text = self.shop.handle(Session(account.id), "invoice", {"order_id": order_id})["text"]
++            self.assertNotIn("Sent to", text)
++            self.assertIn("Total with VAT:", text)
++
++    def test_mask_emails(self):
++        self.assertEqual(mask_emails("anna@example.com"), "a***@example.com")
++        self.assertEqual(mask_emails("x@y.hu and bela.kis+shop@bakery.example"), "x***@y.hu and b***@bakery.example")
++        self.assertEqual(mask_emails("no email here"), "no email here")
++
++
+ if __name__ == "__main__":
+     unittest.main()

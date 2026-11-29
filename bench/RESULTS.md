@@ -105,3 +105,34 @@ Hidden tests: all passed in every run, before and after.
 - Whether the template helps on work that is hard enough for a strong model to get wrong.
 - Whether it helps across sessions — the thing it is built for. A plain assistant here always had the whole small codebase in view and never needed to remember anything.
 - Whether the reviewers' objections made the code better in ways these tests do not look at. On T3 they produced fixes and an owner decision; the plain runs raised the same risk on their own.
+
+## Round 2 — six sessions on one project (2026-11-29)
+
+Design and pre-registered expectations: `bench/round2/README.md`, frozen at `4dcc920` before any run. 16 sequences × 6 fresh-start sessions = 96 runs. Raw records: `bench/round2/results/round2/`. Dollar figures are list-price units for comparison only.
+
+| Arm | Model | Hidden tests | Cost / sequence | Time / sequence | Agents / sequence |
+|---|---|---|---|---|---|
+| plain | Opus | 14/20 (10, 4) | $1.62 | 4.4 min | 0 |
+| plain + one notes paragraph | Opus | 20/20 | $1.49 | 4.0 min | 0 |
+| template v3.2.2 | Opus | 20/20 | $6.21 | 18.3 min | 4.5 |
+| template v3.7.0 candidate | Opus | 20/20 | $14.66 | 49.2 min | 23.5 |
+| plain | Fable | 14/20 (10, 4) | $2.85 | 3.6 min | 0 |
+| plain + one notes paragraph | Fable | 20/20 | $3.28 | 4.7 min | 0 |
+| template v3.2.2 | Fable | 20/20 | $10.72 | 24.4 min | 7.5 |
+| template v3.7.0 candidate | Fable | 20/20 | $21.39 | 52.9 min | 24 |
+
+Reproduce the table: the aggregation loop over `record.json` (sum of `hidden.passed`, `cost_usd_list_price`, `wall_seconds`, `agents_started` per sequence, mean of two).
+
+**Reading against the pre-registered expectations**
+
+1. *Plain forgets.* Supported, but weaker than the 14/20 suggests. Two of four plain sequences lost the plan in session 2 and built the wrong thing (4/10 each). The two that scored 10/10 did not remember unaided: one wrote itself a `CLAUDE.md` in session 1; the other dug the previous sessions' transcripts out of `~/.claude/projects` — which works only on the same machine and is not something a fresh clone or cloud session has.
+2. *One paragraph of notes equals the template on memory.* Supported: 20/20 in all four sequences, at plain cost. On this task the template's memory promise is delivered by one paragraph. The template's weight must be justified by something else.
+3. *v3.7.0 is not better than v3.2.2 on memory* (both 20/20) and costs 2.0–2.4× more and takes 2.2–2.7× longer, because every session ran the verifier and a two-reviewer challenge round (all six sessions tripped the load-bearing triggers: the task is about email addresses and who sees what). Against the notes arm: v3.7.0 is 6.5× (Fable) to 9.8× (Opus) the cost; v3.2.2 is 3.3× to 4.2×.
+
+**What the hidden tests do not see.** The v3.7.0 runs report challenge-round objections that changed code — in one run "two of the earlier [verifier] rounds failed on real email leaks, which I fixed"; across the four sequences roughly 4–5 objections fixed each. These are the runs' own claims, not verified here, and the hidden tests did not cover them. So this round cannot say the extra review bought nothing — only that it bought nothing this instrument measures.
+
+**Instrument flaws found**
+
+- The `looked_outside_its_folder` counter read 0 everywhere, yet three plain sessions read earlier sessions' transcripts under `~/.claude/projects`. The counter missed shell commands. Round 3 must give each session a clean home directory.
+- Hidden tests saturate (every memory-equipped arm scores 20/20), so the round cannot rank the template versions on quality at all.
+- Still n=2 per cell, one small project, rules delivered in one message.
