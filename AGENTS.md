@@ -6,7 +6,7 @@ Project instructions for AI coding assistants, following the open [AGENTS.md sta
 
 A business-focused starter template for building products with AI coding assistants. It ships with documentation templates and a pre-built AI team of skills and agents. All files are pre-filled with a generic working example; the `start` skill replaces the example with the user's real project.
 
-If `docs/project_spec.md` still describes the example order-management product, this template is untouched — welcome the user and offer to run the `start` workflow before anything else.
+If `docs/project_spec.md` still carries the `template-state: untouched-example` marker, this template is untouched — welcome the user and offer to run the `start` workflow before anything else.
 
 ## Project documentation
 
@@ -19,6 +19,7 @@ These documents are the project's long-term memory. Prefer updating them over le
 | `docs/house_rules.md` | The owner's non-negotiables — re-read before adding costs, dependencies, or touching anything sensitive |
 | `docs/decisions.md` | One-line decision log — appended automatically by the workflows whenever a decision is made |
 | `docs/ledger.md` | The team beyond the standing six (each hire with a card) and what delegated work cost and proved — maintained by the workflows; opened on demand, never loaded by default |
+| `docs/template_feedback.md` | What this project learned about the *template* — one line per defect or workaround, sent upstream as a field report on the owner's yes; created on first use |
 | `docs/brainstorm.md` | Scratchpad for ideas before they are ready for the spec |
 | `docs/project_status.md` | Current progress, active phase, upcoming milestones |
 | `docs/changelog.md` | Version history and notable changes |
