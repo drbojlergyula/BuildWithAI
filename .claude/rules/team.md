@@ -1,3 +1,11 @@
+---
+paths:
+  - "docs/ledger.md"
+  - "**/docs/ledger.md"
+  - ".claude/agents/**"
+  - ".claude/skills/learned-*/**"
+---
+
 # The governed team — who is hired, what it cost, what it proved
 
 The owner runs the project like a company: a chief of staff proposes who to hire and who to let go, and the owner decides. This rule is the single normative statement; skills state only their own step. Two parts: a **ledger** (what delegated work cost and proved) and a **staffing plan** (who is on the team, and why). Both live in `docs/ledger.md` — never loaded by default; opened by briefings, the staffing pass, and `doc-sync-check`.

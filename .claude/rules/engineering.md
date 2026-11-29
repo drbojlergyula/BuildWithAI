@@ -1,3 +1,34 @@
+---
+paths:
+  - ".github/**"
+  - "**/migrations/**"
+  - "**/*migration*"
+  - "**/*schema*"
+  - "**/*auth*"
+  - "**/*login*"
+  - "**/*session*"
+  - "**/*permission*"
+  - "**/*crypt*"
+  - "**/package.json"
+  - "**/package-lock.json"
+  - "**/requirements*.txt"
+  - "**/pyproject.toml"
+  - "**/go.mod"
+  - "**/Cargo.toml"
+  - "**/.env*"
+  - "**/Dockerfile*"
+  - "**/docker-compose*"
+  - ".claude/skills/build-next/**"
+  - ".claude/skills/fix-bug/**"
+  - ".claude/skills/new-feature/**"
+  - ".claude/skills/go-live/**"
+  - ".claude/skills/night-shift/**"
+  - ".claude/skills/adopt-project/**"
+  - ".claude/skills/start/**"
+  - ".claude/agents/build-verifier.md"
+  - ".claude/agents/challenger.md"
+---
+
 # Engineering by risk — the evidence layer
 
 Three principles: **risk determines rigor**; **agents make claims, gates produce evidence**; **the routine path stays free.** Everything below serves those three. A non-engineer never needs to read this file — it works underneath.

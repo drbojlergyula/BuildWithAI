@@ -12,7 +12,7 @@ Opened on demand by `/build-next` and `/night-shift`; not loaded otherwise. It c
 
 **The loop:**
 
-1. **Plan.** For each story: what it depends on, which parts of the system it touches (`docs/architecture.md`), its work tier (the delegation matrix in `AGENTS.md`) and its change tier (`.claude/rules/engineering.md`, path and content triggers as the floor). A story smaller than its own packet is done in place.
+1. **Plan.** For each story: what it depends on, which parts of the system it touches (`docs/architecture.md`), its work tier (the delegation matrix in `.claude/rules/delegation.md`) and its change tier (`.claude/rules/engineering.md`, path and content triggers as the floor). A story smaller than its own packet is done in place.
 2. **Dispatch — one writer at a time.** One work packet per story — story, acceptance criteria, architecture constraints, binding house rules, related decisions — to a builder in a fresh context. The next builder starts when the last story is verified. Read-only work may run side by side: research, exploration, and the challenge reviewers.
 3. **Reconcile.** Read the report's *Story* and *Status* against the packet you sent. A report for a different story, or a second one for a closed story, is discarded. `PARTIAL` → re-dispatch the *Not done* list once. `BLOCKED` → the question goes to the owner, who is here.
 4. **Verify.** The `build-verifier`, fresh context, with the change tier's evidence gates. A failed gate is a FAIL.

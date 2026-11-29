@@ -1,3 +1,10 @@
+---
+paths:
+  - "docs/house_rules.md"
+  - "**/docs/house_rules.md"
+  - "standards.md"
+---
+
 # House rules are binding
 
 `docs/house_rules.md` holds the owner's non-negotiables. This rule is the single normative statement of how they are enforced; skills state only their workflow-specific consequence.
