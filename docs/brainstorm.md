@@ -21,12 +21,47 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
+### Daytime orchestration with a challenge round — the design *(step 2 of the fleet loop; designed 2026-11-30, awaiting the owner's go)*
+
+**What it is for.** Today the coordinator loop — break the work down, hand out packets, reconcile reports, verify independently — exists only at night. By day `/build-next` builds one story in the session itself. The owner's pattern needs the general manager by day too, and needs the agents to challenge each other's work without the round table that the evidence rejected.
+
+**What stays exactly as it is.** One story, ROUTINE: `/build-next` behaves as today — no plan, no packets, no challenge, no extra question. The canonical cases still hold.
+
+**When orchestration starts.** Only when the owner names a *feature* (or a phase) that holds two or more stories. One confirmation, showing the run plan in a few lines: the order, who builds each story (the `builder`, or a hire whose card fits), the model tier and why, and where a challenge round will run.
+
+**The loop, by day.** The session is the coordinator — the same seat that plays chief of staff in the staffing pass; no new agent for it.
+1. *Plan.* Stories, their dependencies, which parts of the system each touches, work tier and change tier.
+2. *Dispatch.* One packet per story to a builder with a fresh context. **Writes are sequential:** one builder at a time. Only read-only work runs side by side — research, exploration, and the challenge reviewers.
+3. *Reconcile.* The report's *Story* and *Status* against the packet (the v3.2.2 contract). PARTIAL → re-dispatch the remainder once. BLOCKED → the question goes to the owner, who is present.
+4. *Verify.* The `build-verifier`, fresh context, gates by tier — unchanged.
+5. *Challenge* — LOAD-BEARING and above only (see below).
+6. *Record.* A ledger line per agent; status; decisions; one closing briefing: built and verified · objections raised, resolved, still open · what delegated work cost.
+Two verifier failures on one story stop the run and bring the owner in.
+
+**The challenge round.** Two reviewers for a LOAD-BEARING change, three for an IRREVERSIBLE one. Each gets the same material — the change, the story, the acceptance criteria, the related decisions — and a different *lens*: what could go wrong for the data or the security · does it do what the story promised a user · is it simpler than it needs to be, or more fragile. They work at the same time and never see each other's answers.
+- Each returns objections with evidence — where in the change, how to reproduce — or says plainly that it found none.
+- The coordinator merges them **by claim, never by count**: an objection stands on its evidence, not on how many reviewers raised it. No voting.
+- The builder gets the list **once**: fix it, or answer it in writing. The verifier runs again.
+- Whatever is still disputed goes to **one decider** — the owner by day, the `owner-proxy` at night — as a decision card with the dissent quoted word for word. One round, no back-and-forth.
+
+**Honest limits.** Reviewers on the same model share blind spots; different lenses reduce that and do not remove it. In Codex and Copilot the reviewers are roles adopted in one session, labelled `same-session role` — weaker independence, said so in the briefing. A round costs two or three agent runs: recent trial agents here used 107,000–136,000 tokens each, so expect a few hundred thousand tokens per round *(an estimate from those runs — the first real round gets measured in the ledger)*.
+
+**Where the text lives.** One statement of the loop, in a file opened on demand (not an always-loaded rule); `/build-next` and `/night-shift` both point to it. The night keeps what is the night's own: the proxy, the branches, the caps. Moving the night's loop text is done verbatim, checked line for line.
+
+**Not in this version.** Agents messaging each other · voting · several builders writing at once (first measure whether sequential building is actually the bottleneck) · an engine of our own (2026-09-10 stands — the assistant's native subagents carry it).
+
+**How it gets tested before release.** A scratch project with code, a two-story feature, and a planted load-bearing flaw the verifier's behaviour check would pass (a missing ownership check, say). The question the trial must answer: does the challenge round catch it? And on a clean change: does it stay quiet instead of inventing objections?
+
+**Kill criteria.** Drop the challenge round if ten real rounds pass without an objection that changed the code. Drop daytime orchestration if the benchmark (step 4) shows it costs more and delivers no better than `/build-next` story by story.
+
+**Three decisions for the owner:** (1) a seventh standing agent for the reviewers, or reuse an existing one; (2) writes sequential in the first version; (3) when the challenge round runs by default.
+
 ### The fleet loop — six steps to a template that learns from its own projects *(agreed with the owner 2026-11-30; step 1 built in v3.4.0)*
 
 **Prompted by:** the owner runs many projects on this template and none of them reported anything back — the tcgradar bug reached the template by hand. Plus the owner's asks after the market study: self-improvement, scheduled nights, real orchestration between agents in place of the rejected round table, and a benchmark that is useful rather than decorative.
 
 1. **Field reports** — *built, v3.4.0.* A project notes what the template got wrong in `docs/template_feedback.md`; `/template-update` and `/doc-sync-check` send the unsent lines upstream as an issue, with ledger and scorecard numbers. Never product content. Asks first unless the house rules say `Field reports: send without asking`. *Known limit:* a cloud session scoped to one repository cannot open an issue on another — it hands the owner the text instead. *Not built:* the template-side weekly digest of incoming reports (waits for step 6).
-2. **Daytime orchestration with a challenge round** — *designed, not built.* The night's orchestrator loop made available by day: one coordinator breaks a feature down, hands out packets, reconciles the reports, and sends work to the independent verifier. Parallel only where the work is independent (research, review, separate modules); one writer per area. For LOAD-BEARING decisions, a challenge round: two or three reviewers who never see each other's answers; the builder gets the objections once; one decider; dissent recorded word for word. This is the supported form of "the agents challenge each other". Runs on the assistant's native primitive in Claude Code and sequentially elsewhere — no engine of our own (2026-09-10 stands).
+2. **Daytime orchestration with a challenge round** — *designed in full in the entry above; not built.*
 3. **Learned skills — an experiment.** The agent may learn *how to do* things; it may not rewrite *what it is judged by*. A recipe distilled from the project's own verified, repeated work becomes a skill under `.claude/skills/learned/` with no approval step; the next briefing lists it in one line and the owner says "drop" if they disagree. Guards: no new permissions; a count cap; unused ones expire; every change is its own save point. Web content as a source only when the owner asks for it explicitly, and then the skill records its source. The measuring stick — rules, gates, the verifier, house rules, existing skills — stays proposal-plus-yes. A recipe that appears in several projects travels upstream through step 1.
 4. **A small benchmark, used three ways.** Four tasks, two arms (template / plain single agent), two runs each to start. Uses: decide what to delete (run the template minus one part), gate releases (did this version get worse or dearer?), and choose model tiers on evidence. The fleet's field reports are the second instrument. Cost is real — measure the first run's tokens before scaling up.
 5. **The verification record inside `/go-live`** — not a new skill. One shareable page from what the brain already holds: decided, rejected and why, what the tests caught, what delegated work cost, what is *not* verified.

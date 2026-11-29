@@ -50,7 +50,8 @@ One line each — the full story is in `docs/changelog.md`.
 **Next (manual steps for the owner):**
 - ✅ v3.2.3 merged, tagged and released (2026-11-28)
 - ✅ v3.3.0 merged, tagged and released (2026-11-29)
-- Merge the current branch, then tag `v3.4.0` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.4.0 merged, tagged and released (2026-11-29)
+- **Decide on the daytime-orchestration design** in `docs/brainstorm.md` — three decisions for the owner there
 - **Turn field reports on across the owner's projects**: run `/template-update` in each, add `Field reports: send without asking` to its house rules — the fleet is the template's only real-world evidence, and until now none of it came back
 - **Use the governed team on a real project and read the ledger after ten runs** — the kill criteria in `.claude/rules/team.md` are only worth something if someone checks them
 - Publish a benchmark of the template against a plain single agent on the same tasks (cost and result) — the template still has no outcome numbers of its own
