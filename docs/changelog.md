@@ -10,6 +10,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.4.0 — 2026-11-30: The template learns from the field
+
+The owner runs many projects on this template; until now none of them told the template anything. The one field bug that did arrive (v3.2.3) came by hand.
+
+### Added — field reports
+- When work in a project shows the *template* was wrong — contradicting rules, a gate on routine work, a step that did not fit, a workaround — the session adds one line to `docs/template_feedback.md` (created on first use). Silently, as part of the work.
+- `/template-update` and `/doc-sync-check` assemble the unsent lines into a field report, with the ledger totals and night scorecard as numbers only, and send it to the template's repository as an issue labelled `field-report`.
+- **About the template, never the product:** no code, no customer or business detail. The secret-scan patterns run over the text first.
+- **Consent:** the owner sees the exact text and says yes each time, unless the house rules carry `Field reports: send without asking`.
+- **Known limit:** a session that cannot reach the template's repository (a cloud session scoped to one repo, for instance) gives the owner the finished text to paste.
+- A `field-report` issue form in the template repository gives incoming reports one shape.
+
+### Planned, not built
+`docs/brainstorm.md` now holds the agreed order for what follows: daytime orchestration with a challenge round, learned skills as an experiment, a small benchmark, the verification record inside `/go-live`, and scheduled runs (reversing the 2026-07-22 rejection, with expiry and self-pause).
+
+**For projects:** run `/template-update`. No migration — the feedback file is created on first use.
+
+---
+
 ## v3.3.0 — 2026-11-29: The governed team
 
 The owner's working pattern on every project — act as chief operating officer, have a chief of staff break the product down, hire virtual co-workers, seat them at a round table — put to a four-track market study before building. Verdict: build the governed half, drop the conversational half.

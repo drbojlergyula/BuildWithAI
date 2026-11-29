@@ -48,6 +48,10 @@ Checks that all project documents are consistent with each other and up to date.
    - Any hire with `memory`, `model: inherit`, or tools wider than the `builder`'s is out of bounds — flag it.
    - Ledger hygiene: a token figure with no source, or a total not labelled *delegated work only*, is a claim, not a measurement.
 
+   **Template feedback** *(if `docs/template_feedback.md` exists)*
+   - Unsent lines waiting? Offer to send them as a field report (`.claude/rules/documentation.md`) — the owner sees the exact text first, unless the house rules say `Field reports: send without asking`.
+   - Any line that names the product, quotes code, or carries customer or business detail does not belong in a report: flag it and propose the rewording.
+
    **Decision-log lifecycle**
    - Is `docs/decisions.md` past ~100 lines? Flag it for consolidation per the documentation conventions: old ratified night-shift rulings fold into thematic one-liners; LESSON lines, reversals, and house-rule changes stay verbatim.
    - Do the README's claims about available tools, skills, and agents match the actual files in `.claude/`?

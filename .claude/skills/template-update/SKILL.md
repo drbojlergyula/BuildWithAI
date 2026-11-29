@@ -82,6 +82,7 @@ If the template's changelog marks any version in the range as needing **migratio
 4. Write the new version to `.claude/template-version`.
 5. If the project has the validator (`.github/scripts/validate_template.py`), run it.
 6. Record: one line in `docs/decisions.md` (`date — updated template v[base] → v[target] — [why]`), a changelog entry, then the `/update-docs-and-commit` workflow.
+7. **Send the field report** (`.claude/rules/documentation.md`). If `docs/template_feedback.md` holds unsent lines: mark any that the versions just installed already fix as `fixed in v[X]` (the template's changelog says so) and do not send those; assemble the rest with the ledger totals and night scorecard, show the owner the exact text, and send it on their yes — or straight away if the house rules say `Field reports: send without asking`. No reach to the template's repository → give the owner the text to paste. An update is the natural moment: the project is talking to the template anyway.
 
 ## Rules
 
