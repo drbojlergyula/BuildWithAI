@@ -42,6 +42,12 @@ skills_dir = ROOT / ".claude" / "skills"
 skills = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
 if not skills:
     errors.append("No skills found in .claude/skills/")
+LEARNED_FORBIDDEN_FIELDS = {"allowed-tools", "tools", "model", "hooks", "permissionmode", "mcpservers", "memory", "effort"}
+LEARNED_MAX_LINES = 60
+LEARNED_CAP = 10
+learned = [s for s in skills if s.name.startswith("learned-")]
+if len(learned) > LEARNED_CAP:
+    errors.append(f".claude/skills/: {len(learned)} learned skills — the cap is {LEARNED_CAP}")
 for skill in skills:
     md = skill / "SKILL.md"
     if not md.is_file():
@@ -53,6 +59,15 @@ for skill in skills:
             errors.append(f"{md.relative_to(ROOT)}: missing '{field}' in frontmatter")
     if fm.get("name") and fm["name"] != skill.name:
         errors.append(f"{md.relative_to(ROOT)}: frontmatter name '{fm['name']}' != folder '{skill.name}'")
+    # Learned skills (.claude/rules/team.md): a session may write these itself, so the
+    # parts of their bounds a machine can check are checked here, in both modes.
+    if skill.name.startswith("learned-"):
+        granted = sorted(k for k in fm if k.lower() in LEARNED_FORBIDDEN_FIELDS)
+        if granted:
+            errors.append(f"{md.relative_to(ROOT)}: a learned skill may not carry {', '.join(granted)} — it may learn how to do things, never grant itself anything")
+        length = len(md.read_text(encoding="utf-8").splitlines())
+        if length > LEARNED_MAX_LINES:
+            errors.append(f"{md.relative_to(ROOT)}: learned skill is {length} lines — the limit is {LEARNED_MAX_LINES}")
 
 # --- Agents: every .claude/agents/*.md needs name + description
 agents_dir = ROOT / ".claude" / "agents"
@@ -150,7 +165,7 @@ contract = {
     ".claude/agents/builder.md": ("**Story:**", "**Status:**", "**Tests changed:**"),
     ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
     # The governed team: skills write hire cards and ledger lines against this rule.
-    ".claude/rules/team.md": ("**Let go when:**", "lower bound", "never estimated"),
+    ".claude/rules/team.md": ("**Let go when:**", "lower bound", "never estimated", "never rewrite what it is judged by"),
     # The challenge round: the coordinator merges these reports by claim.
     ".claude/agents/challenger.md": ("Lens:", "No objections found under this lens", "Reviewer context:"),
     ".claude/skills/build-next/orchestration.md": ("never by count", "One decider", "one writer at a time"),

@@ -18,6 +18,14 @@ Cap: five alive at once. Each hire has a card; a hire with no ledger line in a c
 
 **Former team:** *(none)*
 
+## What the team has learned
+
+Recipes for jobs this project repeats (`.claude/skills/learned-*`). Ten at most; one unused through a whole completed phase is proposed for removal.
+
+| Skill | Born | From which work | Last used | Times used | Source, if from outside |
+|---|---|---|---|---|---|
+| *(none yet)* | | | | | |
+
 ## Ledger — delegated work only
 
 Tokens and time are copied from what the tool reported for each agent, never estimated. This is a **lower bound**: it does not include the orchestrating session's own spend, and it is not money.

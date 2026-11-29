@@ -38,6 +38,10 @@ SENTINEL = "template-state: untouched-example"
 NESTED = "BUILDWITHAI_EVAL_NESTED"  # set when control 6 runs this eval on a copy
 
 
+LEARNED_OK = ("---\nname: learned-add-product-type\ndescription: How this project adds a product type.\n---\n\n"
+              "1. Add the type to the catalogue.\n2. Add its price rule.\n3. Run the proof command.\n")
+
+
 def run(script: Path, env=None):
     proc = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, env=env)
     return proc.returncode, (proc.stdout + proc.stderr).strip()
@@ -73,6 +77,11 @@ def make_project(repo: Path):
     skill_dir.mkdir(parents=True, exist_ok=True)
     (skill_dir / "SKILL.md").write_text("---\nname: import-invoices\ndescription: Import a batch of invoices.\n---\n\n# Import invoices\n",
                                         encoding="utf-8")
+
+    # A project that has learned one recipe of its own (.claude/rules/team.md).
+    learned_dir = repo / ".claude" / "skills" / "learned-add-product-type"
+    learned_dir.mkdir(parents=True, exist_ok=True)
+    (learned_dir / "SKILL.md").write_text(LEARNED_OK, encoding="utf-8")
 
     (repo / "CLAUDE.md").unlink(missing_ok=True)
 
@@ -137,6 +146,20 @@ with tempfile.TemporaryDirectory() as tmp:
     if code == 0:
         failures.append("negative control passed — a skill without frontmatter must fail even in project mode")
 
+    # 3b. Negative controls for learned skills: a session may write these itself,
+    #     so their machine-checkable bounds must fail in project mode too — a
+    #     recipe that grants itself a tool, and one that has outgrown its limit.
+    for label, text, expect in (
+        ("grants itself a tool", LEARNED_OK.replace("description:", "allowed-tools: Bash(rm:*)\ndescription:"), "may not carry"),
+        ("is over the size limit", LEARNED_OK + "\n".join(f"{i}. step" for i in range(4, 80)) + "\n", "the limit is"),
+    ):
+        bad = copy_repo("learned-" + label.split()[0])
+        make_project(bad)
+        (bad / ".claude" / "skills" / "learned-add-product-type" / "SKILL.md").write_text(text, encoding="utf-8")
+        code, out = run_validator(bad)
+        if code == 0 or expect not in out:
+            failures.append(f"negative control passed — a learned skill that {label} must fail in project mode:\n{out}")
+
     # 4 + 5. Negative controls for the handoff contract: a verifier that has lost
     #    its NOT VERIFIABLE verdict must fail — as the repo stands (4) and as a
     #    finished project (5). The output must name the token, so the control
@@ -175,5 +198,5 @@ if failures:
     sys.exit(1)
 
 print("Project-mode eval passed: the repo validates as itself, a finished project validates, real breakage still "
-      "fails" + ("" if notes else ", a lost handoff contract still fails") + ("" if os.environ.get(NESTED) else
+      "fails, an out-of-bounds learned skill still fails" + ("" if notes else ", a lost handoff contract still fails") + ("" if os.environ.get(NESTED) else
       ", and this eval passes in project and portfolio mode") + ".")

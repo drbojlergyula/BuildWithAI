@@ -55,10 +55,11 @@ Four habits that keep everything smooth:
 - **When something breaks:** type `/fix-bug` and describe what you saw.
 - **When you come back after a break:** type `/put-me-in-context` — instant briefing on where things stand.
 
-Three things that happen on their own, so you know what you are looking at:
+Four things that happen on their own, so you know what you are looking at:
 
 - **A whole feature at once.** Say "build the whole sign-up feature" and Claude first shows you a short plan and waits for your yes.
 - **A second opinion on risky changes.** When something touches sign-in, people's data, or money, extra reviewers read it before it counts as done. If they and the builder disagree, Claude shows you both sides and you choose.
+- **A recipe for jobs you repeat.** The second time you do the same kind of job, Claude may offer to write the steps down so it remembers next time. Say yes or no — and "drop it" removes one later.
 - **A card before any new team member.** Ask for a specialist ("hire me someone for the product photos") and you get a short card to approve first — what it is for, and when it gets let go.
 
 (Already have code — for example from Lovable or Bolt? Run `/adopt-project` instead of `/start` in step 4: it reads your code and builds the project docs around what exists.)

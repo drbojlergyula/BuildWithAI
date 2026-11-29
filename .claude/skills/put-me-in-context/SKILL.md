@@ -20,7 +20,7 @@ One prompt replaces onboarding meetings, status emails, and documentation huntin
 
    - **What this project is** — one paragraph, plain English, no jargon
    - **Current status** — active phase, what is done, what is in progress
-   - **Team and spend** — the hires beyond the standing team with one line each on why they are there, and the ledger totals for the current phase, labelled *delegated work only*. Skip the section if there are no hires and no ledger lines
+   - **Team and spend** — the hires beyond the standing team with one line each on why they are there, and the ledger totals for the current phase, labelled *delegated work only*. Add one line per learned skill written since the last briefing (what it covers; "say 'drop it' to remove"). Skip the section if there are no hires, no ledger lines and nothing learned
    - **House rules in force** — the non-negotiables a newcomer must know before touching anything
    - **Key decisions so far** — the 3–5 most consequential lines from the decision log
    - **Next steps** — the top 3 priorities, in order

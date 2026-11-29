@@ -1,7 +1,7 @@
 {
   "name": "buildwithai-team",
   "displayName": "BuildWithAI — AI Team in a Box",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "An AI team for any project: an advisor with memory, a spec reviewer, an independent QA verifier, a web researcher, a builder, a reviewer who challenges risky changes, and a deputy for overnight runs — plus guided workflows from setup (or adopting existing code) through verified builds to go-live. Grow the team by approving a card, see what the team's work cost, and save progress like a game.",
   "author": {
     "name": "drbojlergyula",

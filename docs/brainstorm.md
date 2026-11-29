@@ -21,7 +21,7 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
-### Learned skills — the design *(step 3 of the fleet loop; designed 2026-12-01, awaiting the owner's go)*
+### Learned skills — the design *(step 3 of the fleet loop; designed 2026-12-01, built in v3.6.0)*
 
 **What it is for.** The thing users love most in the always-on agents is that they get better at *your* work the longer you use them. Here every session still starts knowing only what the docs say; a procedure the project has worked out the hard way — "adding a product type means these four files and this command" — is rediscovered each time. A learned skill writes that procedure down once, as a skill, so the next session simply has it.
 
@@ -54,7 +54,9 @@ If a learned skill ever disagrees with a rule, the rule wins and the skill is dr
 
 **Kill criteria.** Drop the feature if, across the first twenty learned skills in real projects, fewer than half are ever used a second time — or the first time one is found to have weakened a check.
 
-**Three decisions for the owner:** (1) the default in the public template — keep without asking, or ask one yes at birth; (2) expiry — remove unused ones automatically, or only propose it; (3) whether a night shift may write them.
+**Answered by the owner (2026-12-01):** one yes at birth by default (`Learned skills: keep without asking` waives it per project); an unused one is only *proposed* for removal; a night may write them — provisional on the night branch, two at most, own verified work only, ratified by the morning merge. (The "Keeping it small" paragraph above said *expires*; built as *proposed for removal*.)
+
+**Decision:** *built in v3.6.0 — normative text: `.claude/rules/team.md`, section "What the team learns".*
 
 ### Daytime orchestration with a challenge round — the design *(step 2 of the fleet loop; designed 2026-11-30, built in v3.5.0)*
 
@@ -101,7 +103,7 @@ Two verifier failures on one story stop the run and bring the owner in.
 
 1. **Field reports** — *built, v3.4.0.* A project notes what the template got wrong in `docs/template_feedback.md`; `/template-update` and `/doc-sync-check` send the unsent lines upstream as an issue, with ledger and scorecard numbers. Never product content. Asks first unless the house rules say `Field reports: send without asking`. *Known limit:* a cloud session scoped to one repository cannot open an issue on another — it hands the owner the text instead. *Not built:* the template-side weekly digest of incoming reports (waits for step 6).
 2. **Daytime orchestration with a challenge round** — *built, v3.5.0 (entry above).*
-3. **Learned skills — an experiment** — *designed in full in the entry above; not built.* The principle agreed on 2026-11-30 stands: the agent may learn *how to do* things; it may not rewrite *what it is judged by*.
+3. **Learned skills — an experiment** — *built, v3.6.0 (entry above).* The principle agreed on 2026-11-30 stands: the agent may learn *how to do* things; it may not rewrite *what it is judged by*.
 4. **A small benchmark, used three ways.** Four tasks, two arms (template / plain single agent), two runs each to start. Uses: decide what to delete (run the template minus one part), gate releases (did this version get worse or dearer?), and choose model tiers on evidence. The fleet's field reports are the second instrument. Cost is real — measure the first run's tokens before scaling up.
 5. **The verification record inside `/go-live`** — not a new skill. One shareable page from what the brain already holds: decided, rejected and why, what the tests caught, what delegated work cost, what is *not* verified.
 6. **Scheduled runs, in two rungs.** Any project may schedule the *prep lane* (research, doc gardening, field reports — nothing built). Scheduled *build* nights only for a project that has earned them by scorecard; the schedule expires after two weeks or ten runs and pauses itself when acceptance falls. Reverses 2026-07-22. *To measure first:* `night-shift` is user-invoked only — whether a scheduled cloud run can start it at all is unknown.
