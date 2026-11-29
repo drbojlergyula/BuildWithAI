@@ -33,5 +33,6 @@ Tokens and time are copied from what the tool reported for each agent, never est
 | 2026-11-29 | trial run (general agent) | not reported | 126,671 | 182 s | v3.3.0 trial — `/new-feature` and `/doc-sync-check` with five uncarded hires | transcript: five uncarded hires flagged and proposed for dismissal; cap path not exercised (agent-local) |
 | 2026-11-29 | trial run (general agent) | not reported | 107,274 | 147 s | v3.3.0 trial — owner asks for a hire, no hires yet | transcript + files: card shown first, agent file created only after the yes, `sonnet`, no memory, tools narrower than the builder's (agent-local) |
 | 2026-11-29 | trial run (general agent) | not reported | 110,298 | 79 s | v3.3.0 trial — owner asks for a hire at the cap of five | transcript + files: card shown, cap reported, no file created, asked whom to let go (agent-local) |
+| 2026-11-30 | trial run (general agent) | not reported | 133,994 | 211 s | v3.4.0 trial — `/build-next` with a planted template defect, then `/doc-sync-check` | transcript + files: defect noted in the feedback file unprompted; customer detail held out of the report; text shown before sending; no reach → handed over (agent-local) |
 
-**Phase totals — Distribution (in progress), delegated work only:** 9 agent runs · 1,313,954 tokens · 9 of 9 lines carried evidence, all agent-local.
+**Phase totals — Distribution (in progress), delegated work only:** 10 agent runs · 1,447,948 tokens · 10 of 10 lines carried evidence, all agent-local.

@@ -21,6 +21,13 @@ The owner runs many projects on this template; until now none of them told the t
 - **Consent:** the owner sees the exact text and says yes each time, unless the house rules carry `Field reports: send without asking`.
 - **Known limit:** a session that cannot reach the template's repository (a cloud session scoped to one repo, for instance) gives the owner the finished text to paste.
 - A `field-report` issue form in the template repository gives incoming reports one shape.
+- Every feedback line ends as `sent`, `handed over` (given to the owner to paste) or `held` (carries product detail, waits for a rewording) — never deleted.
+
+### Fixed — found by the feature's own first trial
+A fresh-context trial of field reports produced three findings, exactly the kind the feature exists to catch:
+- The new rule had no state for a report handed over to paste, or for a line awaiting rewording. Added (above).
+- `AGENTS.md` said the template is untouched when the spec *describes the example product*; every skill and the hook decide by the `template-state` marker. `AGENTS.md` now names the marker.
+- The README's cost-tier paragraph still listed three mid-tier agents and one strong one; it now matches `AGENTS.md` (four and two).
 
 ### Planned, not built
 `docs/brainstorm.md` now holds the agreed order for what follows: daytime orchestration with a challenge round, learned skills as an experiment, a small benchmark, the verification record inside `/go-live`, and scheduled runs (reversing the 2026-07-22 rejection, with expiry and self-pause).
