@@ -69,7 +69,7 @@ In an absence window, each night-cycle ends with an **interim briefing** (same f
 > **Night shift report — [date(s)]**
 >
 > **Team and spend** (delegated work only — not your bill): [agents used, by tier · tokens the tool reported · how many reports carried evidence]
-> **Built and verified** (on `night/<date>`): [story — one line each, verifier verdict and context (isolated / same-session role); for load-bearing work, the challenge round: objections raised / fixed / answered / ruled on]
+> **Built and verified** (on `night/<date>`): [story — one line each, verifier verdict and context (isolated / same-session role); for load-bearing work, the challenge round: objections raised / fixed / ruled on / notes carried as follow-ups]
 > **Built, awaiting your check:** [stories the verifier could not exercise here — what to click or run to confirm each; none of these counts as verified]
 > **Decided / Assumed on your behalf:** [each with grounds/basis — tagged in `docs/decisions.md`; disagreeing with an assumption is a small, local redo]
 > **Implemented awaiting your merge** — one decision card per BRANCH, in plain words:

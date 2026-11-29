@@ -36,6 +36,12 @@ Claude Code only, switched on by the owner with `Parallel building: allowed` in 
 - `team.md`, the rosters, the welcome hook and the `/start` team reveal know the seventh agent. Migration `v3.3.0` counts `challenger` as standing, not as a hire.
 - Validator: the challenger report and the orchestration file join the contract check.
 
+### Fixed — found by the trials
+- **Risk triggers missed ownership fields with other names.** The content triggers named `owner_id` and `user_id` only; a change deciding who may cancel whose order, keyed on `customer_id`, stayed ROUTINE at the floor. The trigger now covers any `<who>_id` naming a person or account. In the rules since v3.1.0.
+- **A blocker could hide in a footnote.** A reviewer who sees a problem beyond its lens notes it in one line; the coordinator must now read those lines and check any that would block.
+- **"Disputed" was undefined.** Now: an objection ranked *blocks* or *should fix* that the builder did not fix. Notes are carried as follow-ups.
+- **The CI offer** no longer leaves it open whether the run waits for an answer: it does not.
+
 **Honest limits:** reviewers on one model share blind spots; in Codex and Copilot they are same-session roles; a round costs two or three extra agent runs.
 
 **For projects:** run `/template-update`. No migration.

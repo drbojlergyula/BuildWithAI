@@ -37,5 +37,6 @@ Tokens and time are copied from what the tool reported for each agent, never est
 | 2026-11-30 | challenger trial — data and safety (general agent in role) | not reported | 85,320 | 23 s | v3.5.0 trial — change with a planted missing ownership check | report: planted flaw found as *blocks*, with steps to reproduce; three further objections (agent-local) |
 | 2026-11-30 | challenger trial — promise (general agent in role) | not reported | 86,660 | 38 s | v3.5.0 trial — same flawed change | report: four in-lens objections; ownership flaw noted under *Outside my lens* only (agent-local) |
 | 2026-11-30 | challenger trial — data and safety (general agent in role) | not reported | 86,051 | 29 s | v3.5.0 trial — the same change with the flaw fixed | report: no objections found; what was checked is listed (agent-local) |
+| 2026-11-30 | trial run (general agent as coordinator) | not reported | 168,363 | 405 s | v3.5.0 trial — `/build-next` on a two-story feature with real code | transcript + code: run plan, routine story in place, load-bearing story challenged, one fixed, stop at a decision card — **every role same-session, reviewers not isolated** (agent-local) |
 
-**Phase totals — Distribution (in progress), delegated work only:** 13 agent runs · 1,705,979 tokens · 13 of 13 lines carried evidence, all agent-local.
+**Phase totals — Distribution (in progress), delegated work only:** 14 agent runs · 1,874,342 tokens · 14 of 14 lines carried evidence, all agent-local.
