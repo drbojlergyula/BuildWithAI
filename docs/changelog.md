@@ -42,6 +42,9 @@ Claude Code only, switched on by the owner with `Parallel building: allowed` in 
 - **"Disputed" was undefined.** Now: an objection ranked *blocks* or *should fix* that the builder did not fix. Notes are carried as follow-ups.
 - **The CI offer** no longer leaves it open whether the run waits for an answer: it does not.
 
+### Changed — the docs say it in plain words
+The README gained *How the team works together* (one small thing, a whole feature, something risky, hiring a specialist, what it cost, how the template learns — and why the team holds no meetings) and *What is proven, and what is not*. The day-to-day table, the cost section, the beginner guide and the plugin description cover v3.3.0–v3.5.0.
+
 **Honest limits:** reviewers on one model share blind spots; in Codex and Copilot they are same-session roles; a round costs two or three extra agent runs.
 
 **For projects:** run `/template-update`. No migration.
