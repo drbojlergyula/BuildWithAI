@@ -22,6 +22,7 @@ Every time a workflow hands work to an agent, it appends **one line** to the tab
 
 **The staffing pass** is a step, not an agent — the session plays chief of staff. It runs in `/start` (after the team reveal) and `/new-feature` (when the stories need a role nobody covers). It reads the plan and proposes hires and dismissals as cards. Then:
 
+- **The owner may ask for a hire at any time** ("hire me someone for X"). It is handled the same way: write the card first and show it — including an honest *Why not an existing agent* line, even when the answer is "the builder could do this" — check the cap, and create the file only after the owner's yes to the card. Asking is not approving: the card is how the owner sees what the hire is for and when it goes.
 - **The owner approves each card, awake.** The chief of staff proposes; it never appoints. A hire adds a file the session runs under — that is the owner's act. (Unattended, the only path is the night's specialist test in `night-shift`: proxy-ruled, provisional, ratified by merge — with a card like any other hire.)
 - **Bounds, no exceptions:** tools no wider than the `builder`'s · no `memory` · an explicit `model` — `sonnet` unless the card says why it needs more, never `inherit` · never a verifier or a judge · a new file only, replacing and shadowing nothing.
 - **Cap: five hires alive at once**, counted from the files in `.claude/agents/`, not from memory. A sixth needs a dismissal first. (Portfolio repos: the team is shared, so the cap is per repository; each card names its project.)
