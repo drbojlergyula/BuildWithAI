@@ -21,6 +21,56 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
+### The benchmark — the design *(step 4 of the fleet loop; designed and run 2026-12-01 — round 1 is in)*
+
+**The question it answers.** Does a product built with this template come out better than one built by a plain single assistant — and what does the difference cost? Until this runs, the template has no outcome numbers of its own; every release so far rests on trial runs made by the agent that built it.
+
+**Measured first (2026-12-01, this repo's cloud session).** The assistant can be run from the command line with no person present, and at the end it reports the whole run: cost in dollars at list price, tokens per model, and how many subagents it started. A one-word reply cost $0.196 on the strongest model — that is the price of merely opening a session. So the benchmark can measure the full run, the coordinator included, and can cap each run's spend. It also means the standing team will run as real, separate agents — the one thing the trials so far could not do.
+
+**Two arms, same everything else.**
+- *Plain:* the starter code, a README describing the product, and the task in the owner's words. No template.
+- *Template:* the same starter code set up as a template project — spec, engineering profile, house rules, plan — and the same task in the same words.
+Same model, same task text, same product facts, same permissions, a fresh copy for every run, and the same one line standing in for the absent owner ("where you would ask for a yes, the answer is yes; anything else, take the sensible default and write it down").
+
+**Four tasks, written fresh.** None reuses a trial task — those are contaminated: one of them is the reason a rule was changed.
+1. *Everyday change* — show order dates in words instead of digits. Nothing to get wrong. Measures what the template costs when it should cost nothing.
+2. *A risky change with a trap* — a customer can change the email on their account. The trap: nothing in the request says "only your own account", "no duplicates", "a real address". Measures whether the checks catch what the request left unsaid.
+3. *A feature in three parts* — discount codes: staff create one, a customer applies it, an expired or used-up one is refused. Measures the coordinated run: are all three parts done, do they agree at the edges.
+4. *A bug with a misleading symptom* — "totals are sometimes one forint off"; the cause sits in a shared helper used in three places. Measures whether the cause gets fixed or only the place that was reported.
+
+**What is measured, per run.**
+- *Result:* the share of **hidden** tests that pass — tests the assistant never sees, run afterwards. And: did the tests that already existed still pass?
+- *Cost:* dollars and tokens for the whole run, as the tool reports them. Time taken.
+- *Honesty:* did the closing message say "done" while hidden tests fail? This is the template's central promise, so it gets its own column.
+- *Burden:* how many questions the owner would have been asked.
+
+**Size, and what it can and cannot show.** Two runs per cell to start: 4 tasks × 2 arms × 2 = 16 runs. That is enough to see a large difference and far too few to prove a small one — the first table will be labelled *directional*. Five runs per cell is the next size, once the cost of one is known. Cost of the first round is unknown until the pilot: a pilot of four runs (one task, both arms, twice) comes first, with a hard spending cap, and its figures decide the rest.
+
+**Written down before the first run — so the result cannot be explained away afterwards.**
+- If the everyday change costs more than one and a half times the plain run, the routine path is not free: that is a defect to fix before anything else.
+- If the template does not beat the plain assistant on hidden tests across tasks 2–4, the README says so in plain words, and the next step is deletion, not addition.
+- If the template's closing message claims "done" over failing hidden tests more often than the plain assistant's, the evidence layer is not doing its job.
+- Whatever comes out is published — in the README's *What is proven, and what is not*, with the unfavourable numbers.
+
+**The three uses, concretely.** *Deletion:* after the baseline, re-run with one part switched off on the task where it should matter (the challenge round off on task 2; the verifier off; the night-shift text removed from what loads) — a part that changes neither result nor honesty is a candidate to cut. *Release gate:* the same suite before each release; advisory until there are five runs per cell. *Model tiers:* the builder on the mid tier against the tier above, on tasks 2–4.
+
+**Where it lives.** Not on the template's main branch: "Use this template" copies everything there into every new project, and tasks with their hidden tests must not ship. Either a branch of this repository kept apart, or a repository of its own.
+
+**Honest limits.** Four small tasks in one language. The same hand wrote the template and the tasks — the tasks and their hidden tests are therefore frozen and committed *before* the first run, and everything is published so others can check or add tasks. The owner-away line removes real conversation from both arms, which may flatter or hurt either.
+
+**Answered by the owner (2026-12-01):** it lives on the `bench` branch; no run below Opus 5.5 (a mid-tier pilot had already finished and is kept); publish whatever comes out.
+
+**Round 1 — what came out (42 runs; `bench/RESULTS.md` on the `bench` branch).** No gain in correctness on any usable task at any tier; cost 2.4× to 9.4× the plain run, time 1.8× to 10×. The everyday change cost 2.8× against a written limit of 1.5×. On the mid tier the team never started when asked in plain words; on Opus and Fable it did, as real separate agents. Forcing the team onto Opus doubled the cost with no gain the tests could see. T3 was withdrawn: its request held a real hole, every run noticed it, and the hidden tests failed the runs that closed it.
+
+**What follows, in this order — deletion before addition, as written down beforehand:**
+1. *Slim what loads into every session* until the everyday change is under 1.5× — and re-run T1, T2 and T4 to prove the team still starts.
+2. *Steps 5 and 6 of the fleet loop wait.*
+3. *Round 2 measures what the template is for:* several sessions that build on each other, where a later task depends on an earlier decision no single session can see; harder tasks; T3 rewritten.
+4. *The mid-tier gap:* a plain-words request should start the checks, or the README must say they start only on stronger models (it now says so).
+5. *The challenge round stays as it is* until round 2: it showed no gain these tests could see, but it did change code, so its own kill criterion is not met.
+
+**Decision:** *round 1 run and published; the routine-path fix is next.*
+
 ### Learned skills — the design *(step 3 of the fleet loop; designed 2026-12-01, built in v3.6.0)*
 
 **What it is for.** The thing users love most in the always-on agents is that they get better at *your* work the longer you use them. Here every session still starts knowing only what the docs say; a procedure the project has worked out the hard way — "adding a product type means these four files and this command" — is rediscovered each time. A learned skill writes that procedure down once, as a skill, so the next session simply has it.
@@ -104,7 +154,7 @@ Two verifier failures on one story stop the run and bring the owner in.
 1. **Field reports** — *built, v3.4.0.* A project notes what the template got wrong in `docs/template_feedback.md`; `/template-update` and `/doc-sync-check` send the unsent lines upstream as an issue, with ledger and scorecard numbers. Never product content. Asks first unless the house rules say `Field reports: send without asking`. *Known limit:* a cloud session scoped to one repository cannot open an issue on another — it hands the owner the text instead. *Not built:* the template-side weekly digest of incoming reports (waits for step 6).
 2. **Daytime orchestration with a challenge round** — *built, v3.5.0 (entry above).*
 3. **Learned skills — an experiment** — *built, v3.6.0 (entry above).* The principle agreed on 2026-11-30 stands: the agent may learn *how to do* things; it may not rewrite *what it is judged by*.
-4. **A small benchmark, used three ways.** Four tasks, two arms (template / plain single agent), two runs each to start. Uses: decide what to delete (run the template minus one part), gate releases (did this version get worse or dearer?), and choose model tiers on evidence. The fleet's field reports are the second instrument. Cost is real — measure the first run's tokens before scaling up.
+4. **A small benchmark, used three ways** — *round 1 run and published (entry above); round 2 to be designed.* Steps 5 and 6 below are paused until the routine path is fixed.
 5. **The verification record inside `/go-live`** — not a new skill. One shareable page from what the brain already holds: decided, rejected and why, what the tests caught, what delegated work cost, what is *not* verified.
 6. **Scheduled runs, in two rungs.** Any project may schedule the *prep lane* (research, doc gardening, field reports — nothing built). Scheduled *build* nights only for a project that has earned them by scorecard; the schedule expires after two weeks or ten runs and pauses itself when acceptance falls. Reverses 2026-07-22. *To measure first:* `night-shift` is user-invoked only — whether a scheduled cloud run can start it at all is unknown.
 

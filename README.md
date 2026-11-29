@@ -158,9 +158,9 @@ AI assistants bill by the token, and the fastest way to burn a monthly budget is
 
 - **The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, `builder`, and `challenger` do routine work — checklist reviews, QA runs, web research, building well-specified stories, reviewing risky changes — and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest one, because judgment is what is worth paying for. Claude Code enforces this automatically (the agents are pinned to Sonnet); in Copilot or Codex, honour the tier with your tool's model picker — the rule is stated in `AGENTS.md`, which every assistant reads. (We deliberately skipped Haiku for QA: a false "PASS" is the most expensive token in the system.)
 - **The docs brain is itself the token saver.** A tight `project_status.md` read at session start replaces re-explaining your project in chat every day. Keep the docs pruned — the conventions in `.claude/rules/documentation.md` enforce this.
-- **Match the model to the moment.** Run the daily `/build-next` rhythm on a mid-tier model; switch up for the `/start` interview, architecture decisions, and advisor reviews. Every tool has a switch: `/model` in Claude Code (`/cost` shows session usage), the model picker in Copilot, `/model` in Codex.
+- **Match the model to the moment — and know what you give up.** In our own benchmark, on the mid-tier model the team *did not start* when the work was asked for in plain words: no independent checker, no reviewers. On the stronger tiers it did. So on a mid-tier model, type `/build-next` rather than describing the work, or expect the assistant to check its own work. Run the daily `/build-next` rhythm on a mid-tier model; switch up for the `/start` interview, architecture decisions, and advisor reviews. Every tool has a switch: `/model` in Claude Code (`/cost` shows session usage), the model picker in Copilot, `/model` in Codex.
 - **You can see where the team's usage went.** `docs/ledger.md` records, per job, which team member ran, on which model, and how much usage the tool reported. It counts handed-out work only, so treat it as a floor — and nobody has to guess a number: where the tool reports nothing, the ledger says so.
-- **Second opinions are for risky changes only.** Reviewers run when a change touches sign-in, data, money, or anything that cannot be undone — never for everyday work. In our own trial one reviewer used about 26,000 tokens on a small change. Too much for your project? One line in your house rules turns it down or off: `Challenge round: irreversible only` or `Challenge round: off`.
+- **Second opinions are for risky changes only — and they are not cheap.** Reviewers run when a change touches sign-in, data, money, or anything that cannot be undone — never for everyday work. In our benchmark a risky change with a checker and two reviewers cost four to five times what a plain assistant spent on the same task, and more than that when the reviewers ran on a stronger model. Too much for your project? One line in your house rules turns it down or off: `Challenge round: irreversible only` or `Challenge round: off`.
 - **AI spend is a house rule.** The `/start` interview asks for your AI budget alongside hosting, it lands in `docs/house_rules.md`, and the advisor checks it like any other non-negotiable.
 
 ---
@@ -279,7 +279,18 @@ We would rather tell you than have you find out.
 
 - **Checked automatically on every change to this template:** that every skill, agent and rule file is present and well-formed, and that the template still validates after it becomes a real project.
 - **Checked by trial runs** (an AI following the instructions on a practice project, one run per case): the hiring cards, the cap on hires, the ledger, the reports back to the template, the learned recipes, and the reviewers — including a planted security mistake that the tests missed and a reviewer caught.
-- **Not yet proven:** that a product built with this template comes out better than one built by a single plain assistant. There is no head-to-head comparison yet. Several builders working at the same time is an advanced option that has not been trialled at all. And outside Claude Code, the reviewers are the same assistant wearing different hats — still useful, but less independent, and the reports say so.
+- **Measured against a plain assistant — and it did not win.** We ran the template (v3.6.0) against a single plain assistant on four small tasks with hidden tests, 42 runs across three model tiers ([tasks, harness and every transcript](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)).
+
+  | | Plain assistant | With this template |
+  |---|---|---|
+  | Hidden tests passed (three usable tasks) | all, in every run | all, in every run |
+  | Cost of an everyday change | 1× | **2.8×** |
+  | Cost of a risky change or a bug fix | 1× | **2.4× to 9.4×** — lowest on the mid tier, where the team never started; highest with reviewers on a strong model |
+  | Time | 1× | 1.8× to 10× |
+
+  Read it plainly: on small, single-sitting tasks, a strong plain assistant already gets everything right, and the template adds cost without adding correctness. The everyday-change figure breaks our own limit (1.5×) and is the next thing we fix. One of the four tasks had to be withdrawn — it contained a real security hole, and the tests punished the runs that closed it; that was our mistake, not theirs. Two runs per cell: this is a direction, not proof.
+- **Not measured at all yet:** the thing this template is built for — a project that still makes sense in week two, across many sessions, when no single session can see everything. Every benchmark run was one sitting on a tiny codebase. Until that is measured, we do not claim the template produces a better product. What it does produce, visibly, is a record: what was decided, what was checked and by whom, and what is waiting for you.
+- **Also not proven:** several builders working at the same time (an advanced option, never trialled). And outside Claude Code, the reviewers are the same assistant wearing different hats — still useful, but less independent, and the reports say so.
 
 ## How compatibility works now
 

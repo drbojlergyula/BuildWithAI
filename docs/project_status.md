@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** December 1, 2026 (v3.6.0 — learned skills: recipes for jobs a project repeats, bounded so they can never carry a permission or touch a check)
+**Last Updated:** December 1, 2026 (benchmark round 1 published: no gain in correctness on small tasks at 2.4× to 9.4× the cost — the routine path gets slimmed next; new features wait)
 **Project Start:** April 2026
 
 ---
@@ -53,7 +53,11 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ v3.3.0 merged, tagged and released (2026-11-29)
 - ✅ v3.4.0 merged, tagged and released (2026-11-29)
 - ✅ v3.5.0 merged, tagged and released (2026-11-30)
-- Merge the current branch, then tag `v3.6.0` (match the version in `.claude-plugin/plugin.json`)
+- ✅ v3.6.0 merged, tagged and released (2026-12-01)
+- ✅ Benchmark round 1 run and published (2026-12-01) — no gain in correctness on small tasks, 2.4× to 9.4× the cost
+- **Slim what loads into every session** until an everyday change costs under 1.5× a plain run (it costs 2.8×) — then re-run the benchmark's T1, T2 and T4
+- **Design benchmark round 2:** work across several sessions, harder tasks — the template's actual claim, still unmeasured
+- *Paused until then:* the verification record in `/go-live` and scheduled runs (fleet-loop steps 5 and 6)
 - **Watch the first twenty learned skills in real projects** — fewer than half used a second time, or one found weakening a check, and the feature goes
 - **Read the first ten real challenge rounds in the ledger** — if none produced an objection that changed the code, switch the default to `irreversible only`
 - **Turn field reports on across the owner's projects**: run `/template-update` in each, add `Field reports: send without asking` to its house rules — the fleet is the template's only real-world evidence, and until now none of it came back
