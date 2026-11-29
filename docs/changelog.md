@@ -42,6 +42,13 @@ The core says so in one line: a request to build, fix or add something, in whate
 
 ---
 
+## 2026-12-01 — Benchmark round 2: six sessions on one project (no release)
+
+- 96 runs: four arms (plain, plain + one notes paragraph, template v3.2.2, v3.7.0 candidate) × Opus and Fable × two sequences of six fresh-start sessions.
+- Hidden tests: plain 14/20 on both models; every other arm 20/20.
+- Cost per sequence against the notes arm: v3.2.2 3.3–4.2×, v3.7.0 6.5–9.8×. Time: about 4 minutes against 18–24 and 49–53.
+- Flaws found in the instrument: sessions could read earlier transcripts in the home folder; the tests saturate. Full reading: `bench/RESULTS.md` on the `bench` branch.
+
 ## 2026-12-01 — Benchmark round 1: measured against a plain assistant (no release)
 
 The template had no outcome numbers of its own. Now it has, and they are not flattering.
