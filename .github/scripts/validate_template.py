@@ -151,6 +151,9 @@ contract = {
     ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
     # The governed team: skills write hire cards and ledger lines against this rule.
     ".claude/rules/team.md": ("**Let go when:**", "lower bound", "never estimated"),
+    # The challenge round: the coordinator merges these reports by claim.
+    ".claude/agents/challenger.md": ("Lens:", "No objections found under this lens", "Reviewer context:"),
+    ".claude/skills/build-next/orchestration.md": ("never by count", "One decider", "one writer at a time"),
 }
 for rel, tokens in contract.items():
     path = ROOT / rel

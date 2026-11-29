@@ -46,6 +46,7 @@ Most templates give you empty folders. This one gives you **staff**:
 | ✅ **build-verifier** | QA engineer. After a feature is built, independently runs it and proves it works. |
 | 🌐 **research-analyst** | Market researcher. Investigates competitors, pricing, and technology choices on the live web and files a cited brief. |
 | 🌙 **owner-proxy** | Your deputy. During a `night-shift` it decides what your docs prove, settles cheap questions with research or a flagged assumption, implements the expensive-but-containable calls on their own branches for your morning merge — and parks only what truly needs you. |
+| 🥊 **challenger** | Devil's advocate. When a change touches sign-in, people's data, or money, two or three of these review it from different angles without seeing each other's notes — objections need evidence, and you decide what is left disputed. |
 | 🔨 **builder** | Implementation specialist. Takes a packaged story and builds it in a fresh context with evidence to show — the workhorse the night-shift orchestrator delegates to. |
 
 And underneath, invisibly: **it proves, not promises.** Every change is weighed by risk — a pink button stays a two-second change forever, while a login, an upload, or a payment triggers real checks (tests, secret scan, dependency audit, migration rehearsal) before "done" is allowed — and the launch report tells you honestly what the product is fit for, and when it's time to bring a professional.
@@ -128,7 +129,7 @@ Skills answer to slash commands, their names, or plain English — whichever you
 
 AI assistants bill by the token, and the fastest way to burn a monthly budget is running every small task on a frontier model. This template is built to be cheap to run:
 
-- **The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, and `builder` do routine work — checklist reviews, QA runs, web research, building well-specified stories — and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest one, because judgment is what is worth paying for. Claude Code enforces this automatically (the agents are pinned to Sonnet); in Copilot or Codex, honour the tier with your tool's model picker — the rule is stated in `AGENTS.md`, which every assistant reads. (We deliberately skipped Haiku for QA: a false "PASS" is the most expensive token in the system.)
+- **The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, `builder`, and `challenger` do routine work — checklist reviews, QA runs, web research, building well-specified stories, reviewing risky changes — and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest one, because judgment is what is worth paying for. Claude Code enforces this automatically (the agents are pinned to Sonnet); in Copilot or Codex, honour the tier with your tool's model picker — the rule is stated in `AGENTS.md`, which every assistant reads. (We deliberately skipped Haiku for QA: a false "PASS" is the most expensive token in the system.)
 - **The docs brain is itself the token saver.** A tight `project_status.md` read at session start replaces re-explaining your project in chat every day. Keep the docs pruned — the conventions in `.claude/rules/documentation.md` enforce this.
 - **Match the model to the moment.** Run the daily `/build-next` rhythm on a mid-tier model; switch up for the `/start` interview, architecture decisions, and advisor reviews. Every tool has a switch: `/model` in Claude Code (`/cost` shows session usage), the model picker in Copilot, `/model` in Codex.
 - **AI spend is a house rule.** The `/start` interview asks for your AI budget alongside hosting, it lands in `docs/house_rules.md`, and the advisor checks it like any other non-negotiable.
@@ -157,7 +158,7 @@ Each part of the template maps to one of those agentic concepts:
 |---|---|---|
 | Docs as memory | Memory · context window | Seven living documents are the project's long-term memory. Every session starts fully briefed instead of from zero. |
 | An AI project lead | Orchestrator | The main assistant takes your goal, breaks it into tasks, delegates to the specialists, and coordinates everything to done. It substitutes your labour, never your judgment. |
-| An AI team | Subagents · multi-agent | Six specialists on call: senior advisor, spec reviewer, independent QA verifier, web researcher, the night-shift deputy, and a builder for delegated stories. |
+| An AI team | Subagents · multi-agent | Seven specialists on call: senior advisor, spec reviewer, independent QA verifier, web researcher, the night-shift deputy, a builder for delegated stories, and a challenger who reviews risky changes. |
 | Guided workflows | Agent loop | One command runs a whole loop: `build-next` picks the next story, builds it, has QA prove it works, and records progress. |
 | House rules | Guardrails | Your non-negotiables, written once and re-read before every action. Breaking one blocks the launch. |
 | You stay in charge | Human-in-the-loop | Decisions are made on paper before code is written, and the AI asks before crossing any line that matters. |
@@ -179,7 +180,7 @@ BuildWithAI/
 │   ├── architecture.md          ← How it is structured
 │   ├── house_rules.md           ← Your non-negotiables — every workflow re-checks them
 │   ├── decisions.md             ← One-line decision log, maintained by the AI automatically
-│   ├── ledger.md                ← Who is on the team beyond the six, what delegated work cost and proved
+│   ├── ledger.md                ← Who is on the team beyond the standing agents, what delegated work cost and proved
 │   ├── brainstorm.md            ← Ideas before they are decisions
 │   ├── project_status.md        ← Progress and milestones
 │   └── changelog.md             ← History of changes
@@ -209,7 +210,7 @@ BuildWithAI/
 
 Repos grow. When yours starts hosting more than one project, **`/add-project`** converts it into a **portfolio**: every project self-contained in `projects/<name>/` with its own full brain (spec, status, decisions, scorecard), and one shared root layer — your `standards.md` (the taste that travels with you) and a `portfolio_status.md` index. Sessions load the root plus the *active* project only, so context cost never grows with project count. Night shifts stay project-scoped; multi-project nights are an earned rung, like everything else. The conversion is opt-in, owner-present, and honest about the one hard part: moving code can break builds, so the build is proven green before the conversion counts as done.
 
-The plugin is versioned (currently `3.4.0`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
+The plugin is versioned (currently `3.5.0`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
 
 ### Keeping projects up to date
 

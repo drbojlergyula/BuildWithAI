@@ -1,15 +1,15 @@
 # Team Ledger
 
-<!-- Who is on the team beyond the standing six, and what delegated work cost and proved.
+<!-- Who is on the team beyond the standing team, and what delegated work cost and proved.
      Maintained AUTOMATICALLY by the workflows — see `.claude/rules/team.md`.
      Never loaded by default: opened by briefings, the staffing pass, and /doc-sync-check.
      The rows below are this template's own history; /start replaces them with your project's. -->
 
-## Roster — hires beyond the standing six
+## Roster — hires beyond the standing team
 
 Cap: five alive at once. Each hire has a card; a hire with no ledger line in a completed phase is proposed for dismissal.
 
-*(no hires yet — the standing six cover the plan)*
+*(no hires yet — the standing team covers the plan)*
 
 <!-- Card format:
 ### <agent-name> — hired YYYY-MM-DD

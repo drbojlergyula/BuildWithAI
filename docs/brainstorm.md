@@ -21,7 +21,7 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
-### Daytime orchestration with a challenge round — the design *(step 2 of the fleet loop; designed 2026-11-30, awaiting the owner's go)*
+### Daytime orchestration with a challenge round — the design *(step 2 of the fleet loop; designed 2026-11-30, built in v3.5.0)*
 
 **What it is for.** Today the coordinator loop — break the work down, hand out packets, reconcile reports, verify independently — exists only at night. By day `/build-next` builds one story in the session itself. The owner's pattern needs the general manager by day too, and needs the agents to challenge each other's work without the round table that the evidence rejected.
 
@@ -54,14 +54,18 @@ Two verifier failures on one story stop the run and bring the owner in.
 
 **Kill criteria.** Drop the challenge round if ten real rounds pass without an objection that changed the code. Drop daytime orchestration if the benchmark (step 4) shows it costs more and delivers no better than `/build-next` story by story.
 
-**Three decisions for the owner:** (1) a seventh standing agent for the reviewers, or reuse an existing one; (2) writes sequential in the first version; (3) when the challenge round runs by default.
+**Answered by the owner (2026-11-30):** a seventh standing agent, `challenger`; one writer at a time by default, with several builders at once as an advanced, Claude Code-only switch in the house rules; the challenge round runs from LOAD-BEARING up.
+
+**Built differently from this design, on purpose:** the night's loop text was *not* moved into the shared file. `/night-shift` keeps its own step 3 and gained one sentence pointing at the challenge round; `orchestration.md` states the day loop. That is two statements of one loop and can drift — accepted for now because rewriting the night's steps risks the one workflow that runs unattended. Debt, recorded here.
+
+**Decision:** *built in v3.5.0 — normative text: `.claude/skills/build-next/orchestration.md` and `.claude/agents/challenger.md`.*
 
 ### The fleet loop — six steps to a template that learns from its own projects *(agreed with the owner 2026-11-30; step 1 built in v3.4.0)*
 
 **Prompted by:** the owner runs many projects on this template and none of them reported anything back — the tcgradar bug reached the template by hand. Plus the owner's asks after the market study: self-improvement, scheduled nights, real orchestration between agents in place of the rejected round table, and a benchmark that is useful rather than decorative.
 
 1. **Field reports** — *built, v3.4.0.* A project notes what the template got wrong in `docs/template_feedback.md`; `/template-update` and `/doc-sync-check` send the unsent lines upstream as an issue, with ledger and scorecard numbers. Never product content. Asks first unless the house rules say `Field reports: send without asking`. *Known limit:* a cloud session scoped to one repository cannot open an issue on another — it hands the owner the text instead. *Not built:* the template-side weekly digest of incoming reports (waits for step 6).
-2. **Daytime orchestration with a challenge round** — *designed in full in the entry above; not built.*
+2. **Daytime orchestration with a challenge round** — *built, v3.5.0 (entry above).*
 3. **Learned skills — an experiment.** The agent may learn *how to do* things; it may not rewrite *what it is judged by*. A recipe distilled from the project's own verified, repeated work becomes a skill under `.claude/skills/learned/` with no approval step; the next briefing lists it in one line and the owner says "drop" if they disagree. Guards: no new permissions; a count cap; unused ones expire; every change is its own save point. Web content as a source only when the owner asks for it explicitly, and then the skill records its source. The measuring stick — rules, gates, the verifier, house rules, existing skills — stays proposal-plus-yes. A recipe that appears in several projects travels upstream through step 1.
 4. **A small benchmark, used three ways.** Four tasks, two arms (template / plain single agent), two runs each to start. Uses: decide what to delete (run the template minus one part), gate releases (did this version get worse or dearer?), and choose model tiers on evidence. The fleet's field reports are the second instrument. Cost is real — measure the first run's tokens before scaling up.
 5. **The verification record inside `/go-live`** — not a new skill. One shareable page from what the brain already holds: decided, rejected and why, what the tests caught, what delegated work cost, what is *not* verified.

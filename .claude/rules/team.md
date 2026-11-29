@@ -16,7 +16,7 @@ Every time a workflow hands work to an agent, it appends **one line** to the tab
 
 ## The staffing plan
 
-**The shipped six** — `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder` — are the standing team. Everything else in `.claude/agents/` is a **hire**, and every hire has a card in the roster at the top of `docs/ledger.md`:
+**The standing team** — `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder`, `challenger` — ships with the template. Everything else in `.claude/agents/` is a **hire**, and every hire has a card in the roster at the top of `docs/ledger.md`:
 
 > **Role:** the gap it fills, one line · **Why not an existing agent:** … · **Tools:** … · **Model:** … and why · **Expected use:** which stories · **Must produce:** the evidence that shows it earned its place · **Let go when:** the condition
 

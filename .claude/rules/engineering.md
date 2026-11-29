@@ -13,7 +13,7 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 ## Change tiers
 
 - **ROUTINE** — cosmetic, copy, local logic touching no data, auth, money, or dependency → build + verify. Nothing added. Ever.
-- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → gates + adversarial verification + a decision card.
+- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → gates + adversarial verification (the challenge round — `.claude/skills/build-next/orchestration.md`) + a decision card.
 - **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + mandatory owner approval; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
 
 **Deterministic triggers** — the floor, computed from the diff, never from memory and never argued away. Two passes, because one is not enough:
