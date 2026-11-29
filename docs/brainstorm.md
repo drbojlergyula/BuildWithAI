@@ -21,7 +21,7 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
-### The governed team — cost ledger, then a staffing plan *(designed 2026-11-29, awaiting the owner's go to build)*
+### The governed team — cost ledger, then a staffing plan *(designed 2026-11-29; parts 1 and 2 built in v3.3.0)*
 
 **Prompted by:** the owner's standing pattern across many projects. The owner acts as chief operating officer; a chief-of-staff agent breaks the product down, hires virtual co-workers, researches the skills they need, seats them at a round table to reach consensus, and re-staffs as the project changes. The owner asked for it out of the box, and asked for it to be challenged first. A four-track market study followed (2026-11-28; full report in git: `git show ef673af:"reports/AI agent team market research.md"`).
 
@@ -49,7 +49,7 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 > **Role:** what gap it fills, in one line · **Why not an existing agent:** … · **Tools:** no wider than the `builder`'s · **Model tier:** with the reason · **Expected use:** which stories · **Must produce:** the evidence that proves it earned its place · **Let go when:** the stated condition
 
 - The owner approves each card, awake — a hire adds a file to the governance class. The chief of staff proposes; it never appoints.
-- Cap: three project-specific agents alive at once (the night cap of two drafted per night stays). A fourth hire needs a dismissal first.
+- Cap: five project-specific agents alive at once — the owner's choice (2026-11-29) over a proposed three; the night cap of two drafted per night stays. A sixth hire needs a dismissal first.
 - A hire is never a verifier or a judge, has no `memory`, and edits nothing that exists — the night's specialist test, unchanged.
 - Dismissal is part of the same pass: an agent with no ledger line in the last phase is proposed for removal.
 - "Researching the skills they need" follows `.claude/rules/trusted-sources.md` exactly as today: vendor-official sources only, smoke-tested.
@@ -62,9 +62,9 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 
 **Kill criteria, set now:** the ledger is dropped if, after ten real runs, nobody has changed a decision because of it. The staffing plan is dropped if hired agents show no ledger lines, or if owners approve every card without reading (the approval has become a ritual).
 
-**Open questions for the owner (two):** (1) Is a cap of three project agents right, or does your own practice need more — and if so, what did the fourth one do that the first three could not? (2) Should the ledger live in the repo (`docs/ledger.md`, visible in every briefing, grows over time) or only in each briefing?
+**Answered by the owner (2026-11-29):** cap five; ledger in the repo with totals leading every briefing; build parts 1 and 2 together.
 
-**Decision:** *(direction approved 2026-11-29: build the governed half, round table rejected. Parts 1 and 2 await the owner's go on this design; parts 1–3 edit existing skills, which is owner-only work.)*
+**Decision:** *parts 1 and 2 built in v3.3.0 — the normative text is `.claude/rules/team.md`. Part 3 (tier by risk, escalation by failed gate), the challenge panel and the benchmark stay here, not built. Still unmeasured: whether per-agent usage figures arrive in a local session and in Codex or Copilot.*
 
 ### Competitive-research harvest *(deep market scan, parked 2026-08-23)*
 

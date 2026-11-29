@@ -149,6 +149,8 @@ if rules_dir.is_dir():
 contract = {
     ".claude/agents/builder.md": ("**Story:**", "**Status:**", "**Tests changed:**"),
     ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
+    # The governed team: skills write hire cards and ledger lines against this rule.
+    ".claude/rules/team.md": ("**Let go when:**", "lower bound", "never estimated"),
 }
 for rel, tokens in contract.items():
     path = ROOT / rel
@@ -159,7 +161,7 @@ for rel, tokens in contract.items():
     text = path.read_text(encoding="utf-8")
     for token in tokens:
         if token not in text:
-            errors.append(f"{rel}: missing '{token}' — the handoff contract the orchestrator reconciles against")
+            errors.append(f"{rel}: missing '{token}' — a contract the workflows write and reconcile against")
 
 # ---------------------------------------------------------------------------
 # TEMPLATE-ONLY CHECKS

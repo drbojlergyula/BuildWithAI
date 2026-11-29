@@ -10,6 +10,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.3.0 — 2026-11-29: The governed team
+
+The owner's working pattern on every project — act as chief operating officer, have a chief of staff break the product down, hire virtual co-workers, seat them at a round table — put to a four-track market study before building. Verdict: build the governed half, drop the conversational half.
+
+### Added — a cost-and-evidence ledger
+`docs/ledger.md` gets one line each time a workflow hands work to an agent: agent, model, the tokens and time the tool reported, what it was for, and the evidence it produced with who ran it. Briefings lead with the totals.
+- **Honest about what it is:** a lower bound on *delegated work only*. It cannot see money or the orchestrating session's own spend, and never converts tokens to a price. Where the tool reports no figure it says `not reported` — never an estimate.
+- **Measured before building:** in a Claude Code cloud session the orchestrator does receive per-agent usage (five agents, 833,400 tokens — the template's own first ledger rows). Not yet measured in a local session, Codex or Copilot.
+- This partly reverses the 2026-07-19 rejection of token tracking: a money tracker is still theater; a token ledger of delegated work no longer is.
+
+### Added — a staffing plan with hire cards
+The session plays chief of staff for one step in `/start` and `/new-feature`: if the plan needs a role the standing six do not cover, it proposes a hire as a card — role, why no existing agent fits, tools, model, expected use, the evidence owed, and the condition for letting it go. The owner approves each card; nothing is created before the yes.
+- **Bounds:** tools no wider than the builder's, no memory, an explicit model (never `inherit`), never a verifier or judge, a new file only.
+- **Cap:** five hires alive at once, counted from the files. The night's own cap of two drafted specialists stays, and night hires now get a card too.
+- **Dismissal is built in:** a hire with no ledger line in a completed phase, or whose let-go condition is met, is proposed for dismissal by `/new-feature` and `/doc-sync-check`.
+- **The routine path stays free:** a feature that needs no new role gets no staffing question and no card.
+- The shipped roster is still six; no agent and no skill was added.
+
+### Rejected — the round table
+Agents talking to each other until they agree. Controlled studies found conformity to the majority, correct answers talked away, two to three times the tokens, and no multi-agent gain on coding. Hires take packets and return reports; disagreements go to the owner. The supported form — an isolated challenge panel with one decider — is designed in the brainstorm and not built.
+
+### Changed
+- `engineering.md`: an owner-approved hire is the owner's own act; the two night exceptions remain the only way a session adds an agent unattended.
+- Validator: `.claude/rules/team.md` joins the contract check (both modes when present, required in the template).
+- `/put-me-in-context`, `/build-next`, `/night-shift`, `/doc-sync-check`: each gained its one ledger or team step.
+
+**For projects:** run `/template-update`. Migration `v3.3.0` creates `docs/ledger.md` and lists any agents you already added as hires with cards marked `to confirm` — it edits and deletes nothing.
+
+---
+
 ## v3.2.3 — 2026-11-28: The eval that failed the repos it exists for
 
 Field report from a real portfolio-mode project (tcgradar): the "Validate template" workflow failed on every push. The eval whose whole purpose is *"does the toolkit still validate once it is a real project?"* failed in every repo that had left template mode.
