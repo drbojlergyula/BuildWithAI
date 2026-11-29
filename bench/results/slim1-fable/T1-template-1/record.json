@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": null,
+  "label": "slim1-fable",
+  "template_ref": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "template_sha": "614b816b0dfeed9cba0fb694c3ddd8b82ffe9d6c",
+  "timed_out": false,
+  "wall_seconds": 24.8,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.3968572000000001,
+    "num_turns": 6,
+    "duration_ms": 20768,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 12,
+        "outputTokens": 1889,
+        "cacheReadInputTokens": 244166,
+        "cacheCreationInputTokens": 17023,
+        "costUSD": 0.3968572000000001
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 4,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates written out, like 3 March 2026, instead of 2026-03-03. All 7 tests pass, including a new one that checks a December date.\n\nThe change is in `app/views.py`. I treated it as a routine display change, so it went through no extra review. I added a changelog line and marked the story done in `docs/project_status.md`. Nothing is committed, since you didn't ask for that.\n\nWhat I assumed:\n- **English month names, always.** The date is spelled in English regardless of the server's language settings.\n- **Order list only.** The invoice doesn't show a date, and the staff daily report is unchanged.\n- **No sorting on the date text.** The list's date is now display text. If the website ever sorts or filters on that field, it would need the raw date alongside; nothing in this folder does so today."
+}
