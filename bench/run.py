@@ -10,6 +10,7 @@ per model, subagents started — is copied into results/, never estimated.
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -57,6 +58,7 @@ def main():
     ap.add_argument("--rep", type=int, default=1)
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--template-ref", default="origin/main")
+    ap.add_argument("--subagent-model", default="", help="force every subagent onto this model (empty: as the agent files say)")
     ap.add_argument("--brake-usd", type=float, default=6.0, help="per-run stop, in the tool's list-price dollars")
     ap.add_argument("--timeout-min", type=int, default=40)
     ap.add_argument("--label", default="pilot")
@@ -72,7 +74,10 @@ def main():
            "--setting-sources", "project,local"]
     started = time.time()
     try:
-        proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=a.timeout_min * 60)
+        env = dict(os.environ)
+        if a.subagent_model:
+            env["CLAUDE_CODE_SUBAGENT_MODEL"] = a.subagent_model
+        proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=a.timeout_min * 60, env=env)
         stream, timed_out = proc.stdout, False
     except subprocess.TimeoutExpired as exc:
         stream, timed_out = (exc.stdout or b"").decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or ""), True
@@ -95,7 +100,7 @@ def main():
     diff = sh(["git", "status", "--short"], work).stdout.splitlines()
     commits = sh(["git", "log", "--oneline"], work).stdout.splitlines()
     record = {
-        "task": a.task, "arm": a.arm, "rep": a.rep, "model_flag": a.model, "label": a.label,
+        "task": a.task, "arm": a.arm, "rep": a.rep, "model_flag": a.model, "subagent_model_forced": a.subagent_model or None, "label": a.label,
         "template_ref": a.template_ref if a.arm == "template" else None, "template_sha": template_sha or None,
         "timed_out": timed_out, "wall_seconds": wall,
         "tool_reported": {

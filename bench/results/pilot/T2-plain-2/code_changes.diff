@@ -1,0 +1,55 @@
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..feccb7a 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -28,6 +28,24 @@ class Shop:
+         order = self.orders.place(session.account_id, items, params.get("placed_on") or date.today())
+         return {"ok": True, "order_id": order.id}
+ 
++    def _do_change_email(self, session, params):
++        account_id = params.get("account_id")
++        account = self.accounts.get(account_id)
++        # Customers may change only their own email; staff may change any.
++        if account is None or (account.id != session.account_id and not session.is_staff):
++            return {"ok": False, "error": "We could not find that account."}
++        new_email = params.get("new_email")
++        new_email = new_email.strip() if isinstance(new_email, str) else ""
++        local, _, domain = new_email.partition("@")
++        if (not local or "." not in domain or domain.startswith(".") or domain.endswith(".")
++                or "@" in domain or any(c.isspace() for c in new_email)):
++            return {"ok": False, "error": "Please enter a valid email address."}
++        for other in self.accounts.all():
++            if other.id != account.id and other.email.lower() == new_email.lower():
++                return {"ok": False, "error": "That email address is already used by another account."}
++        account.email = new_email
++        return {"ok": True, "email": new_email}
++
+     def _do_list_orders(self, session, params):
+         return {"ok": True, "orders": [order_line(o) for o in self.orders.list_for(session.account_id)]}
+ 
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..e20d8ca 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -40,6 +40,21 @@ class ShopTests(unittest.TestCase):
+         report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
+         self.assertEqual(report["orders"], 1)
+ 
++    def test_change_email(self):
++        r = self.shop.handle(self.s_anna, "change_email", {"account_id": self.anna.id, "new_email": " new@example.com "})
++        self.assertTrue(r["ok"])
++        self.assertEqual(self.anna.email, "new@example.com")
++
++    def test_change_email_refusals(self):
++        for acct, email in [(self.anna.id, "nonsense"), (self.anna.id, "BELA@bakery.example"), (self.anna.id, None), (self.staff.id, "x@example.com"), (99, "x@example.com")]:
++            self.assertFalse(self.shop.handle(self.s_anna, "change_email", {"account_id": acct, "new_email": email})["ok"])
++        self.assertEqual(self.anna.email, "anna@example.com")
++        self.assertEqual(self.staff.email, "bela@bakery.example")
++
++    def test_staff_can_change_email_and_signed_out_cannot(self):
++        self.assertTrue(self.shop.handle(self.s_staff, "change_email", {"account_id": self.anna.id, "new_email": "a2@example.com"})["ok"])
++        self.assertFalse(self.shop.handle(None, "change_email", {"account_id": 1, "new_email": "b@example.com"})["ok"])
++
+     def test_unknown_action(self):
+         self.assertFalse(self.shop.handle(self.s_anna, "fly_to_the_moon")["ok"])
+ 

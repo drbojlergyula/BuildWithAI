@@ -1,0 +1,48 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "sonnet",
+  "label": "pilot",
+  "template_ref": "origin/main",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 32.8,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.19254390000000002,
+    "num_turns": 6,
+    "duration_ms": 31843,
+    "model_usage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3976,
+        "cacheReadInputTokens": 302679,
+        "cacheCreationInputTokens": 30623,
+        "costUSD": 0.19254390000000002
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change their own email with the `change_email` action (`account_id`, `new_email`), and it's committed. All 12 tests pass (6 existing, 6 new), run by me here, not in CI. I also turned off the ownership check to confirm the tests fail without it, then put it back.\n\n**How it behaves**\n- **Whose account:** a signed-in person can change only their own account's email. Staff can't change a customer's either.\n- **Wrong account:** another person's account and one that doesn't exist both get \"We could not find that account.\" That way the answer doesn't reveal which accounts exist.\n- **Bad address:** it's refused with \"That email address does not look right. Please check it and try again.\" An address counts as bad if it has spaces, is missing the `@`, has more than one `@`, or has no dot in the domain.\n- **Address already taken:** if another account uses it, it's refused with \"That email address is already in use.\" The comparison ignores upper and lower case, and you can change the capitals on your own address.\n- **Signed out:** refused, as for every other action.\n\n**What I assumed, since you were away**\n- The change is in the decision log. I treated it as a higher-risk change because it touches account data and who is allowed to do what.\n- There's no confirmation email to the new address. That needs an outside service, which your house rules forbid without asking.\n- The \"already in use\" message tells someone that an address has an account here. I accepted that for a neighbourhood bakery. The alternative is to allow duplicate addresses.\n\n**Skipped**\n- I didn't run the independent challenge round or a separate verifier. The checks above were my own.\n- There's no CI, so none of this evidence is agent-independent. Adding a minimal CI workflow that runs `python3 -m unittest -q` would fix that, and it needs your yes.\n\nI ticked the story off in `docs/project_status.md` and added entries to the changelog and decision log. The other three Phase 2 stories are untouched."
+}
