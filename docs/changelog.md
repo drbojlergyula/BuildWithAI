@@ -10,6 +10,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.7.0 — 2026-12-01: A short core
+
+The first fix the benchmark asked for. Round 1 measured an everyday change at 2.79 times the cost of a plain assistant doing the same thing, against a limit of 1.5 written down beforehand. The cause was text: about 6,900 words loaded into every session, whatever the session was for.
+
+### Changed — the core is short, the detail is opened when it applies
+- **`AGENTS.md` is now about 1,000 words** (was 2,245): the memory table, five standing duties, a list of what to open when, and compact tables of skills and agents.
+- **Every rule file loads only when it is needed.** In Claude Code each rule now names the files it is about and loads when one of them is touched; `AGENTS.md` points to it for everything else. Other assistants already read rules by pointer, so nothing changes for them.
+- **Nothing was deleted.** Portfolio mode moved to `.claude/rules/portfolio.md`; cost tiers, the delegation matrix and the notes on autonomous work to `.claude/rules/delegation.md`; "spec first" to `.claude/rules/documentation.md` — word for word.
+- **`CLAUDE.md`** trimmed to match.
+
+### Fixed — a request in plain words now starts the workflow
+The core says so in one line: a request to build, fix or add something, in whatever words, is the matching skill. Before this, a mid-tier model asked in plain words started no checker and no reviewers.
+
+### Measured (benchmark, Opus, two runs per cell — `bench/RESULTS.md` on the `bench` branch)
+| | v3.6.0 | v3.7.0 |
+|---|---|---|
+| Everyday change, against a plain run | 2.79× | **1.48×** |
+| Risky change | 4.60× | 4.63× |
+| Bug fix | 4.16× | 4.16× |
+| Hidden tests | all pass | all pass |
+| Team starts on risky work (Opus) | yes | yes |
+| Team starts on risky work (mid tier, plain words) | **no** | **yes** |
+
+- 1.48× is at the limit, not comfortably under it: run by run it ranges from 1.3× to 1.7×.
+- The cost of risky work did not move — it is the checker and the reviewers, not the text.
+- A hire request with the team rule no longer loaded by default still produced a card and created nothing, on both tiers (one run each).
+
+**For projects:** run `/template-update`. Expect `AGENTS.md` and `CLAUDE.md` to show as heavily changed — the update merges them section by section and keeps your own overview. No migration.
+
+---
+
 ## 2026-12-01 — Benchmark round 1: measured against a plain assistant (no release)
 
 The template had no outcome numbers of its own. Now it has, and they are not flattering.

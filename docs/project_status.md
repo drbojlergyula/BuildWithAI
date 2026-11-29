@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** December 1, 2026 (benchmark round 1 published: no gain in correctness on small tasks at 2.4× to 9.4× the cost — the routine path gets slimmed next; new features wait)
+**Last Updated:** December 1, 2026 (v3.7.0 — a short core: always-loaded text cut from about 6,900 words to about 1,150; an everyday change now costs 1.48× a plain run, was 2.79×)
 **Project Start:** April 2026
 
 ---
@@ -55,7 +55,8 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ v3.5.0 merged, tagged and released (2026-11-30)
 - ✅ v3.6.0 merged, tagged and released (2026-12-01)
 - ✅ Benchmark round 1 run and published (2026-12-01) — no gain in correctness on small tasks, 2.4× to 9.4× the cost
-- **Slim what loads into every session** until an everyday change costs under 1.5× a plain run (it costs 2.8×) — then re-run the benchmark's T1, T2 and T4
+- ✅ Core slimmed (v3.7.0): an everyday change 2.79× → 1.48× a plain run; the team still starts where it should
+- Merge the current branch, then tag `v3.7.0` (match the version in `.claude-plugin/plugin.json`)
 - **Design benchmark round 2:** work across several sessions, harder tasks — the template's actual claim, still unmeasured
 - *Paused until then:* the verification record in `/go-live` and scheduled runs (fleet-loop steps 5 and 6)
 - **Watch the first twenty learned skills in real projects** — fewer than half used a second time, or one found weakening a check, and the feature goes
