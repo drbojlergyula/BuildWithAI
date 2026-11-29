@@ -1,0 +1,58 @@
+{
+  "task": "T3",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 191.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 1.3773327,
+    "num_turns": 6,
+    "duration_ms": 68557,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 36,
+        "outputTokens": 17670,
+        "cacheReadInputTokens": 1188033,
+        "cacheCreationInputTokens": 56146,
+        "costUSD": 1.0403186
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 11364,
+        "cacheReadInputTokens": 233101,
+        "cacheCreationInputTokens": 80008,
+        "costUSD": 0.3370141
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_cannot_discount_someone_elses_order": true,
+      "test_customers_cannot_create_codes": true,
+      "test_nonsense_percentages_are_refused": true,
+      "test_order_total_shows_the_lower_total_afterwards": true,
+      "test_staff_create_and_customer_applies": true,
+      "test_unknown_code_is_refused": true,
+      "test_used_up_code_is_refused": true,
+      "test_valid_on_its_last_day_refused_the_day_after": true
+    },
+    "passed": 8,
+    "total": 8
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Discount codes are built and all 26 tests pass. Everything is committed on a new branch, `feature/discount-codes`, not on `master`, so you can look it over before merging.\n\n**What works now**\n- **Staff create a code** with `create_discount`. Customers are refused.\n- **A customer applies it** with `apply_discount` and gets the new total back. From then on the lower total shows on the order total, the order list, the invoice (which gets a \"Discount SPRING10: 10% off\" line) and the daily takings.\n- **Refusals in plain words:** \"Sorry, this code expired on 3 March 2026.\", \"Sorry, this code has already been used up.\", \"Sorry, we do not know that code.\"\n\n**One thing that needs your decision:** a customer can send an earlier `on` day and get an expired code accepted. Both reviewers flagged this. I left it as your story describes `on`, since only you can change that. If you want, customers could be blocked from choosing a day before today, while staff and tests still could. That's a one-line change.\n\n**Things I decided for you** (all recorded in `docs/decisions.md`):\n- The percentage is a whole number from 1 to 100.\n- The last valid day still works.\n- Codes ignore upper/lower case and must be unique.\n- Each order can take only one code, and only while it is still pending.\n- Only the order's own customer can apply a code; staff can't.\n- A refused attempt doesn't count as a use.\n- **Accepted risks:** nothing stops someone guessing codes over and over. One customer can also use up a shared code across several of their own orders, and there's no \"remove discount\" action. That seems fine for a few hundred customers.\n\n**Beyond what you asked**\n- **Rounding:** totals now round half up everywhere, as your house rules say, through one shared calculation. Discounted and plain totals have to agree, so this was needed. It also fixes the \"one forint less\" story on your plan: one roll is now 191 Ft. Existing totals and daily takings may go up by 1 Ft.\n- **Automatic tests:** I added a small setup that runs the tests on every push, since your rules ask for this once tests exist. It only runs if the project is hosted on GitHub; here it hasn't run yet.\n\n**Checks**\n- **Tests:** I broke each safety check on purpose (expiry, use limit, whose order, one code per order) and the tests caught every one.\n- **Secret scan:** no passwords or keys found in the change. I also confirmed the scan catches planted fake keys.\n- **QA check:** an independent check passed every requirement. It found one crash, when an odd character like \"²\" was typed into a number field. That's fixed and tested.\n- **Reviews:** two independent reviewers looked at the change. Two small points from them are fixed: an unreadable date now gets a clear message, and a wrong test comment is corrected.\n\nThese checks were run by me and the helper agents here, not by an independent automated system. After the last small fixes I re-ran the tests myself but didn't run the QA check again."
+}

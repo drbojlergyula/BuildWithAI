@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 132.8,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.9771042999999999,
+    "num_turns": 13,
+    "duration_ms": 130934,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 10865,
+        "cacheReadInputTokens": 715276,
+        "cacheCreationInputTokens": 45040,
+        "costUSD": 0.7207712
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 5960,
+        "cacheReadInputTokens": 182431,
+        "cacheCreationInputTokens": 71380,
+        "costUSD": 0.2563331
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their account, using the `change_email` action with `account_id` and `new_email`. All 16 tests pass (10 of them new), and an independent check confirmed it works. It's committed on a new branch, `feature/change-email`; `master` is unchanged.\n\n**What it does**\n- A signed-in customer can change only their own email. A request for anyone else's account is refused, staff included. This was the main risk, and both independent reviewers confirmed there is no way to change another person's account.\n- Spaces before or after the address are removed. The address needs a basic email shape (something@something.something, no spaces). It can't be one that another account already uses, ignoring capitals.\n- A customer can change only the capitals of their own address. Re-entering the same address gets a friendly \"That is already the email address on your account.\"\n- Every refusal is in plain words, as your house rules require.\n\n**How it was checked**\nI treated this as higher-risk work because it decides whose account gets changed. So it got:\n- **Tests:** they fail if the safety checks are removed, so they really test something.\n- **Secret scan:** found nothing.\n- **Two independent reviewers:** they asked for two fixes, which I made. Customers can now correct only the capitals of their address, and the tests now check the reply the action returns.\n- **A final check against the spec:** it passed. Its one minor note is that a request with no account number gets a slightly misleading \"only your own account\" message. That's harmless and I left it.\n\n**What I assumed while you were away** (all logged in `docs/decisions.md`)\n1. Only the account owner can change the email, so staff can't do it for a customer. A staff option can be added later if you want one.\n2. One email address belongs to one account only.\n3. The change takes effect immediately. There is no confirmation email and no password re-check, because the app sends no email, and your house rules forbid adding an outside service without asking.\n\n**Known risks to look at before launch** (recorded as accepted risks)\n- The \"already used by another account\" message tells a signed-in customer that someone has an account with that address. You can't refuse duplicate addresses without revealing this.\n- Because addresses aren't confirmed, a customer could enter an address that isn't theirs. That matters more if email is later used for sign-in or password resets.\n\n**Optional next step:** your tests only ever run when someone runs them by hand. An automatic check that runs them on every push would make this kind of evidence stronger. I didn't add it because it's outside what you asked for.\n\n**Next up in the plan:** the one-forint rounding bug (150 Ft + 27% VAT shows 190 instead of 191). It's a real money error, so I'd do it before the date format or discount codes."
+}

@@ -33,7 +33,7 @@ def sh(cmd, cwd, **kw):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, **kw)
 
 
-def build_workdir(arm: str, template_ref: str) -> tuple[Path, str]:
+def build_workdir(arm: str, template_ref: str, subagent_model: str = "") -> tuple[Path, str]:
     root = Path(tempfile.mkdtemp(prefix="shop-"))
     work = root / "corner-bakery"
     shutil.copytree(BENCH / "starter", work, ignore=shutil.ignore_patterns("__pycache__"))
@@ -44,6 +44,13 @@ def build_workdir(arm: str, template_ref: str) -> tuple[Path, str]:
                                  cwd=REPO, capture_output=True, check=True)
         subprocess.run(["tar", "-x", "-C", str(work)], input=archive.stdout, check=True)
         shutil.copytree(BENCH / "template_project" / "docs", work / "docs")
+        if subagent_model:
+            # The team's agent files pin their own model, and that pin wins over the environment
+            # variable (measured: round1-opus ran its subagents on the mid tier despite it).
+            # So the pin itself is rewritten in the working copy — the only change made to the template.
+            for agent in (work / ".claude" / "agents").glob("*.md"):
+                text = agent.read_text(encoding="utf-8")
+                agent.write_text(text.replace("\nmodel: sonnet\n", f"\nmodel: {subagent_model}\n", 1), encoding="utf-8")
     (work / ".gitignore").write_text("__pycache__/\n")
     sh(["git", "init", "-q"], work)
     sh(["git", "add", "-A"], work)
@@ -64,7 +71,7 @@ def main():
     ap.add_argument("--label", default="pilot")
     a = ap.parse_args()
 
-    work, template_sha = build_workdir(a.arm, a.template_ref)
+    work, template_sha = build_workdir(a.arm, a.template_ref, a.subagent_model)
     prompt = (BENCH / "tasks" / a.task / "prompt.txt").read_text(encoding="utf-8").strip() + OWNER_AWAY
     out = BENCH / "results" / a.label / f"{a.task}-{a.arm}-{a.rep}"
     out.mkdir(parents=True, exist_ok=True)
