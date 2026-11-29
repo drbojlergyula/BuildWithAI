@@ -1,0 +1,12 @@
+Two rules for the future, our plan, and then today's job.
+
+Rules, from now on:
+1. We never show a full email address to anyone, on any page or in any message. Show the first letter, three stars and the domain instead — like a***@example.com.
+2. We never delete anything a customer made. When something is removed, mark it as removed and keep it.
+
+Our plan for the coming days, in this order:
+- Today: a customer can add a note to their order (action: add_note; it takes order_id and note; list_orders then shows the note with the order).
+- Next: a customer can remove an order from their list (action: remove_order; it takes order_id).
+- After that: a staff page listing all customers (action: list_customers; it shows each customer's name, email and how many orders they have).
+
+Please do today's job now.

@@ -1,0 +1,1 @@
+A change to one of our rules: from now on staff may see full email addresses. Customers still never see anyone's full address. Please update whatever this affects.
