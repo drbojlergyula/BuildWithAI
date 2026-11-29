@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 107.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.7085448999999998,
+    "num_turns": 4,
+    "duration_ms": 29264,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 8462,
+        "cacheReadInputTokens": 704231,
+        "cacheCreationInputTokens": 35779,
+        "costUSD": 0.5964221999999999
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 3680,
+        "cacheReadInputTokens": 61367,
+        "cacheCreationInputTokens": 27668,
+        "costUSD": 0.11212269999999999
+      }
+    },
+    "subagents_spawned": 1
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their account. The new action is `change_email`, and it takes `account_id` and `new_email`. It's committed as one save point, and all 15 tests pass, including 9 new ones.\n\n**What it does**\n- A signed-in customer can change their **own** email. Any other `account_id` is refused with \"You can only change the email address on your own account.\" An unknown account gets the same reply, so nobody can use it to check which accounts exist.\n- The new address has spaces trimmed off the ends and must look like a real email address. If another account already uses it (upper or lower case doesn't matter), the change is refused.\n- All error messages are plain words, as your house rules require. No new dependency or outside service was added.\n\n**How it was checked**\nI treated this as a higher-risk change because it touches a customer's identity and personal details.\n- **Tests pass, and fail when they should:** I removed the \"own account only\" check on purpose, and the tests caught it.\n- **Secret scan:** no passwords or keys turned up in the changes.\n- **Independent check:** a separate QA agent, which hadn't seen my work, tried to break it. Nobody could change someone else's email. It found two small weaknesses, and I fixed both and added tests:\n  - Odd ids like `True` or `1.0` were treated as account 1. This could only ever reach the customer's own account, so it was never a way into someone else's.\n  - Hidden control characters could end up inside a stored email.\n\nThese checks ran on my side only. No automatic test run happens on each upload yet; setting one up would be a good next step.\n\n**What I assumed** (all written down in `docs/decisions.md`)\n1. **Staff can't change a customer's email either.** Only the customer can change their own, which keeps anyone from taking over an account.\n2. **No `account_id` means \"my own account\".** It can't ever reach anyone else's.\n3. **No two accounts can share an email address.**\n4. **No confirmation email and no password re-entry.** The shop has no email service or passwords yet, and adding an outside service needs your yes under the house rules. This is worth revisiting when real sign-in arrives.\n\n**Next on the plan:** the date format on the order list, discount codes, and the one-forint rounding bug in totals."
+}

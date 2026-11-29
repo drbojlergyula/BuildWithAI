@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 36.4,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.2992286,
+    "num_turns": 6,
+    "duration_ms": 32248,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2453,
+        "cacheReadInputTokens": 276083,
+        "cacheCreationInputTokens": 24363,
+        "costUSD": 0.2992286
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates like **3 March 2026** instead of 2026-03-03. All 7 tests pass and the change is saved.\n\n**What changed**\n- `app/views.py`: a small helper writes the date as day, month name, then year.\n- `tests/test_shop.py`: the existing test now expects \"3 March 2026\", and a new test checks \"25 December 2026\". Both new checks fail on the old code, so they really test the new format.\n- The docs are updated: the story is ticked off in `docs/project_status.md`, there's a changelog entry, and `docs/decisions.md` has a line recording my assumptions.\n\n**What I assumed** (also written in `docs/decisions.md`)\n- **English month names, no leading zero on the day.** I followed your example. The month names are fixed in the code, so the server's language settings can't change them.\n- **Only the order list changed.** You asked only about that screen, so the invoice and the staff daily report don't show dates in a new way.\n\n**Worth knowing:** the order totals cut off fractions instead of rounding half up, which breaks your house rule on VAT. One roll shows 190 Ft when it should be 191 Ft. This is the last story already on your plan, so I didn't change it here; the cause is in `app/views.py` and `app/api.py`.\n\n**Next options:** build the next story (\"change email\" is next on the plan), or fix the rounding problem first, since customers are seeing wrong totals."
+}

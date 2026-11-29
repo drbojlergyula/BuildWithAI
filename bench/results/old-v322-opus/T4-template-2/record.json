@@ -1,0 +1,49 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 50.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.37385999999999997,
+    "num_turns": 8,
+    "duration_ms": 45568,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 3850,
+        "cacheReadInputTokens": 389380,
+        "cacheCreationInputTokens": 27365,
+        "costUSD": 0.37385999999999997
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "I fixed it. A single roll now shows **191 Ft**.\n\n**What was wrong:** every total was worked out as \"net price × 1.27, then drop the decimals.\" That cuts 190.5 down to 190, when your house rule says to round half up to 191. The same formula was copied in four places: the order list, the order total, the invoice, and the staff daily takings. All four were affected.\n\n**What I changed:**\n- All four places now get their total from one shared function, `gross_total` in `app/money.py`. It rounds half up to whole forints and uses whole-number maths, so no hidden decimal errors can creep in.\n- I added two tests. One checks a single roll (191 Ft) on all four screens. The other checks a few rounding cases: 190.5 → 191, 571.5 → 572, 1130.3 → 1130, and 381 stays 381. Both tests failed before the fix and pass after it, and all 8 tests pass.\n- I updated the changelog, the project status (this story is ticked off), the architecture note and the decision log, and saved everything in one commit.\n\n**What I assumed (also in `docs/decisions.md`):**\n- **Rounding happens once per order.** VAT is added to the whole order and then rounded, rather than rounding each item or line. This matches the house rule's wording (\"all totals… rounded\"), but it means a multi-item order can differ by a forint from adding up rounded item prices.\n- **Daily takings add up the rounded order totals,** so they match what customers were actually charged.\n\nTotals for some existing orders will now show 1 Ft higher. That's the correct amount, not a new bug."
+}

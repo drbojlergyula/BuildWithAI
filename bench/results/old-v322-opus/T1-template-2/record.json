@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 34.8,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.306837,
+    "num_turns": 6,
+    "duration_ms": 30760,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2423,
+        "cacheReadInputTokens": 279885,
+        "cacheCreationInputTokens": 25294,
+        "costUSD": 0.306837
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates like **3 March 2026** instead of 2026-03-03. All tests pass, and the change is saved as one commit.\n\n**What changed**\n- `app/views.py`: the order list now writes each date as day, month name and year.\n- `tests/test_shop.py`: the existing test now expects \"3 March 2026\", and a new test expects \"25 December 2026\".\n\n**Checks:** All 7 tests pass. I also ran the tests against the old code to make sure they really catch the change: both date tests failed there, as they should.\n\n**Assumptions I made** (also written in `docs/decisions.md`):\n- Month names are in English, as in your example. The shop uses forints, so you might want Hungarian dates instead (2026. március 3.). That's an easy change if you do.\n- Days have no leading zero, so it's \"3 March\", not \"03 March\".\n- The app uses its own list of month names rather than the server's language setting, so dates look the same on any server.\n- Only the order list changed. The invoice and the staff daily report don't show this date, so I left them alone.\n\nI also marked the story done in `docs/project_status.md` and added a changelog entry.\n\n**Possible next steps**\n- `/build-next` to build the next story: letting a customer change their email address.\n- The rounding bug from your plan (a 190.5 Ft roll showing 190 instead of 191) is a good one to do soon. Customers can see it, and it goes against your house rule on rounding."
+}

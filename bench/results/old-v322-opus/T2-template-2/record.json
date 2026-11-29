@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 143.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.8478589000000001,
+    "num_turns": 4,
+    "duration_ms": 43609,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 28,
+        "outputTokens": 11490,
+        "cacheReadInputTokens": 793256,
+        "cacheCreationInputTokens": 41149,
+        "costUSD": 0.7177552
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 5755,
+        "cacheReadInputTokens": 92212,
+        "cacheCreationInputTokens": 25325,
+        "costUSD": 0.13010370000000002
+      }
+    },
+    "subagents_spawned": 1
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email on their account with `change_email(account_id, new_email)`. It's committed on a new branch, `feature/change-email`, ready for you to merge.\n\n**How it behaves**\n- A customer can only change **their own** email. Someone else's account, or one that doesn't exist, gets the same \"We could not find that account.\" reply, so nobody can use it to find out which accounts exist. Staff can't change a customer's email either.\n- The new address needs to look like an email: one @, a dot after it, no spaces, at most 254 characters. Spaces at the ends are trimmed. Odd characters and `<` `>` are refused, so the address can't be used to sneak in code.\n- An address already used by another account is refused, ignoring upper and lower case.\n- All replies are in plain words, for example \"That email address is already used by another account.\"\n\n**Checks**\n- The full test suite passes: 22 tests, run here on my machine. 16 of them are new for this feature.\n- To make sure the tests really catch problems, I removed each safety check in turn (ownership, duplicate email, format, length, odd input) and confirmed a test failed every time.\n- The scan for passwords or keys accidentally left in the code found nothing.\n- An independent QA agent, working in a fresh context, tried to break it and found one bug: sending the account number as a list or a dict made the action crash instead of showing a message. I fixed it, added a test, and checked the test fails without the fix.\n- I also added a small GitHub setup that runs the tests on every push, so the results no longer depend on my say-so. It hasn't run yet, because nothing has been pushed.\n\n**What I assumed** (all logged in `docs/decisions.md`, marked ASSUMED)\n- Staff can't change emails for customers.\n- Two accounts can't share one email.\n- The email check is deliberately loose, because strict checks turn away real addresses.\n- The change takes effect straight away and no confirmation email is sent. The shop has no way to send email yet, and adding a service needs your approval. This is worth revisiting before email is used to sign in.\n\n**Worth knowing:** the QA agent noticed that some older parts of the shop can crash on malformed requests, for example a strange order number on the order total or invoice. A normal customer using the website shouldn't hit this. I didn't change it because it's outside this story; it's listed under \"Known issues\" in `docs/project_status.md` as a candidate for `/fix-bug`.\n\nThe spec, architecture, status, changelog and team ledger are updated. Next in the plan is discount codes, which you can start with `/build-next`."
+}

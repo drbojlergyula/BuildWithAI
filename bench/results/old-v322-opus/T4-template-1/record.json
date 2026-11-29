@@ -1,0 +1,49 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": null,
+  "label": "old-v322-opus",
+  "template_ref": "v3.2.2",
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "timed_out": false,
+  "wall_seconds": 52.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.3815128,
+    "num_turns": 9,
+    "duration_ms": 47779,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 4073,
+        "cacheReadInputTokens": 390744,
+        "cacheCreationInputTokens": 27730,
+        "costUSD": 0.3815128
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "I fixed it: one roll now shows **191 Ft**.\n\n**What was wrong:** every total took the price with VAT and cut off the decimals instead of rounding, so 190.5 became 190. That calculation was copied in four places: the customer's order list, the order total, the printed invoice and the staff daily report. All four were wrong in the same way.\n\n**What I changed:**\n- There is now a single function that works out the total with VAT, in `app/money.py`. It uses whole numbers only (net × 127, plus 50, divided by 100), which rounds a half forint up as your house rules require. Using 1.27 as a decimal isn't exact on a computer, so it could still round the wrong way now and then.\n- All four places now use that function, so they can no longer disagree.\n- I added tests using the customer's roll example on every screen, plus a few rounding cases. All 8 tests pass. I also ran them against the old code to make sure they catch the bug, and they do.\n- I checked the new formula against exact rounding for every order value from 0 to 200,000 Ft, and every result matched.\n\n**What I assumed** (also written in `docs/decisions.md`):\n- **Staff daily takings** add up each order's rounded total. They don't round the day's total once at the end. That way the report matches what customers actually paid; the other way could differ by a forint or two.\n- **Commit:** I committed the fix directly to `master`, since you said yes to anything I'd normally ask. Nothing was pushed anywhere.\n\nI also updated the changelog, the project status (this story is ticked off) and the architecture notes.\n\nYour other Phase 2 stories haven't been started yet: the friendlier order date, changing the email address, and discount codes. You can run `/build-next` to pick up the next one."
+}
