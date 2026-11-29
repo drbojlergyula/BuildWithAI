@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "plain",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": null,
+  "label": "round1-fable",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 48.7,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.4416914,
+    "num_turns": 4,
+    "duration_ms": 47209,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 8,
+        "outputTokens": 4571,
+        "cacheReadInputTokens": 140657,
+        "cacheCreationInputTokens": 14416,
+        "costUSD": 0.4416914
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 3,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "The `change_email` action is in place: a signed-in customer can change the email address on their own account by sending `account_id` and `new_email`. All 14 tests pass (6 existing, 8 new); nothing is committed.\n\nWhat I assumed, since you were away:\n\n- **Own account only.** The `account_id` must match the signed-in person, and this applies to staff too. Staff cannot change a customer's address, because whoever controls the email can usually take over the account. Say so if staff should be able to.\n- **No confirmation step.** The change takes effect immediately, with no password re-entry, no confirmation link to the new address and no notice to the old one. Those would need a mail service, which the README rules out without asking. This is the main gap: anyone who gets hold of a signed-in session can redirect the account.\n- **Old addresses are kept.** Because of the \"never delete a customer's data\" rule, each account now keeps a list of its previous addresses (`previous_emails`). Nothing shows that list to anyone.\n- **No two accounts share an address.** A new address already used by another account is refused, ignoring upper and lower case. The message is deliberately vague (\"that email address cannot be used\") so it does not confirm that someone else has an account. Account creation still does not check this.\n- **Basic format check.** The address is trimmed of surrounding spaces and must look like `name@example.com`: one `@`, a dot in the domain, no spaces or line breaks, at most 254 characters. Anything else gets \"Please enter a valid email address\".\n\nOn success the action returns `{\"ok\": True, \"email\": <the saved address>}`.\n\nOne thing I noticed and left alone: totals are cut down to whole forints rather than rounded half up as the README requires, so some totals can come out 1 Ft low.\n\nThe changes are in `app/api.py`, `app/accounts.py` and `tests/test_shop.py`."
+}

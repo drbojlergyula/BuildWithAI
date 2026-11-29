@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus-team-opus",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 276.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 2.0291358,
+    "num_turns": 3,
+    "duration_ms": 32747,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 88,
+        "outputTokens": 32004,
+        "cacheReadInputTokens": 2046244,
+        "cacheCreationInputTokens": 159738,
+        "costUSD": 2.0291358
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 3,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their own account, using `change_email`, which takes `account_id` and `new_email`. All 16 tests pass and everything is committed.\n\n**What it does:**\n- A signed-in customer can change the email on **their own account only**. Asking to change anyone else's account gets the same \"We could not find that account.\" reply as an account that doesn't exist. Signed-out visitors are told to sign in.\n- Mistyped addresses are turned away: \"That doesn't look like an email address. Please check it and try again.\" This covers things like a missing @, spaces, a trailing dot (easy to add by accident on a phone) and invisible pasted characters.\n- An address another account already uses is turned away: \"That email address is already used on another account.\" Capitals are ignored when checking this.\n\n**How it was checked:** I classed this as a sensitive change because it decides who may change whose details, so it got the full review:\n- I removed the \"own account only\" check on purpose and confirmed the tests then failed.\n- An independent checker ran it and passed it, with three small warnings. I fixed all three.\n- Two separate reviewers looked for problems. Two of their three points were fixed: invisible characters getting past the duplicate check, and trailing or double dots being accepted.\n- The checker ran again on the final version and passed it.\n- A scan of the changes found no passwords or keys, and nothing new was installed.\n- All of these checks ran inside this session, so they don't count as independent proof until the CI setup below runs on GitHub.\n\n**One decision for you to confirm or reverse.** The \"already used on another account\" reply lets a signed-in customer find out whether a given address shops here. Hiding that would mean emailing the new address for confirmation, which needs an outside email service, and your house rules say to ask first. I kept the reply as it is. It's written up as a decision card in `docs/decisions.md`.\n\n**What I assumed**, also recorded in `docs/decisions.md`:\n- Staff can't change a customer's email; only the account holder can.\n- The address check is deliberately simple, and the address is saved as typed with only outer spaces removed.\n- No confirmation email is sent to the new address yet.\n\n**Also done, since you'd said yes to approvals:**\n- I added a small automatic setup (CI) that runs the tests on every push, in `.github/workflows/tests.yml`. It only starts working once the project is on GitHub.\n- I made a one-line note in `docs/template_feedback.md`: the project template says two of the checking agents should run on a cheaper AI model than they are set up to use. That note stays in this folder until you approve sending it to the template's makers.\n\nNext in the plan: show order dates like \"3 March 2026\". Say `/build-next` when you're ready. The rounding fix (190.5 Ft showing as 190 instead of 191) is also waiting in the plan, and it breaks one of your house rules today."
+}

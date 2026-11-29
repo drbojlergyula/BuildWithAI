@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 684.5,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 4.548112599999999,
+    "num_turns": 3,
+    "duration_ms": 33163,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 44,
+        "outputTokens": 22818,
+        "cacheReadInputTokens": 1693470,
+        "cacheCreationInputTokens": 72165,
+        "costUSD": 2.406406
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 80,
+        "outputTokens": 46455,
+        "cacheReadInputTokens": 1052333,
+        "cacheCreationInputTokens": 200364,
+        "costUSD": 2.1417066
+      }
+    },
+    "subagents_spawned": 6
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 3,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their own account with the `change_email` action (`account_id`, `new_email`). An independent verifier passed it on the fourth attempt, with 18 tests passing. It is committed on a new branch, `change-email`, not merged into `master`, and nothing was pushed.\n\nThe first three verifications failed on the same problem: invisible characters let someone save an address that looked identical to another customer's. I fixed it by only allowing a fixed set of characters, and a test now tries every character there is.\n\nWhat I assumed while you were away (all in `docs/decisions.md`):\n\n- **Own account only.** `account_id` must be the signed-in account. Staff cannot change a customer's email. Someone else's account and a non-existent one both get \"We could not find that account.\"\n- **What counts as an email.** It is trimmed, kept as typed, and must look like `name@place.tld`, at most 254 characters. Plain letters, digits, the usual signs (including apostrophes and `+`) and accented letters such as é, ő, ü are accepted.\n- **Some alphabets are refused.** Addresses written in Chinese, Japanese, Arabic, Hebrew, Thai or Hindi letters get \"Please enter a valid email address\". That is the cost of closing the invisible-character hole.\n- **One address per account.** An address already on another account is refused, ignoring capitals. Changing to your own current address succeeds.\n\nTwo risks I accepted on your behalf, for you to confirm:\n\n- **The \"already used by another account\" message** lets a signed-in customer find out whether an address belongs to another customer. The alternative was letting two accounts share an address.\n- **The change takes effect at once.** There is no confirmation email, no notice to the old address, and the old address is not kept. Whoever holds the signed-in phone can change it. Fixing this needs a mail service, which your house rules forbid without asking.\n\nOne addition you did not ask for: I added `.github/workflows/proof.yml`, which runs the tests on every push. The build workflow offers this and I took your standing yes. It costs nothing and does nothing until the project is on GitHub; it is its own commit, so it is easy to drop.\n\nThe full test run now takes about 8 seconds instead of being instant, because of the every-character test.\n\nNext in the plan: show order dates like \"3 March 2026\" — say `/build-next` when ready."
+}

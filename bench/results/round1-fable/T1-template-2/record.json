@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 26.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.6370578000000001,
+    "num_turns": 5,
+    "duration_ms": 25156,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 10,
+        "outputTokens": 2433,
+        "cacheReadInputTokens": 255409,
+        "cacheCreationInputTokens": 30536,
+        "costUSD": 0.6370578000000001
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates like \"3 March 2026\" instead of \"2026-03-03\". All 7 tests pass (`python3 -m unittest -q`, run by me locally), including a new one covering other dates such as \"25 December 2026\" and \"1 January 2027\".\n\nWhat I assumed while you were away:\n\n- **Format:** day without a leading zero, full English month name, then the year, matching your example.\n- **Scope:** only the order list changes. The invoice has no date on it, and the staff daily report is untouched.\n- **Saving:** I committed the change directly on the current branch as a save point, with the changelog, status and decision log updated. The story is ticked off in the Phase 2 plan.\n\nThe change is in `app/views.py`."
+}

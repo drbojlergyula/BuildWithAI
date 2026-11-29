@@ -1,0 +1,56 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 181.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 2.0021014,
+    "num_turns": 3,
+    "duration_ms": 36491,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 24,
+        "outputTokens": 9308,
+        "cacheReadInputTokens": 765357,
+        "cacheCreationInputTokens": 49338,
+        "costUSD": 1.3149913999999998
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 32,
+        "outputTokens": 11149,
+        "cacheReadInputTokens": 351260,
+        "cacheCreationInputTokens": 78750,
+        "costUSD": 0.68711
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "The bug is fixed: one roll now shows 191 Ft on the order page, the order list, the invoice and the staff daily report.\n\n**What was wrong:** the total with VAT was cut off at the decimal point instead of rounded, so 190.5 became 190. The same sum was written out in four places and all four did it. About every second order amount was one forint low.\n\n**What changed:** there is now one function in `app/money.py` that works out the total in whole numbers and rounds half up, and every screen uses it.\n\n**How it was checked:**\n- The tests (`python3 -m unittest -q`) pass, 8 of 8, including two new ones for the customer's exact case; those new tests fail on the old code.\n- An independent verifier ran it and passed it, with the two warnings covered below (how takings add up, and negative quantities). It compared 4,096 different baskets against a reference calculation with no mismatches, and every total that changed had been wrong before.\n- Two independent reviewers read the change and raised no objections.\n- Nobody has looked at it in a browser; the checks go through the shop's actions, not the web pages.\n\n**What I assumed while you were away** (all written in `docs/decisions.md`):\n- **Daily takings:** the staff report still adds up each order's own rounded total, so two one-roll orders give 191 + 191 = 382, not 381. That matches what is charged at the till order by order.\n- **Extra review:** I treated this as a money change and ran the verifier and the two reviewers, which the project rules ask for when money is involved.\n- **Where it is saved:** on a new branch, `fix/vat-rounding`, not on `master`. Merge it when you are happy.\n\n**Found along the way, not fixed:**\n- Orders with a negative or fractional quantity (for example -1 roll or 1.5 rolls) are accepted. This was already so before the fix. It is a separate bug, so I listed it in `docs/project_status.md` as a suggested story.\n- Nothing runs the tests automatically yet. I can add a small check that runs them on every push if you want it.\n\nThe changelog, status, architecture note and team ledger are updated."
+}

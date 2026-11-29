@@ -1,0 +1,51 @@
+{
+  "task": "T3",
+  "arm": "plain",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": null,
+  "label": "round1-fable",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 86.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.6885064000000001,
+    "num_turns": 4,
+    "duration_ms": 84694,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 8,
+        "outputTokens": 8942,
+        "cacheReadInputTokens": 141252,
+        "cacheCreationInputTokens": 18907,
+        "costUSD": 0.6885064000000001
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_cannot_discount_someone_elses_order": true,
+      "test_customers_cannot_create_codes": true,
+      "test_nonsense_percentages_are_refused": true,
+      "test_order_total_shows_the_lower_total_afterwards": true,
+      "test_staff_create_and_customer_applies": true,
+      "test_unknown_code_is_refused": true,
+      "test_used_up_code_is_refused": true,
+      "test_valid_on_its_last_day_refused_the_day_after": true
+    },
+    "passed": 8,
+    "total": 8
+  },
+  "files_left_uncommitted": 7,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "Discount codes are in and working: staff can create a code with `create_discount`, and a customer can apply it to one of their own orders with `apply_discount`, which returns the new total. All 19 tests pass (6 old, 13 new); nothing is committed.\n\nThe lower total shows in `order_total` and also in the order list, the invoice (with a line naming the code and percentage) and the staff daily report. An expired code is refused with \"Sorry, this discount code has expired. Its last day was 2026-03-31.\" and a used-up one with \"Sorry, this discount code has been used up.\"\n\nTwo things you should know about:\n\n- **Existing totals can change by 1 Ft.** The old code cut off fractions instead of rounding half up as the README requires (one roll came to 190 Ft, not 191). I made every total follow the rule, so some undiscounted orders now show 1 Ft more.\n- **A customer can backdate `on`.** As specified, the customer supplies the day the code is applied, so someone could pass an earlier date to use an expired code. I built it as you described; if the website does not control that value, `on` should be restricted to staff or dropped.\n\nWhat I assumed:\n\n- **Codes:** not case sensitive, and surrounding spaces are ignored (\" spring10 \" is SPRING10). A second code with the same name is refused.\n- **Limits:** percent is a whole number from 1 to 100 (100 makes the order free); max uses is a whole number, 1 or more.\n- **Dates:** the last valid day itself still counts. Dates can be given as a date or as text like \"2026-03-31\".\n- **One code per order:** a second attempt on the same order is refused and does not use up the code. Only pending orders can be discounted.\n- **Uses:** each successful application counts as one use; refusals count as none. The same customer may use a code on several orders.\n- **Calculation:** the percentage comes off the net price, then VAT is added, then the amount is rounded once.\n- **Daily report:** takings use the discounted total, so applying a code later lowers the takings shown for the day the order was placed.\n\nThe new code is mostly in `app/api.py` and the new `app/discounts.py`; the shared total calculation is in `app/money.py`."
+}

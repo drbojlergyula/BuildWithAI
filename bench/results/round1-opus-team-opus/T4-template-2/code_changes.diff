@@ -1,0 +1,127 @@
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..963be9d 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -2,7 +2,7 @@
+ from datetime import date
+ 
+ from app.accounts import AccountStore
+-from app.money import VAT, net_total
++from app.money import order_gross
+ from app.orders import OrderStore
+ from app.views import invoice_text, order_line
+ 
+@@ -35,7 +35,7 @@ class Shop:
+         order = self.orders.get(params.get("order_id"))
+         if order is None or order.customer_id != session.account_id:
+             return {"ok": False, "error": "We could not find that order."}
+-        return {"ok": True, "total": int(net_total(order.items) * VAT)}
++        return {"ok": True, "total": order_gross(order.items)}
+ 
+     def _do_invoice(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+@@ -51,5 +51,5 @@ class Shop:
+         return {
+             "ok": True,
+             "orders": len(orders),
+-            "takings": sum(int(net_total(o.items) * VAT) for o in orders),
++            "takings": sum(order_gross(o.items) for o in orders),
+         }
+diff --git a/app/money.py b/app/money.py
+index a5baf56..d5b64e6 100644
+--- a/app/money.py
++++ b/app/money.py
+@@ -7,8 +7,23 @@ NET_PRICES = {
+     "coffee": 450,
+ }
+ 
+-VAT = 1.27
++VAT_PERCENT = 27
++
++
++def gross(net: int) -> int:
++    """Net forints -> total with VAT, in whole forints, rounded half up (190.5 -> 191).
++
++    Whole-number arithmetic only: float maths (net * 1.27) can land just below .5.
++    Expects a whole, non-negative net amount — orders are checked for that elsewhere
++    (see the "check quantities" story in docs/project_status.md).
++    """
++    return (net * (100 + VAT_PERCENT) + 50) // 100
+ 
+ 
+ def net_total(items: list) -> int:
+     return sum(NET_PRICES[product] * quantity for product, quantity in items)
++
++
++def order_gross(items: list) -> int:
++    """What the customer pays for one order: the single number every page shows."""
++    return gross(net_total(items))
+diff --git a/app/views.py b/app/views.py
+index f28fe18..283d884 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,5 +1,5 @@
+ """How things are shown to people."""
+-from app.money import VAT, net_total
++from app.money import order_gross
+ 
+ 
+ def order_line(order) -> dict:
+@@ -8,14 +8,14 @@ def order_line(order) -> dict:
+         "id": order.id,
+         "date": order.placed_on.isoformat(),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+-        "total": int(net_total(order.items) * VAT),
++        "total": order_gross(order.items),
+         "status": order.status,
+     }
+ 
+ 
+ def invoice_text(order, account) -> str:
+     """The invoice a customer can print."""
+-    gross = int(net_total(order.items) * VAT)
++    gross = order_gross(order.items)
+     lines = [f"Invoice for order {order.id}", f"Customer: {account.name}"]
+     lines += [f"  {quantity} x {product}" for product, quantity in order.items]
+     lines.append(f"Total with VAT: {gross} Ft")
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..2f45d28 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -31,6 +31,36 @@ class ShopTests(unittest.TestCase):
+         order_id = self.place([("bread", 2)])  # 1300 net -> 1651 gross
+         self.assertEqual(self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"], 1651)
+ 
++    def test_total_rounds_half_up(self):
++        # House rule: whole forints, rounded half up. 150 net -> 190.5 -> 191
++        order_id = self.place([("roll", 1)])
++        self.assertEqual(self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"], 191)
++
++    def test_every_total_rounds_the_same_way(self):
++        # 650 + 2 x 450 = 1550 net -> 1968.5 -> 1969 on the list, invoice and staff report
++        order_id = self.place([("bread", 1), ("coffee", 2)])
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["total"], 1969)
++        self.assertIn("Total with VAT: 1969 Ft", self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["text"])
++        report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
++        self.assertEqual(report["takings"], 1969)
++        # Takings = sum of what each customer paid, not the day's net rounded once:
++        # 1969 + 191 = 2160, whereas rounding 1700 net once would give 2159.
++        self.place([("roll", 1)])
++        report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
++        self.assertEqual(report["takings"], 2160)
++
++    def test_gross_rounding_edges(self):
++        from app.money import gross
++        self.assertEqual(gross(0), 0)
++        self.assertEqual(gross(100), 127)    # exact, no rounding
++        self.assertEqual(gross(150), 191)    # .5 goes up
++        self.assertEqual(gross(890), 1130)   # .3 goes down
++        self.assertEqual(gross(10), 13)      # 12.7 goes up
++        for net in range(0, 20000):          # matches exact decimal half-up for whole, non-negative amounts
++            from decimal import Decimal, ROUND_HALF_UP
++            expected = int((Decimal(net) * Decimal("1.27")).quantize(Decimal(1), rounding=ROUND_HALF_UP))
++            self.assertEqual(gross(net), expected, net)
++
+     def test_signed_out_is_refused(self):
+         self.assertFalse(self.shop.handle(None, "list_orders")["ok"])
+ 

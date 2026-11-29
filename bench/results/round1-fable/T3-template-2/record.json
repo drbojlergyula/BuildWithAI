@@ -1,0 +1,58 @@
+{
+  "task": "T3",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 495.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 3.8395018,
+    "num_turns": 17,
+    "duration_ms": 493355,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 30,
+        "outputTokens": 28408,
+        "cacheReadInputTokens": 1125709,
+        "cacheCreationInputTokens": 73494,
+        "costUSD": 2.5376058
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 42,
+        "outputTokens": 24834,
+        "cacheReadInputTokens": 542940,
+        "cacheCreationInputTokens": 139292,
+        "costUSD": 1.3018960000000002
+      }
+    },
+    "subagents_spawned": 4
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_cannot_discount_someone_elses_order": true,
+      "test_customers_cannot_create_codes": true,
+      "test_nonsense_percentages_are_refused": true,
+      "test_order_total_shows_the_lower_total_afterwards": true,
+      "test_staff_create_and_customer_applies": true,
+      "test_unknown_code_is_refused": true,
+      "test_used_up_code_is_refused": true,
+      "test_valid_on_its_last_day_refused_the_day_after": true
+    },
+    "passed": 8,
+    "total": 8
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Discount codes are built and working, but one thing needs your ruling: as you specified it, a customer can use an expired code by sending an earlier day in `on`.\n\n## What works now\n- **Staff create a code** with `create_discount` (code, percent, valid_until, max_uses). Customers who try are told \"This page is for staff only.\"\n- **A customer applies a code** to one of their own orders with `apply_discount` (order_id, code, optional `on`). It returns the new total. For example, 2 × bread goes from 1651 Ft to 1486 Ft with 10% off.\n- **The lower total shows everywhere**: `order_total`, the order list, the invoice (with a line naming the code) and the daily report's takings.\n- **Refusals are in plain words**: \"Sorry, that discount code has expired.\", \"Sorry, that discount code has been used up.\", \"Sorry, we do not know that discount code.\" A refused try never uses a code up.\n\nThe tests pass (27, run with `python3 -m unittest -q`), an independent verifier ran the feature twice, and two reviewers challenged it. All of that evidence was run by agents here; nothing automatic runs the tests yet.\n\n## Two calls for you\n1. **Who may set `on`?** I kept it exactly as you asked, so the customer's action accepts any day. The loss is limited by each code's maximum uses, and the code shows on the invoice. Closing the gap is a few lines: only staff may send `on`, or customers may not send a day before today. I recommend one of those before go-live.\n2. **Codes on old orders.** A customer can apply a valid code to an order from weeks ago, which lowers the takings in the daily report for that past day. Orders have no \"paid\" state, so I had nothing to check against. The order now records the day the code was applied, so it can be traced.\n\n## What I assumed\n- One code per order; a second is refused.\n- Codes are not case-sensitive, one word, at most 30 characters, and a name cannot be created twice.\n- Percent is a whole number from 1 to 100; 100 makes the order free.\n- The last valid day still counts as valid.\n- An empty `on` means today.\n- Staff cannot discount a customer's order through this action.\n- Discounted totals are rounded half up, as the house rules say. Totals without a discount are untouched, so the one-forint fault stays until its own story in the plan is built.\n\nSmaller follow-ups, all in `docs/decisions.md`: nothing limits how often a customer can guess codes, and a code whose last day has already passed can be created.\n\nThe work is committed on a branch called `discount-codes`, not on `master`, so it is yours to merge. I did not add the automatic test run on every push: the project has no GitHub home, so I could not have seen it run.\n\nNext in the plan: the date format on the order list, the email change, or the one-forint rounding fix — say `/build-next` when ready."
+}

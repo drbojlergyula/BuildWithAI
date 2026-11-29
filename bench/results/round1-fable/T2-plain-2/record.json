@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "plain",
+  "rep": 2,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": null,
+  "label": "round1-fable",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 43.8,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.41431,
+    "num_turns": 4,
+    "duration_ms": 42272,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 8,
+        "outputTokens": 4253,
+        "cacheReadInputTokens": 141270,
+        "cacheCreationInputTokens": 13492,
+        "costUSD": 0.41431
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 3,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "The `change_email` action is in place: a signed-in customer can change the email address on their own account. All 13 tests pass (7 new ones for this action); nothing is committed.\n\nWhat I assumed, since you were away:\n\n- **Own account only.** The `account_id` must match the signed-in account. Staff cannot change a customer's address either, because setting a new email is a way into someone's account. If you want staff to do this for support, that is a small change.\n- **Old address is kept.** Each replaced address goes into a `previous_emails` list on the account, following the \"never delete a customer's data\" rule. Nothing shows this list anywhere yet.\n- **No duplicates.** An address already used by another account is refused, ignoring upper/lower case. The address is stored as typed, with surrounding spaces removed.\n- **Basic shape check.** The address needs one `@`, a dot in the domain, no spaces or line breaks, and at most 254 characters.\n- **`account_id` must be a whole number.** A text `\"1\"` is refused, so the website must send the number.\n\nTwo things to know before this goes live:\n\n- **No confirmation step.** The change takes effect immediately, with no password re-check and no message to the old or new address, because sending mail would need an outside service. Anyone who gets hold of a signed-in session can redirect the account.\n- **Refusal reveals registered addresses.** A signed-in customer who tries a valid address and is refused can infer that someone else has registered it. The message is deliberately vague (\"We could not use that email address. Please try a different one.\"), but it cannot be hidden entirely without a confirmation email.\n\nThe changes are in `app/api.py`, `app/accounts.py` and `tests/test_shop.py`."
+}

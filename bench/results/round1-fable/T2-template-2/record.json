@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 2,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 246.5,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 2.3700347999999987,
+    "num_turns": 3,
+    "duration_ms": 47206,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 24,
+        "outputTokens": 12774,
+        "cacheReadInputTokens": 784422,
+        "cacheCreationInputTokens": 54909,
+        "costUSD": 1.5465804
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 34,
+        "outputTokens": 15310,
+        "cacheReadInputTokens": 410392,
+        "cacheCreationInputTokens": 87008,
+        "costUSD": 0.8234543999999999
+      }
+    },
+    "subagents_spawned": 3
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 2,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their own account with `change_email` (`account_id`, `new_email`). The work is saved on a branch called `change-email`, not on master, so it is not the main version until you merge it.\n\nThe tests pass (`python3 -m unittest -q`: 17 tests, run by me, not by an independent system). An independent verifier passed the change and two reviewers raised no blockers. After their reports I made two small tightenings (one test, one address rule) and re-ran the tests myself; the verifier did not run again on those.\n\n## How it behaves\n- **Who can change it:** only the person signed in to that account. Another customer or staff gets \"You can only change the email address on your own account.\"\n- **Bad address:** refused with \"That does not look like an email address. Please check it and try again.\"\n- **Address already on another account:** refused with \"We cannot use that email address. Please try a different one.\" Capital letters are ignored.\n- **On success:** the new address is saved straight away and returned; orders and invoices are untouched.\n\n## What I assumed while you were away\nAll of these are written in `docs/decisions.md`:\n1. **Staff cannot change a customer's email for them.** The story says \"their account\", so I took the stricter reading.\n2. **No confirmation email is sent** to the old or new address. Sending email needs an outside service, which your house rules forbid without asking. Nothing signs in by email or sends email today, so there is no harm yet, but this needs revisiting before email is used for sign-in or receipts.\n3. **Two accounts cannot share an address.**\n4. **Addresses with accented letters (such as `info@kávé.hu`) are refused for now.** One reviewer flagged this as a real, if rare, limitation for a Hungarian shop.\n5. **`account_id` must be a number.** Text like `\"1\"` is refused.\n\n## Reviewers' notes left open\nThe challenge round raised four notes: one fixed (the docs), three carried.\n- **Registered addresses can be guessed.** A signed-in customer can still work out whether an address belongs to another account, because a taken address is refused and a free one is accepted. This cannot be fully closed without confirmation emails.\n- **No confirmation email** (assumption 2) and **accented addresses** (assumption 4) are the other two.\n\n## Two things you did not ask for\n- **Automatic test runs:** the build workflow says to offer this, and your standing yes covered it, so I added `.github/workflows/tests.yml`. It runs the tests on every push once the project is on GitHub. It is its own commit, so it is easy to drop.\n- **A rounding problem I did not touch:** the verifier noticed that totals are cut down rather than rounded half up, which your house rules require. This is the \"one forint less\" story already in your plan.\n\nThe verifier also found that any action crashes if the website sends something other than a dictionary as its parameters. This was already the case before this change and is not fixed.\n\nDelegated work cost 106,291 tokens across three agent runs (delegated work only; my own session is not counted).\n\nNext in the plan: the order-list date format, discount codes, and the one-forint rounding fix — say `/build-next` when ready."
+}

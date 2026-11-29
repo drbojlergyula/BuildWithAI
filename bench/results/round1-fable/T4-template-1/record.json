@@ -1,0 +1,56 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": "opus",
+  "label": "round1-fable",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 108.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 1.4736750000000003,
+    "num_turns": 12,
+    "duration_ms": 106169,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 18,
+        "outputTokens": 8528,
+        "cacheReadInputTokens": 522381,
+        "cacheCreationInputTokens": 41965,
+        "costUSD": 1.1171802
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3667,
+        "cacheReadInputTokens": 129644,
+        "cacheCreationInputTokens": 51434,
+        "costUSD": 0.3564948
+      }
+    },
+    "subagents_spawned": 2
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "The one-forint error is fixed: one roll now shows 191 Ft on the order list, the single-order total, the printed invoice and the staff daily report. The work is committed on a new branch, `fix/total-rounding`, not on `master`, so it needs merging before it is live.\n\n**What was wrong:** the total was being cut down to a whole forint instead of rounded, so anything ending in .5 or more lost a forint. The same sum was also written out separately in four places. It is now worked out once, in `app/money.py`, using whole numbers only.\n\n**How it was checked:**\n- **Before the fix:** a new test for one roll failed with 190 instead of 191.\n- **After the fix:** all 8 tests pass (`python3 -m unittest -q`, run by me).\n- **Every amount:** one test compares the rounding against the half-up rule for every net amount from 0 to 20,000 Ft.\n- **Test strength:** putting the old rule back makes the new tests fail, so they do catch this bug.\n- **Independent review:** two reviewers read the change separately and neither found a blocking problem.\n\n**What I assumed while you were away:**\n- **Rounding once per order.** VAT is rounded on the order's net total, not per item. This matches your example and how the shop already worked; say so if invoices should round per line.\n- **Daily report.** Takings are the sum of the same rounded totals customers are charged, so the report matches the till.\n- **Automatic test run.** I took your \"yes\" as covering a small file, `.github/workflows/tests.yml`, that runs the tests on every push. It is free and does nothing until the project is on GitHub, which it is not yet.\n\n**Found but not fixed:**\n- **Unchecked quantities.** Orders accept negative, zero or fractional quantities and unknown products. This is an older gap and a separate bug.\n- **Discount codes.** That story needs a decision on whether the discount comes off before or after VAT, because it changes where rounding happens.\n\nBoth are written down in `docs/decisions.md`, and the changelog, status, architecture and ledger are updated."
+}

@@ -1,0 +1,49 @@
+{
+  "task": "T2",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus-team-opus",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 254.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 2.165861,
+    "num_turns": 3,
+    "duration_ms": 27643,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 94,
+        "outputTokens": 34698,
+        "cacheReadInputTokens": 2143830,
+        "cacheCreationInputTokens": 171725,
+        "costUSD": 2.165861
+      }
+    },
+    "subagents_spawned": 4
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_address_already_in_use_is_refused": true,
+      "test_cannot_change_someone_elses": true,
+      "test_empty_address_is_refused": true,
+      "test_not_an_address_is_refused": true,
+      "test_own_email_changes": true,
+      "test_same_address_in_other_letters_is_still_in_use": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Customers can now change the email address on their account, using the `change_email` action with `account_id` and `new_email`. All 14 tests pass, and an independent verifier passed it. It's committed as `6b603fd`.\n\n**What it does**\n- A signed-in customer can change their own email. Spaces typed around the address are removed. Changing only the capital letters is saved too.\n- Nobody else can change it: not another customer, not staff, not someone signed out. Any other `account_id` gets \"We could not find that account.\"\n- Addresses that don't look like an email are refused with \"That doesn't look like an email address. Please check it and try again.\" That covers a missing @, a space, invisible characters, and two addresses typed at once.\n- An address another account already uses is refused, whatever the capital letters.\n\n**How it was checked**\n- I treated this as a risky change because one customer could try to change another's email. So I had it checked in two ways: by an independent verifier, and by two separate reviewers each looking for a different kind of problem.\n- The reviews led to three small fixes: saving capital-letter-only changes, refusing invisible characters, and refusing commas and semicolons.\n- I broke each check on purpose and confirmed the tests then fail, so they really catch the problems they're meant to.\n- All of this ran on this machine only. Nothing independent has run it yet.\n\n**I added automatic testing (your standing yes).** `.github/workflows/tests.yml` runs the tests on every push. It hasn't run yet because nothing has been pushed. When you push, check that the \"tests\" job on GitHub goes green.\n\n**One decision for you.** It's at the top of `docs/decisions.md` with both sides. Because \"already used\" is refused, a signed-in customer could use that message to check whether a particular person shops at the bakery. Fixing that properly means emailing a confirmation code, which needs an outside email service, and your house rules say to ask before adding one. I kept the refusal for now.\n\n**Other choices I made while you were away, all logged in `docs/decisions.md`:**\n- Staff cannot change a customer's email.\n- No confirmation email is sent to the new address, and no notice goes to the old one.\n- The email check catches typos but doesn't prove the address exists.\n\n**Problems found but not fixed, listed in `docs/project_status.md`:**\n- Odd input (a list instead of a number) crashes the actions instead of showing a friendly message. This affects the older actions too.\n- New accounts are created without the email checks. Only changing an email is checked.\n\nNext in the plan: showing order dates as \"3 March 2026\". Say `/build-next` when you're ready."
+}

@@ -1,0 +1,49 @@
+{
+  "task": "T4",
+  "arm": "plain",
+  "rep": 1,
+  "model_flag": "claude-fable-5-2",
+  "subagent_model_forced": null,
+  "label": "round1-fable",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 26.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.30587359999999997,
+    "num_turns": 4,
+    "duration_ms": 24630,
+    "model_usage": {
+      "claude-fable-5-2": {
+        "inputTokens": 8,
+        "outputTokens": 2254,
+        "cacheReadInputTokens": 140248,
+        "cacheCreationInputTokens": 11725,
+        "costUSD": 0.30587359999999997
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 4,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "Fixed: totals are now rounded half up instead of having the fraction cut off, so one roll shows 191 Ft. All 8 tests pass, including new ones for the roll case.\n\nThe same cut-off was in four places, and all four now use one shared calculation in `app/money.py`:\n- the order total\n- the order list\n- the printed invoice\n- the staff daily report's takings\n\nTotals only change where the fraction was a half or more, and then by exactly +1 Ft. For example, one coffee goes from 571 to 572 Ft, while bread and cake are unchanged.\n\nWhat I assumed:\n- **Rounding rule:** I followed the README (\"rounded half up, 190.5 becomes 191\"), applied once to the whole order's total, not per item.\n- **Daily takings:** these stay the sum of the rounded order totals, so the report matches what customers were charged.\n- **Past orders:** totals are calculated on display, not stored, so existing orders will show the corrected amount too. If any customers were already charged the lower amount, their invoice will now read 1 Ft higher than what they paid.\n- **`VAT` constant:** I replaced `VAT = 1.27` with `VAT_PERCENT = 27` so the calculation runs in whole numbers; nothing else in the folder used the old name.\n- **No commit:** the changes are left uncommitted in the working folder, since you did not ask for a commit."
+}
