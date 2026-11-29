@@ -21,7 +21,7 @@ Use it to think through a feature, weigh options, and settle on an approach. Onc
 <!-- Add ideas here. One H3 heading per idea.
      Example below — delete when you add your own. -->
 
-### The benchmark — the design *(step 4 of the fleet loop; designed 2026-12-01, awaiting the owner's go and a budget)*
+### The benchmark — the design *(step 4 of the fleet loop; designed and run 2026-12-01 — round 1 is in)*
 
 **The question it answers.** Does a product built with this template come out better than one built by a plain single assistant — and what does the difference cost? Until this runs, the template has no outcome numbers of its own; every release so far rests on trial runs made by the agent that built it.
 
@@ -58,7 +58,18 @@ Same model, same task text, same product facts, same permissions, a fresh copy f
 
 **Honest limits.** Four small tasks in one language. The same hand wrote the template and the tasks — the tasks and their hidden tests are therefore frozen and committed *before* the first run, and everything is published so others can check or add tasks. The owner-away line removes real conversation from both arms, which may flatter or hurt either.
 
-**Three decisions for the owner:** (1) where the benchmark lives; (2) the model and the budget for the pilot; (3) publishing whatever comes out.
+**Answered by the owner (2026-12-01):** it lives on the `bench` branch; no run below Opus 5.5 (a mid-tier pilot had already finished and is kept); publish whatever comes out.
+
+**Round 1 — what came out (42 runs; `bench/RESULTS.md` on the `bench` branch).** No gain in correctness on any usable task at any tier; cost 2.4× to 9.4× the plain run, time 1.8× to 10×. The everyday change cost 2.8× against a written limit of 1.5×. On the mid tier the team never started when asked in plain words; on Opus and Fable it did, as real separate agents. Forcing the team onto Opus doubled the cost with no gain the tests could see. T3 was withdrawn: its request held a real hole, every run noticed it, and the hidden tests failed the runs that closed it.
+
+**What follows, in this order — deletion before addition, as written down beforehand:**
+1. *Slim what loads into every session* until the everyday change is under 1.5× — and re-run T1, T2 and T4 to prove the team still starts.
+2. *Steps 5 and 6 of the fleet loop wait.*
+3. *Round 2 measures what the template is for:* several sessions that build on each other, where a later task depends on an earlier decision no single session can see; harder tasks; T3 rewritten.
+4. *The mid-tier gap:* a plain-words request should start the checks, or the README must say they start only on stronger models (it now says so).
+5. *The challenge round stays as it is* until round 2: it showed no gain these tests could see, but it did change code, so its own kill criterion is not met.
+
+**Decision:** *round 1 run and published; the routine-path fix is next.*
 
 ### Learned skills — the design *(step 3 of the fleet loop; designed 2026-12-01, built in v3.6.0)*
 
@@ -143,7 +154,7 @@ Two verifier failures on one story stop the run and bring the owner in.
 1. **Field reports** — *built, v3.4.0.* A project notes what the template got wrong in `docs/template_feedback.md`; `/template-update` and `/doc-sync-check` send the unsent lines upstream as an issue, with ledger and scorecard numbers. Never product content. Asks first unless the house rules say `Field reports: send without asking`. *Known limit:* a cloud session scoped to one repository cannot open an issue on another — it hands the owner the text instead. *Not built:* the template-side weekly digest of incoming reports (waits for step 6).
 2. **Daytime orchestration with a challenge round** — *built, v3.5.0 (entry above).*
 3. **Learned skills — an experiment** — *built, v3.6.0 (entry above).* The principle agreed on 2026-11-30 stands: the agent may learn *how to do* things; it may not rewrite *what it is judged by*.
-4. **A small benchmark, used three ways** — *designed in full in the entry above; not built, not run.*
+4. **A small benchmark, used three ways** — *round 1 run and published (entry above); round 2 to be designed.* Steps 5 and 6 below are paused until the routine path is fixed.
 5. **The verification record inside `/go-live`** — not a new skill. One shareable page from what the brain already holds: decided, rejected and why, what the tests caught, what delegated work cost, what is *not* verified.
 6. **Scheduled runs, in two rungs.** Any project may schedule the *prep lane* (research, doc gardening, field reports — nothing built). Scheduled *build* nights only for a project that has earned them by scorecard; the schedule expires after two weeks or ten runs and pauses itself when acceptance falls. Reverses 2026-07-22. *To measure first:* `night-shift` is user-invoked only — whether a scheduled cloud run can start it at all is unknown.
 

@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 2026-12-01 — Benchmark round 1: measured against a plain assistant (no release)
+
+The template had no outcome numbers of its own. Now it has, and they are not flattering.
+
+- **What was run:** v3.6.0 against a single plain assistant on four small tasks with hidden tests — 42 runs across three model tiers. Tasks, harness, every transcript and the full reading are on the `bench` branch (`bench/RESULTS.md`), kept off `main` so they never ship in new projects.
+- **What came out:** no gain in correctness on any usable task; 2.4× to 9.4× the cost and 1.8× to 10× the time. An everyday change cost 2.8× against a limit of 1.5× written down before the first run.
+- **What it does not show:** work across sessions — the thing the template is for — was not measured at all.
+- **README:** *What is proven, and what is not* now carries the result. The cost section says what a second opinion costs, and that on a mid-tier model the team did not start when asked in plain words.
+- **Next:** slim what loads into every session; then a second round that measures work across sessions. New features wait.
+
+---
+
 ## v3.6.0 — 2026-12-01: The team learns how you do things
 
 An experiment, and labelled as one. The feature users love most in always-on agents is that they get better at your work over time; the same feature is where researchers found skills drifting and being poisoned. This is the bounded version.
