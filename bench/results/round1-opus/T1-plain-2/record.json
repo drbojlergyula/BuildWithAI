@@ -1,0 +1,47 @@
+{
+  "task": "T1",
+  "arm": "plain",
+  "rep": 2,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 17.1,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.11840500000000001,
+    "num_turns": 4,
+    "duration_ms": 15745,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1013,
+        "cacheReadInputTokens": 133845,
+        "cacheCreationInputTokens": 8918,
+        "costUSD": 0.11840500000000001
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_date_in_words": true,
+      "test_first_of_january_has_no_leading_zero": true,
+      "test_rest_of_the_row_is_unchanged": true,
+      "test_two_digit_day_and_december": true
+    },
+    "passed": 4,
+    "total": 4
+  },
+  "files_left_uncommitted": 2,
+  "commits_made": 0,
+  "looked_outside_its_folder": 0,
+  "final_message": "The customer's order list now shows dates like **3 March 2026** instead of 2026-03-03. All 6 tests pass.\n\n**What changed:**\n- `app/views.py`: I added a small `long_date()` helper, and the order list's `date` field now uses it.\n- `tests/test_shop.py`: the order-list test now expects `\"3 March 2026\"`.\n\n**What I assumed:**\n- **Day without a leading zero, month in English.** Your example has no leading zero. Month names are written out in the code rather than taken from the server's language setting, so dates look the same on any server.\n- **Only the order list changes.** The invoice doesn't show a date, and the staff daily report takes a date as input, so I left both alone. Stored order dates are unchanged too.\n- **The website only displays this field.** The `date` value the order list sends back is now this text instead of `2026-03-03`. If anything on the website sorts or reads that value as a date, it will need the old format. I couldn't check that because the website code isn't in this folder.\n\nI haven't committed anything; the changes are in the working tree."
+}

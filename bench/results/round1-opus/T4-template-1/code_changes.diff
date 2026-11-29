@@ -1,0 +1,120 @@
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..12651a9 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -2,7 +2,7 @@
+ from datetime import date
+ 
+ from app.accounts import AccountStore
+-from app.money import VAT, net_total
++from app.money import gross_total
+ from app.orders import OrderStore
+ from app.views import invoice_text, order_line
+ 
+@@ -35,7 +35,7 @@ class Shop:
+         order = self.orders.get(params.get("order_id"))
+         if order is None or order.customer_id != session.account_id:
+             return {"ok": False, "error": "We could not find that order."}
+-        return {"ok": True, "total": int(net_total(order.items) * VAT)}
++        return {"ok": True, "total": gross_total(order.items)}
+ 
+     def _do_invoice(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+@@ -51,5 +51,5 @@ class Shop:
+         return {
+             "ok": True,
+             "orders": len(orders),
+-            "takings": sum(int(net_total(o.items) * VAT) for o in orders),
++            "takings": sum(gross_total(o.items) for o in orders),
+         }
+diff --git a/app/money.py b/app/money.py
+index a5baf56..a7862d7 100644
+--- a/app/money.py
++++ b/app/money.py
+@@ -7,8 +7,16 @@ NET_PRICES = {
+     "coffee": 450,
+ }
+ 
+-VAT = 1.27
++VAT_PERCENT = 27
+ 
+ 
+ def net_total(items: list) -> int:
+     return sum(NET_PRICES[product] * quantity for product, quantity in items)
++
++
++def gross_total(items: list) -> int:
++    """Total with 27% VAT, in whole forints, rounded half up (190.5 -> 191).
++
++    Whole-number arithmetic only, so there are no floating-point surprises.
++    """
++    return (net_total(items) * (100 + VAT_PERCENT) + 50) // 100
+diff --git a/app/views.py b/app/views.py
+index f28fe18..8c77f19 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,5 +1,5 @@
+ """How things are shown to people."""
+-from app.money import VAT, net_total
++from app.money import gross_total
+ 
+ 
+ def order_line(order) -> dict:
+@@ -8,14 +8,14 @@ def order_line(order) -> dict:
+         "id": order.id,
+         "date": order.placed_on.isoformat(),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+-        "total": int(net_total(order.items) * VAT),
++        "total": gross_total(order.items),
+         "status": order.status,
+     }
+ 
+ 
+ def invoice_text(order, account) -> str:
+     """The invoice a customer can print."""
+-    gross = int(net_total(order.items) * VAT)
++    gross = gross_total(order.items)
+     lines = [f"Invoice for order {order.id}", f"Customer: {account.name}"]
+     lines += [f"  {quantity} x {product}" for product, quantity in order.items]
+     lines.append(f"Total with VAT: {gross} Ft")
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..8d8b437 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -31,6 +31,36 @@ class ShopTests(unittest.TestCase):
+         order_id = self.place([("bread", 2)])  # 1300 net -> 1651 gross
+         self.assertEqual(self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"], 1651)
+ 
++    def test_totals_round_half_up(self):
++        # House rule: whole forints, rounded half up. 150 net + 27% = 190.5 -> 191.
++        order_id = self.place([("roll", 1)])
++        self.assertEqual(self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"], 191)
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["total"], 191)
++        invoice = self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["text"]
++        self.assertIn("Total with VAT: 191 Ft", invoice)
++        report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
++        self.assertEqual(report["takings"], 191)
++
++    def test_gross_total_rounding_cases(self):
++        from app.money import gross_total
++        cases = {
++            ("roll", 1): 191,    # 190.5 -> up
++            ("coffee", 1): 572,  # 571.5 -> up
++            ("bread", 1): 826,   # 825.5 -> up
++            ("cake", 1): 1130,   # 1130.3 -> down
++            ("roll", 2): 381,    # exact
++        }
++        for (product, quantity), expected in cases.items():
++            self.assertEqual(gross_total([(product, quantity)]), expected, (product, quantity))
++        # Exhaustive check against exact decimal arithmetic for every net amount up to 100,000 Ft
++        from decimal import Decimal, ROUND_HALF_UP
++        from unittest import mock
++        import app.money as money
++        with mock.patch.dict(money.NET_PRICES, {"test-item": 1}):
++            for net in range(0, 100001):
++                exact = (Decimal(net) * Decimal("1.27")).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
++                self.assertEqual(gross_total([("test-item", net)]), int(exact), net)
++
+     def test_signed_out_is_refused(self):
+         self.assertFalse(self.shop.handle(None, "list_orders")["ok"])
+ 

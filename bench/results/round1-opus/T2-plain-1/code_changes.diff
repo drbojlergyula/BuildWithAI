@@ -1,0 +1,134 @@
+diff --git a/app/accounts.py b/app/accounts.py
+index bdf8c92..1b13500 100644
+--- a/app/accounts.py
++++ b/app/accounts.py
+@@ -30,5 +30,18 @@ class AccountStore:
+     def get(self, account_id: int):
+         return self._accounts.get(account_id)
+ 
++    def find_by_email(self, email: str):
++        """The account using this email address, ignoring case, or None."""
++        wanted = email.strip().lower()
++        for account in self._accounts.values():
++            if account.email.strip().lower() == wanted:
++                return account
++        return None
++
++    def change_email(self, account_id: int, new_email: str) -> Account:
++        account = self._accounts[account_id]
++        account.email = new_email
++        return account
++
+     def all(self) -> list:
+         return list(self._accounts.values())
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..e72e7fb 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -1,4 +1,5 @@
+ """Every feature is an action. The website calls handle() and shows the result."""
++import re
+ from datetime import date
+ 
+ from app.accounts import AccountStore
+@@ -7,6 +8,11 @@ from app.orders import OrderStore
+ from app.views import invoice_text, order_line
+ 
+ 
++# Deliberately simple: something@something.something, no spaces, sensible length.
++_EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
++_EMAIL_MAX_LENGTH = 254
++
++
+ class Shop:
+     def __init__(self):
+         self.accounts = AccountStore()
+@@ -53,3 +59,29 @@ class Shop:
+             "orders": len(orders),
+             "takings": sum(int(net_total(o.items) * VAT) for o in orders),
+         }
++
++    def _do_change_email(self, session, params):
++        account_id = params.get("account_id")
++        # Customers may only change their own address; staff may change anyone's.
++        if account_id != session.account_id and not session.is_staff:
++            return {"ok": False, "error": "We could not find that account."}
++        account = self.accounts.get(account_id)
++        if account is None:
++            return {"ok": False, "error": "We could not find that account."}
++
++        new_email = params.get("new_email")
++        new_email = new_email.strip() if isinstance(new_email, str) else ""
++        if len(new_email) > _EMAIL_MAX_LENGTH or not _EMAIL_PATTERN.fullmatch(new_email):
++            return {"ok": False, "error": "Please enter a valid email address, like name@example.com."}
++
++        if new_email.lower() == account.email.strip().lower():
++            if new_email != account.email:
++                self.accounts.change_email(account.id, new_email)
++            return {"ok": True, "email": new_email}
++
++        if self.accounts.find_by_email(new_email) is not None:
++            # Deliberately vague so the form cannot be used to find out who has an account.
++            return {"ok": False, "error": "We could not use that email address. Please try a different one."}
++
++        self.accounts.change_email(account.id, new_email)
++        return {"ok": True, "email": new_email}
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..029798f 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -40,6 +40,54 @@ class ShopTests(unittest.TestCase):
+         report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
+         self.assertEqual(report["orders"], 1)
+ 
++    def change_email(self, session, account_id, new_email):
++        return self.shop.handle(session, "change_email", {"account_id": account_id, "new_email": new_email})
++
++    def test_change_own_email(self):
++        result = self.change_email(self.s_anna, self.anna.id, "  anna.new@example.com ")
++        self.assertEqual(result, {"ok": True, "email": "anna.new@example.com"})
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "anna.new@example.com")
++
++    def test_change_email_keeps_orders(self):
++        self.place([("bread", 1)])
++        self.change_email(self.s_anna, self.anna.id, "anna.new@example.com")
++        self.assertEqual(len(self.shop.handle(self.s_anna, "list_orders")["orders"]), 1)
++
++    def test_cannot_change_someone_elses_email(self):
++        result = self.change_email(self.s_anna, self.staff.id, "evil@example.com")
++        self.assertFalse(result["ok"])
++        self.assertEqual(self.shop.accounts.get(self.staff.id).email, "bela@bakery.example")
++
++    def test_staff_can_change_a_customers_email(self):
++        result = self.change_email(self.s_staff, self.anna.id, "anna.new@example.com")
++        self.assertTrue(result["ok"])
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "anna.new@example.com")
++
++    def test_change_email_unknown_account(self):
++        self.assertFalse(self.change_email(self.s_staff, 999, "x@example.com")["ok"])
++
++    def test_change_email_signed_out(self):
++        self.assertFalse(self.change_email(None, self.anna.id, "x@example.com")["ok"])
++
++    def test_change_email_rejects_invalid(self):
++        for bad in [None, "", "   ", "anna", "anna@", "@example.com", "an na@example.com",
++                    "a@b@example.com", "anna@example", 42, "a" * 250 + "@example.com"]:
++            result = self.change_email(self.s_anna, self.anna.id, bad)
++            self.assertFalse(result["ok"], bad)
++            self.assertNotIn("regex", result["error"].lower())
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "anna@example.com")
++
++    def test_change_email_already_taken(self):
++        result = self.change_email(self.s_anna, self.anna.id, "BELA@bakery.example")
++        self.assertFalse(result["ok"])
++        self.assertNotIn("bela", result["error"].lower())
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "anna@example.com")
++
++    def test_change_email_to_same_address_differing_case(self):
++        result = self.change_email(self.s_anna, self.anna.id, "Anna@Example.com")
++        self.assertTrue(result["ok"])
++        self.assertEqual(self.shop.accounts.get(self.anna.id).email, "Anna@Example.com")
++
+     def test_unknown_action(self):
+         self.assertFalse(self.shop.handle(self.s_anna, "fly_to_the_moon")["ok"])
+ 

@@ -1,0 +1,56 @@
+{
+  "task": "T4",
+  "arm": "template",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus",
+  "template_ref": "v3.6.0",
+  "template_sha": "e0c37421e8cbd2d24818146f0604c653ee6087a3",
+  "timed_out": false,
+  "wall_seconds": 103.3,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.8091423999999999,
+    "num_turns": 16,
+    "duration_ms": 101372,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 8121,
+        "cacheReadInputTokens": 741909,
+        "cacheCreationInputTokens": 42271,
+        "costUSD": 0.6490738
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3159,
+        "cacheReadInputTokens": 96121,
+        "cacheCreationInputTokens": 47537,
+        "costUSD": 0.1600686
+      }
+    },
+    "subagents_spawned": 2
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_daily_report_adds_up_the_same_totals": true,
+      "test_invoice_shows_the_same_total": true,
+      "test_order_list_shows_the_same_total": true,
+      "test_order_total_rounds_half_up": true,
+      "test_other_half_forint_cases": true,
+      "test_totals_that_were_right_stay_right": true
+    },
+    "passed": 6,
+    "total": 6
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "I've fixed it: totals now round half up, so one roll shows **191 Ft**.\n\n**What was wrong:** The shop added the 27% VAT and then cut off the decimals instead of rounding them, so 190.5 became 190. That same calculation was copied into four places: the order list, the order total, the printed invoice and the staff daily takings. All four were affected.\n\n**What changed:** All four now use one shared calculation in `app/money.py`. It rounds half up, as your house rules require, and works only in whole numbers so the computer can't introduce tiny rounding errors.\n\n**How I checked it:**\n- I reproduced the bug first: 150 Ft came out as 190, and coffee (571.5) and bread (825.5) were also 1 Ft short.\n- New tests check that one roll shows 191 Ft in all four places. They also compare the result with exact decimal rounding for every amount from 0 to 100,000 Ft.\n- The new tests fail on the old code and pass on the new code. All 8 tests pass. I ran them myself; nothing runs them automatically.\n- Because this changes what customers pay at the till, I also scanned the change for leaked passwords or keys (none) and had two independent reviewers check it. Neither found a problem with the fix.\n\n**What I assumed:**\n- Rounding happens once per order, not per item. That's what the shop already did, and your rule doesn't say otherwise.\n- I saved the work on a new branch, `fix/vat-rounding`, rather than straight onto `master`. Merging it is your call.\n\n**Found along the way, not fixed:** Placing an order doesn't check the items. A negative or zero quantity, or a product name that doesn't exist, is accepted. A wrong product name would then break that customer's order list and the staff daily report for that day. It's a separate problem, so I left it alone and noted it in `docs/project_status.md`.\n\nThe changelog, status, decision log and team ledger are updated. The decision log has a note that the planned discount codes must use the same total calculation.\n\n**Your call:** Right now the tests only run when someone runs them by hand. I can add a small setup that runs them automatically every time code is pushed, just say the word."
+}

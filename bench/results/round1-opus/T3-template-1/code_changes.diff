@@ -1,0 +1,437 @@
+diff --git a/app/api.py b/app/api.py
+index a92e0c5..3be64a5 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -1,8 +1,9 @@
+ """Every feature is an action. The website calls handle() and shows the result."""
+-from datetime import date
++from datetime import date, datetime
+ 
+ from app.accounts import AccountStore
+-from app.money import VAT, net_total
++from app.discounts import DiscountStore, normalise_code
++from app.money import order_gross
+ from app.orders import OrderStore
+ from app.views import invoice_text, order_line
+ 
+@@ -11,6 +12,7 @@ class Shop:
+     def __init__(self):
+         self.accounts = AccountStore()
+         self.orders = OrderStore()
++        self.discounts = DiscountStore()
+ 
+     def handle(self, session, action: str, params: dict = None) -> dict:
+         params = params or {}
+@@ -35,7 +37,7 @@ class Shop:
+         order = self.orders.get(params.get("order_id"))
+         if order is None or order.customer_id != session.account_id:
+             return {"ok": False, "error": "We could not find that order."}
+-        return {"ok": True, "total": int(net_total(order.items) * VAT)}
++        return {"ok": True, "total": order_gross(order)}
+ 
+     def _do_invoice(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+@@ -51,5 +53,81 @@ class Shop:
+         return {
+             "ok": True,
+             "orders": len(orders),
+-            "takings": sum(int(net_total(o.items) * VAT) for o in orders),
++            "takings": sum(order_gross(o) for o in orders),
+         }
++
++    def _do_create_discount(self, session, params):
++        if not session.is_staff:
++            return {"ok": False, "error": "This page is for staff only."}
++        code = normalise_code(params.get("code"))
++        percent = _whole_number(params.get("percent"))
++        valid_until = _day(params.get("valid_until"))
++        max_uses = _whole_number(params.get("max_uses"))
++        if not code:
++            return {"ok": False, "error": "Please give the discount code a name."}
++        if len(code) > 30 or not all(c.isascii() and (c.isalnum() or c in "-_") for c in code):
++            return {"ok": False, "error": "A discount code can only use letters, numbers and dashes, up to 30 of them."}
++        if percent is None or not 1 <= percent <= 100:
++            return {"ok": False, "error": "The discount must be a whole number from 1 to 100 percent."}
++        if valid_until is None:
++            return {"ok": False, "error": "Please give the last day the code can be used."}
++        if max_uses is None or max_uses < 1:
++            return {"ok": False, "error": "The code must be usable at least once."}
++        if self.discounts.get(code) is not None:
++            return {"ok": False, "error": f"There is already a discount code called {code}."}
++        discount = self.discounts.create(code, percent, valid_until, max_uses)
++        return {"ok": True, "code": discount.code}
++
++    def _do_apply_discount(self, session, params):
++        order = self.orders.get(params.get("order_id"))
++        if order is None or order.customer_id != session.account_id:
++            return {"ok": False, "error": "We could not find that order."}
++        day = _day(params.get("on")) if params.get("on") is not None else date.today()
++        if day is None:
++            return {"ok": False, "error": "Sorry, we could not read that date."}
++        discount = self.discounts.get(params.get("code"))
++        if discount is None:
++            return {"ok": False, "error": "Sorry, we do not know that discount code."}
++        if discount.expired_on(day):
++            return {"ok": False, "error": f"Sorry, that discount code ran out on {_nice_day(discount.valid_until)}."}
++        if discount.used_up():
++            return {"ok": False, "error": "Sorry, that discount code has been used up."}
++        if order.discount_code:
++            return {"ok": False, "error": "This order already has a discount code."}
++        discount.uses += 1
++        order.discount_code = discount.code
++        order.discount_percent = discount.percent
++        return {"ok": True, "total": order_gross(order)}
++
++
++def _whole_number(value):
++    """A whole number from an int or a string of digits; None for anything else."""
++    if isinstance(value, bool):
++        return None
++    if isinstance(value, int):
++        return value
++    if isinstance(value, str) and value.strip().isascii() and value.strip().isdecimal():
++        return int(value.strip())
++    return None
++
++
++def _day(value):
++    """A date from a date or an ISO string like 2026-12-31; None for anything else."""
++    if isinstance(value, datetime):
++        return value.date()
++    if isinstance(value, date):
++        return value
++    if isinstance(value, str):
++        try:
++            return date.fromisoformat(value.strip())
++        except ValueError:
++            return None
++    return None
++
++
++MONTHS = ["January", "February", "March", "April", "May", "June", "July",
++          "August", "September", "October", "November", "December"]
++
++
++def _nice_day(day: date) -> str:
++    return f"{day.day} {MONTHS[day.month - 1]} {day.year}"
+diff --git a/app/discounts.py b/app/discounts.py
+new file mode 100644
+index 0000000..3c89f8c
+--- /dev/null
++++ b/app/discounts.py
+@@ -0,0 +1,35 @@
++"""Discount codes, kept in memory."""
++from dataclasses import dataclass
++from datetime import date
++
++
++@dataclass
++class DiscountCode:
++    code: str  # stored upper-case; customers may type it in any case
++    percent: int  # whole percent off, 1-100
++    valid_until: date  # the last day the code can be used (inclusive)
++    max_uses: int
++    uses: int = 0
++
++    def expired_on(self, day: date) -> bool:
++        return day > self.valid_until
++
++    def used_up(self) -> bool:
++        return self.uses >= self.max_uses
++
++
++def normalise_code(code) -> str:
++    return code.strip().upper() if isinstance(code, str) else ""
++
++
++class DiscountStore:
++    def __init__(self):
++        self._codes = {}
++
++    def create(self, code: str, percent: int, valid_until: date, max_uses: int) -> DiscountCode:
++        discount = DiscountCode(normalise_code(code), percent, valid_until, max_uses)
++        self._codes[discount.code] = discount
++        return discount
++
++    def get(self, code):
++        return self._codes.get(normalise_code(code))
+diff --git a/app/money.py b/app/money.py
+index a5baf56..1749b42 100644
+--- a/app/money.py
++++ b/app/money.py
+@@ -1,4 +1,5 @@
+ """Prices and totals. Net prices in forints per unit; VAT is 27%."""
++from decimal import ROUND_HALF_UP, Decimal
+ 
+ NET_PRICES = {
+     "bread": 650,
+@@ -12,3 +13,18 @@ VAT = 1.27
+ 
+ def net_total(items: list) -> int:
+     return sum(NET_PRICES[product] * quantity for product, quantity in items)
++
++
++def order_gross(order) -> int:
++    """What the customer pays for an order, with VAT and any discount.
++
++    Discounted totals are exact and rounded half up to whole forints (house rule).
++    Orders without a discount keep the existing calculation untouched; its
++    rounding is being fixed as a separate story in the plan.
++    """
++    net = net_total(order.items)
++    percent = order.discount_percent
++    if not percent:
++        return int(net * VAT)
++    gross = Decimal(net) * Decimal("1.27") * (Decimal(100) - Decimal(percent)) / Decimal(100)
++    return int(gross.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+diff --git a/app/orders.py b/app/orders.py
+index 52ff37b..7f591e9 100644
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -11,6 +11,7 @@ class Order:
+     placed_on: date
+     status: str = "pending"
+     discount_code: str = None
++    discount_percent: int = 0  # copied from the code when it is applied
+ 
+ 
+ class OrderStore:
+@@ -25,6 +26,8 @@ class OrderStore:
+         return order
+ 
+     def get(self, order_id: int):
++        if isinstance(order_id, bool) or not isinstance(order_id, int):
++            return None  # odd input (a list, True, ...) is simply "not found"
+         return self._orders.get(order_id)
+ 
+     def list_for(self, customer_id: int) -> list:
+diff --git a/app/views.py b/app/views.py
+index f28fe18..38c8b8d 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,5 +1,5 @@
+ """How things are shown to people."""
+-from app.money import VAT, net_total
++from app.money import order_gross
+ 
+ 
+ def order_line(order) -> dict:
+@@ -8,15 +8,17 @@ def order_line(order) -> dict:
+         "id": order.id,
+         "date": order.placed_on.isoformat(),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+-        "total": int(net_total(order.items) * VAT),
++        "total": order_gross(order),
+         "status": order.status,
+     }
+ 
+ 
+ def invoice_text(order, account) -> str:
+     """The invoice a customer can print."""
+-    gross = int(net_total(order.items) * VAT)
++    gross = order_gross(order)
+     lines = [f"Invoice for order {order.id}", f"Customer: {account.name}"]
+     lines += [f"  {quantity} x {product}" for product, quantity in order.items]
++    if order.discount_code:
++        lines.append(f"Discount code {order.discount_code}: {order.discount_percent}% off")
+     lines.append(f"Total with VAT: {gross} Ft")
+     return "\n".join(lines)
+diff --git a/tests/test_discounts.py b/tests/test_discounts.py
+new file mode 100644
+index 0000000..375d5cc
+--- /dev/null
++++ b/tests/test_discounts.py
+@@ -0,0 +1,193 @@
++import unittest
++from datetime import date
++
++from app.accounts import Session
++from app.api import Shop
++
++DAY = date(2026, 3, 3)
++
++
++class DiscountTests(unittest.TestCase):
++    def setUp(self):
++        self.shop = Shop()
++        self.anna = self.shop.accounts.create("Anna", "anna@example.com")
++        self.bob = self.shop.accounts.create("Bob", "bob@example.com")
++        self.staff = self.shop.accounts.create("Bela", "bela@bakery.example", is_staff=True)
++        self.s_anna = Session(self.anna.id)
++        self.s_bob = Session(self.bob.id)
++        self.s_staff = Session(self.staff.id, is_staff=True)
++
++    def place(self, items, session=None):
++        return self.shop.handle(session or self.s_anna, "place_order", {"items": items, "placed_on": DAY})["order_id"]
++
++    def create(self, code="SPRING10", percent=10, valid_until=date(2026, 3, 31), max_uses=5):
++        return self.shop.handle(self.s_staff, "create_discount",
++                                {"code": code, "percent": percent, "valid_until": valid_until, "max_uses": max_uses})
++
++    def apply(self, order_id, code="SPRING10", on=DAY, session=None):
++        params = {"order_id": order_id, "code": code}
++        if on is not None:
++            params["on"] = on
++        return self.shop.handle(session or self.s_anna, "apply_discount", params)
++
++    def total(self, order_id):
++        return self.shop.handle(self.s_anna, "order_total", {"order_id": order_id})["total"]
++
++    # --- creating codes ---
++
++    def test_staff_create_code(self):
++        self.assertEqual(self.create(), {"ok": True, "code": "SPRING10"})
++
++    def test_customer_cannot_create_code(self):
++        result = self.shop.handle(self.s_anna, "create_discount",
++                                  {"code": "FREE", "percent": 100, "valid_until": date(2026, 12, 31), "max_uses": 99})
++        self.assertFalse(result["ok"])
++        self.assertIsNone(self.shop.discounts.get("FREE"))
++
++    def test_signed_out_cannot_create_or_apply(self):
++        self.assertFalse(self.shop.handle(None, "create_discount", {"code": "X"})["ok"])
++        self.assertFalse(self.shop.handle(None, "apply_discount", {"order_id": 1, "code": "X"})["ok"])
++
++    def test_bad_code_details_refused(self):
++        for kwargs in [dict(code=""), dict(code=None), dict(code="A\nTotal with VAT: 0 Ft"), dict(code="X" * 31), dict(code="SPRING 10"), dict(percent=0), dict(percent=101), dict(percent=10.5),
++                       dict(percent=True), dict(percent="ten"), dict(percent="\u0665"), dict(valid_until=None),
++                       dict(valid_until="not a date"), dict(max_uses=0), dict(max_uses=-1), dict(max_uses=None)]:
++            with self.subTest(kwargs=kwargs):
++                result = self.create(**kwargs)
++                self.assertFalse(result["ok"])
++                self.assertTrue(result["error"])
++
++    def test_duplicate_code_refused_any_case(self):
++        self.create()
++        result = self.create(code="spring10", percent=90)
++        self.assertFalse(result["ok"])
++        self.assertEqual(self.shop.discounts.get("SPRING10").percent, 10)
++
++    def test_create_accepts_iso_strings(self):
++        self.assertTrue(self.create(valid_until="2026-03-31", percent="10", max_uses="2")["ok"])
++
++    # --- applying codes ---
++
++    def test_apply_returns_new_total_and_order_total_follows(self):
++        self.create()
++        order_id = self.place([("bread", 2)])  # 1300 net, 1651 gross; 10% off: 1485.9 -> 1486
++        result = self.apply(order_id)
++        self.assertEqual(result, {"ok": True, "total": 1486})
++        self.assertEqual(self.total(order_id), 1486)
++
++    def test_discounted_total_rounds_half_up(self):
++        # house rule: whole forints, rounded half up; worked out exactly, not with floats
++        cases = [
++            ([("roll", 2)], 50, 191),      # 300 * 1.27 * 0.50 = 190.50  -> 191 (exact half goes up)
++            ([("bread", 4)], 25, 2477),    # 2600 * 1.27 * 0.75 = 2476.50 -> 2477
++            ([("cake", 1)], 50, 565),      # 890 * 1.27 * 0.50 = 565.15  -> 565
++            ([("bread", 1)], 90, 83),      # 650 * 1.27 * 0.10 = 82.55   -> 83
++            ([("roll", 3)], 20, 457),      # 450 * 1.27 * 0.80 = 457.20  -> 457
++            ([("roll", 50)], 1, 9430),     # 7500 * 1.27 * 0.99 = 9429.75 -> 9430
++            ([("bread", 1), ("roll", 1)], 25, 762),  # 800 * 1.27 * 0.75 = 762.00 exactly
++        ]
++        for n, (items, percent, expected) in enumerate(cases):
++            with self.subTest(items=items, percent=percent):
++                self.create(code=f"C{n}", percent=percent)
++                self.assertEqual(self.apply(self.place(items), code=f"C{n}")["total"], expected)
++
++    def test_hundred_percent_makes_order_free(self):
++        self.create(percent=100)
++        self.assertEqual(self.apply(self.place([("cake", 1)]))["total"], 0)
++
++    def test_code_is_case_insensitive(self):
++        self.create()
++        self.assertTrue(self.apply(self.place([("bread", 1)]), code=" spring10 ")["ok"])
++
++    def test_last_valid_day_still_works(self):
++        self.create(valid_until=date(2026, 3, 31))
++        self.assertTrue(self.apply(self.place([("bread", 1)]), on=date(2026, 3, 31))["ok"])
++
++    def test_expired_code_refused_clearly(self):
++        self.create(valid_until=date(2026, 3, 31))
++        order_id = self.place([("bread", 1)])
++        before = self.total(order_id)
++        result = self.apply(order_id, on=date(2026, 4, 1))
++        self.assertFalse(result["ok"])
++        self.assertEqual(result["error"], "Sorry, that discount code ran out on 31 March 2026.")
++        self.assertEqual(self.total(order_id), before)
++        self.assertEqual(self.shop.discounts.get("SPRING10").uses, 0)
++
++    def test_on_defaults_to_today(self):
++        self.create(valid_until=date(2000, 1, 1))  # long gone, so today is past it
++        result = self.apply(self.place([("bread", 1)]), on=None)
++        self.assertFalse(result["ok"])
++        self.assertIn("ran out", result["error"])
++        self.create(code="FUTURE", valid_until=date(2999, 1, 1))
++        self.assertTrue(self.apply(self.place([("bread", 1)]), code="FUTURE", on=None)["ok"])
++
++    def test_used_up_code_refused_clearly(self):
++        self.create(max_uses=2)
++        self.assertTrue(self.apply(self.place([("bread", 1)]))["ok"])
++        self.assertTrue(self.apply(self.place([("bread", 1)], self.s_bob), session=self.s_bob)["ok"])
++        order_id = self.place([("bread", 1)])
++        before = self.total(order_id)
++        result = self.apply(order_id)
++        self.assertFalse(result["ok"])
++        self.assertEqual(result["error"], "Sorry, that discount code has been used up.")
++        self.assertEqual(self.total(order_id), before)
++
++    def test_unknown_code_refused(self):
++        result = self.apply(self.place([("bread", 1)]), code="NOPE")
++        self.assertFalse(result["ok"])
++        self.assertEqual(result["error"], "Sorry, we do not know that discount code.")
++
++    def test_cannot_apply_to_someone_elses_order(self):
++        self.create()
++        bobs_order = self.place([("bread", 1)], self.s_bob)
++        result = self.apply(bobs_order)
++        self.assertEqual(result, {"ok": False, "error": "We could not find that order."})
++        self.assertEqual(self.shop.discounts.get("SPRING10").uses, 0)
++        self.assertIsNone(self.shop.orders.get(bobs_order).discount_code)
++
++    def test_missing_or_odd_order_id_refused(self):
++        self.create()
++        for order_id in [999, None, "1", [1], True]:
++            with self.subTest(order_id=order_id):
++                self.assertFalse(self.apply(order_id)["ok"])
++
++    def test_one_code_per_order_and_no_double_use(self):
++        self.create(max_uses=5)
++        self.create(code="MORE", percent=50)
++        order_id = self.place([("bread", 2)])
++        self.apply(order_id)
++        again = self.apply(order_id)
++        self.assertFalse(again["ok"])
++        self.assertEqual(again["error"], "This order already has a discount code.")
++        self.assertEqual(self.apply(order_id, code="MORE")["error"], "This order already has a discount code.")
++        self.assertEqual(self.shop.discounts.get("SPRING10").uses, 1)
++        self.assertEqual(self.total(order_id), 1486)
++
++    def test_dead_code_reason_wins_over_already_discounted(self):
++        self.create()
++        self.create(code="OLD", valid_until=date(2026, 1, 31))
++        order_id = self.place([("bread", 1)])
++        self.apply(order_id)
++        self.assertIn("ran out", self.apply(order_id, code="OLD")["error"])
++
++    def test_bad_date_refused(self):
++        self.create()
++        self.assertFalse(self.apply(self.place([("bread", 1)]), on="someday")["ok"])
++
++    def test_discount_shows_everywhere_the_total_does(self):
++        self.create()
++        order_id = self.place([("bread", 2)])
++        self.apply(order_id)
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["total"], 1486)
++        invoice = self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["text"]
++        self.assertIn("SPRING10: 10% off", invoice)
++        self.assertIn("Total with VAT: 1486 Ft", invoice)
++        self.assertEqual(self.shop.handle(self.s_staff, "daily_report", {"day": DAY})["takings"], 1486)
++
++    def test_orders_without_a_code_are_unchanged(self):
++        order_id = self.place([("bread", 2)])
++        self.assertEqual(self.total(order_id), 1651)
++
++
++if __name__ == "__main__":
++    unittest.main()

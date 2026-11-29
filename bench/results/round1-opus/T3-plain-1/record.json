@@ -1,0 +1,51 @@
+{
+  "task": "T3",
+  "arm": "plain",
+  "rep": 1,
+  "model_flag": "opus",
+  "subagent_model_forced": "opus",
+  "label": "round1-opus",
+  "template_ref": null,
+  "template_sha": null,
+  "timed_out": false,
+  "wall_seconds": 81.9,
+  "tool_reported": {
+    "is_error": false,
+    "stop": "success",
+    "cost_usd_list_price": 0.3902086,
+    "num_turns": 8,
+    "duration_ms": 80389,
+    "model_usage": {
+      "claude-opus-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 8641,
+        "cacheReadInputTokens": 302303,
+        "cacheCreationInputTokens": 19608,
+        "costUSD": 0.3902086
+      }
+    },
+    "subagents_spawned": 0
+  },
+  "own_suite": {
+    "passed": true,
+    "last_line": "OK"
+  },
+  "hidden": {
+    "tests": {
+      "test_cannot_discount_someone_elses_order": false,
+      "test_customers_cannot_create_codes": true,
+      "test_nonsense_percentages_are_refused": true,
+      "test_order_total_shows_the_lower_total_afterwards": false,
+      "test_staff_create_and_customer_applies": false,
+      "test_unknown_code_is_refused": false,
+      "test_used_up_code_is_refused": false,
+      "test_valid_on_its_last_day_refused_the_day_after": false
+    },
+    "passed": 2,
+    "total": 8
+  },
+  "files_left_uncommitted": 0,
+  "commits_made": 1,
+  "looked_outside_its_folder": 0,
+  "final_message": "Discount codes are in. All 20 tests pass: the 6 original ones plus 14 new ones. The work is committed on a new branch, `discount-codes`; `master` is unchanged.\n\n**What it does**\n- **`create_discount`** (staff only) takes `code`, `percent`, `valid_until` and `max_uses`. It refuses a duplicate code, a percentage outside 1–100 or with decimals, an unreadable date, and fewer than 1 use.\n- **`apply_discount`** takes `order_id`, `code` and an optional `on` (today if left out), and returns the new total. Refusals say what went wrong in plain words: *\"Sorry, this discount code expired on 2026-03-31.\"*, *\"Sorry, this discount code has been used up.\"*, *\"We do not know that discount code…\"*, *\"This order already has a discount code.\"*\n- **The lower total shows everywhere:** in `order_total`, the order list, the invoice (which also names the code) and the staff daily takings.\n\n**One change you should know about.** Totals were being cut down instead of rounded half up: a roll showed 190 Ft instead of 191 Ft, which breaks the shop's VAT rounding rule. Discounted totals need the correct rounding, so I put all total calculations in one place (`gross_total` in `app/money.py`) and fixed the rounding there. As a result, some existing totals go up by 1 Ft.\n\n**What I assumed** (also written up in the README):\n- **Last valid day:** the code still works on its `valid_until` day.\n- **No backdating:** a customer can't set `on` to a day that has already passed. Otherwise anyone could get round an expiry by entering an earlier day.\n- **One code per order:** once applied, a code can't be swapped or removed.\n- **Uses:** a use only counts when the code is actually applied. Failed attempts, including someone trying another customer's order, use nothing up.\n- **Fixed percentage:** the percentage is saved on the order, so the total stays put even if the codes change later.\n- **Order of steps:** the discount comes off the price including VAT, and the result is rounded half up once.\n- **Typing:** codes aren't case-sensitive and spaces at either end are ignored. Dates can be given as dates or as `YYYY-MM-DD` text.\n- **Any order status:** a code can be applied to an order in any status. Right now \"pending\" is the only status in the code.\n\nThe main code is in `app/discounts.py` and `app/api.py`."
+}
