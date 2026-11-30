@@ -2,6 +2,8 @@
 
 @AGENTS.md
 
+@docs/lessons.md
+
 ## Claude Code specifics
 
 `AGENTS.md` above is the canonical core, shared by every assistant. These notes apply to Claude Code only.

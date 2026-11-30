@@ -14,6 +14,7 @@ The bridge between the spec and reality. One command takes the next planned stor
    **A whole feature?** If the owner named a feature or a phase holding two or more stories, this becomes a coordinated run: open `orchestration.md` (beside this file) and follow Part 1 — run plan, one yes, then one builder at a time. A single story stays on the steps below.
 
 2. **Assemble the context packet.** Before writing any code, gather — briefly, not exhaustively:
+   - `docs/lessons.md` — what the owner has already corrected; none of it may happen again
    - The user stories and acceptance criteria for this feature from `docs/project_spec.md`
    - The relevant constraints from `docs/architecture.md` (components, routes, data touched)
    - `docs/house_rules.md` — the non-negotiables
@@ -27,15 +28,15 @@ The bridge between the spec and reality. One command takes the next planned stor
 
    Then — is a second pair of eyes due now? (`.claude/rules/engineering.md`, *Rigor*)
    - **ROUTINE** — no. No agent, no list.
-   - **LOAD-BEARING** — no. Add the story and its commit under `## Awaiting independent check` in `docs/project_status.md` and carry on. The check comes at go-live, or when the owner asks.
+   - **LOAD-BEARING** — no. Carry on; the check comes at go-live, or when the owner asks.
    - **IRREVERSIBLE** — yes: the `build-verifier` now, then the challenge round (`orchestration.md`, Part 2), then the owner's approval before anything is applied.
-   - **The owner asked for a check, or the house rules say `Rigor: strict`** — yes: the `build-verifier` now, over everything on the list; under `strict` the challenge round follows for load-bearing work.
+   - **The owner asked for a check, or the house rules say `Rigor: strict`** — yes: the `build-verifier` now, over everything load-bearing since `Last independent check` in `docs/project_status.md` (then move that line); under `strict` the challenge round follows for load-bearing work.
 
-   When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/decisions.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the work on the list. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
+   When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/decisions.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the `Last independent check` line where it was. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
 
    **First load-bearing change in a project with no CI running the proof command?** Offer to add a minimal CI workflow that runs it (owner's yes; make the offer and carry on — an unanswered offer is repeated once in the closing line). CI is the only executor the session cannot influence.
 
-5. **Record the progress.** If this build handed work to an agent, append one ledger line for each to `docs/ledger.md`: agent, model, the tokens and time the tool reported (`not reported` if it gave none; never an estimate), what it was for, and the evidence it produced with who ran it (`.claude/rules/team.md`). Then mark the story done in `docs/project_status.md` and run the `/update-docs-and-commit` workflow to handle the changelog, decision log, and commit — do not re-derive those steps here; that skill owns them.
+5. **Record the progress.** Mark the story done in `docs/project_status.md` and run the `/update-docs-and-commit` workflow to handle the changelog, decision log, lessons and commit — do not re-derive those steps here; that skill owns them.
 
 6. **Point forward.** Close with what is next in the plan, in one line: "Next in the plan: *[story]* — say `/build-next` when ready."
 

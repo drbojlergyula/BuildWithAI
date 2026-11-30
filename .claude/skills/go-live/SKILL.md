@@ -29,8 +29,8 @@ Runs the checks a careful engineer would run before putting a product in front o
    - Is data backed up, or at least recoverable? Say what would happen if the database were lost today.
 
    **Independent check**
-   - Is anything listed under `## Awaiting independent check` in `docs/project_status.md`? Run the `build-verifier` over all of it now, as one job. Nothing ships with load-bearing work that no fresh context has looked at.
-   - Unless the house rules say `Challenge round: off`: one challenge round over the product's load-bearing surface — sign-in, permissions, data, money (`.claude/skills/build-next/orchestration.md`, Part 2). An open blocking objection is a blocker.
+   - Run the `build-verifier` once, as one job, over everything load-bearing that changed since `Last independent check` in `docs/project_status.md` (no such line: over the whole load-bearing surface — sign-in, permissions, data, money), then move the line. Nothing ships with load-bearing work that no fresh context has looked at.
+   - Check the launch candidate against every line of `docs/lessons.md`.
 
    **House rules**
    - Re-read `docs/house_rules.md` and verify the launch candidate honours every rule (budget of chosen hosting, never-do list, always rules). A house-rule violation is an automatic blocker.

@@ -44,7 +44,7 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 ## Change tiers
 
 - **ROUTINE** — cosmetic, copy, local logic touching no data, auth, money, or dependency → build it, run it, done. Nothing added. Ever.
-- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → the evidence gates, **run by the session itself as part of the build**, and a line on the *awaiting independent check* list. Independent review comes at the gate (below) — when the owner asks, at go-live, or at once if the change is irreversible — not after every change.
+- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → the evidence gates, **run by the session itself as part of the build**. Independent review comes at the gate (below) — when the owner asks, at go-live, or at once if the change is irreversible — not after every change.
 - **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + the independent verifier + the challenge round + mandatory owner approval, always; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
 
 **Deterministic triggers** — the floor, computed from the diff, never from memory and never argued away. Two passes, because one is not enough:
@@ -59,16 +59,16 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 
 ## Rigor — where the independent checks run
 
-**Every change:** the session runs what it built, and for load-bearing work runs the evidence gates itself. That is never skipped. A *second pair of eyes* — the `build-verifier` in a fresh context, the challenge round — comes at four moments only:
+**Every change:** the session runs what it built, and for load-bearing work runs the evidence gates itself. That is never skipped. A *second pair of eyes* — the `build-verifier` in a fresh context — comes at four moments only:
 
 1. **The owner asks** ("verify it", "get a second opinion").
-2. **The change is IRREVERSIBLE** — verifier, then challenge round, then the owner's approval.
-3. **Go-live** — the verifier over everything waiting, then one challenge round over the load-bearing surface.
+2. **The change is IRREVERSIBLE** — the verifier, then the challenge round (two or three reviewers, each alone), then the owner's approval.
+3. **Go-live** — the verifier, once, over everything load-bearing since the last independent check.
 4. **Unattended work** — at night the verifier runs on every delegated story: nobody is watching the session's own claims.
 
 Otherwise no agent is started. One line in `docs/house_rules.md` — `Rigor: strict` — puts the verifier after every load-bearing story and the challenge round after every load-bearing change, for an owner who wants that and accepts the cost.
 
-- **The waiting list.** A load-bearing change that passed the session's own gates adds one line under `## Awaiting independent check` in `docs/project_status.md`: the story and its commit. When the verifier runs it takes the whole list as one job and the list is replaced by `Last independent check: <commit>, <date>`. A ROUTINE change never joins the list.
+- **One line keeps track.** `Last independent check: <commit>, <date>` in `docs/project_status.md`. When the verifier runs it checks everything load-bearing that changed since that commit, as one job, and moves the line. No list per change.
 - **Say what was and was not independently checked** in the closing message: "checked by the session; independent check comes at go-live or when you ask" is honest; "verified" for work only the session ran is not.
 - An older `Challenge round: off / irreversible only / always` line is still honoured for the challenge round.
 

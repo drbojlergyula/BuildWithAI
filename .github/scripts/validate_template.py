@@ -164,8 +164,8 @@ if rules_dir.is_dir():
 contract = {
     ".claude/agents/builder.md": ("**Story:**", "**Status:**", "**Tests changed:**"),
     ".claude/agents/build-verifier.md": ("NOT VERIFIABLE", "Verifier context:", "Anchors:"),
-    # The governed team: skills write hire cards and ledger lines against this rule.
-    ".claude/rules/team.md": ("**Let go when:**", "lower bound", "never estimated", "never rewrite what it is judged by"),
+    # What the team learns, and the night's record: skills write lessons and ledger lines against this rule.
+    ".claude/rules/team.md": ("Read it first", "lower bound", "never estimated", "never rewrite what it is judged by"),
     # The challenge round: the coordinator merges these reports by claim.
     ".claude/agents/challenger.md": ("Lens:", "No objections found under this lens", "Reviewer context:"),
     ".claude/skills/build-next/orchestration.md": ("never by count", "One decider", "one writer at a time"),
