@@ -44,8 +44,8 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 ## Change tiers
 
 - **ROUTINE** — cosmetic, copy, local logic touching no data, auth, money, or dependency → build it, run it, done. Nothing added. Ever.
-- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → the evidence gates, **run by the session itself as part of the build**, and a line on the *awaiting independent check* list. Independent review comes where the rigor setting puts it (below) — by default once per finished feature, not once per change.
-- **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + the independent verifier + the challenge round + mandatory owner approval, at every rigor setting; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
+- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → the evidence gates, **run by the session itself as part of the build**, and a line on the *awaiting independent check* list. Independent review comes at the gate (below) — when the owner asks, at go-live, or at once if the change is irreversible — not after every change.
+- **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + the independent verifier + the challenge round + mandatory owner approval, always; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
 
 **Deterministic triggers** — the floor, computed from the diff, never from memory and never argued away. Two passes, because one is not enough:
 
@@ -59,22 +59,20 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 
 ## Rigor — where the independent checks run
 
-**Every change, at every setting:** the session runs what it built, and for load-bearing work runs the evidence gates itself. That is never skipped. What the setting decides is when a *second pair of eyes* — the `build-verifier` in a fresh context, the challenge round — looks at the work. One line in `docs/house_rules.md`; no line means `standard`.
+**Every change:** the session runs what it built, and for load-bearing work runs the evidence gates itself. That is never skipped. A *second pair of eyes* — the `build-verifier` in a fresh context, the challenge round — comes at four moments only:
 
-| `Rigor:` | `build-verifier` runs | Challenge round runs |
-|---|---|---|
-| `light` | before go-live · on an IRREVERSIBLE change | on an IRREVERSIBLE change |
-| `standard` | when a feature or phase is finished, once, over everything waiting · when five load-bearing changes are waiting · before go-live · on an IRREVERSIBLE change | on an IRREVERSIBLE change · once at go-live, over the load-bearing surface |
-| `strict` | after every load-bearing story | after every load-bearing change |
+1. **The owner asks** ("verify it", "get a second opinion").
+2. **The change is IRREVERSIBLE** — verifier, then challenge round, then the owner's approval.
+3. **Go-live** — the verifier over everything waiting, then one challenge round over the load-bearing surface.
+4. **Unattended work** — at night the verifier runs on every delegated story: nobody is watching the session's own claims.
 
-- **The waiting list.** A load-bearing change that passed the session's own gates adds one line under `## Awaiting independent check` in `docs/project_status.md`: the story and its commit. When the verifier runs it takes the whole list as one job — the combined change since the last check — and the list is replaced by `Last independent check: <commit>, <date>`. A ROUTINE change never joins the list.
-- **The owner can ask at any moment** ("verify it", "get a second opinion") and gets it, at any setting.
-- **Go-live clears the list at every setting.** Nothing ships with load-bearing work no fresh context has looked at.
-- **Unattended work keeps the verifier on every delegated story**, whatever the setting: at night nobody is watching the session's own claims. The challenge round follows the setting.
-- **Say what was and was not independently checked** in the closing message: "checked by the session; independent check due when the feature is finished" is honest; "verified" for work only the session ran is not.
+Otherwise no agent is started. One line in `docs/house_rules.md` — `Rigor: strict` — puts the verifier after every load-bearing story and the challenge round after every load-bearing change, for an owner who wants that and accepts the cost.
+
+- **The waiting list.** A load-bearing change that passed the session's own gates adds one line under `## Awaiting independent check` in `docs/project_status.md`: the story and its commit. When the verifier runs it takes the whole list as one job and the list is replaced by `Last independent check: <commit>, <date>`. A ROUTINE change never joins the list.
+- **Say what was and was not independently checked** in the closing message: "checked by the session; independent check comes at go-live or when you ask" is honest; "verified" for work only the session ran is not.
 - An older `Challenge round: off / irreversible only / always` line is still honoured for the challenge round.
 
-Measured why: over six sessions on one project (two models, two sequences each), a verifier after every story and a challenge round after every load-bearing change cost 6.5–9.8 times a plain assistant keeping notes and took about 50 minutes against 4, for the same score on the hidden tests; every one of the six sessions had tripped a load-bearing trigger, so the tiering separated nothing. One check over the finished feature sees the same code that ships.
+Measured why, three times. (1) Six sessions on one project: a verifier after every story and a challenge round after every load-bearing change cost 6.5–9.8 times a plain assistant keeping notes and took about 50 minutes against 4, for the same score on the hidden tests; every session had tripped a load-bearing trigger. (2) A middle setting — "verify when the feature is finished" — was tried and still started the verifier in most sessions, because a single request reads as a finished feature; a rule that needs interpreting is not a saving. (3) On a project with four defects sitting in old code, a plain assistant left all four alone while building and found all four in one pass when told the shop opens tomorrow: at this size the check that pays is the one at the gate.
 
 ## Evidence gates by tier
 

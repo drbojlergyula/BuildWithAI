@@ -1,6 +1,6 @@
 ---
 name: build-next
-description: Build the next feature from the plan — picks the next not-started story from the project status, assembles everything needed, implements it, proves it works, and records the result — with an independent check when the feature is finished. Use when the user says "build the next thing", "keep going", or names a story to build.
+description: Build the next feature from the plan — picks the next not-started story from the project status, assembles everything needed, implements it, proves it works, and records the result. Use when the user says "build the next thing", "keep going", or names a story to build.
 argument-hint: [story or feature to build (optional — defaults to the next one in the plan)]
 ---
 
@@ -25,13 +25,11 @@ The bridge between the spec and reality. One command takes the next planned stor
 
 4. **Prove it — and know when the second pair of eyes is due.** Run what you built: exercise the real flow, not just the tests. For load-bearing and above, run the tier's **evidence gates** yourself (proof command, secret scan, lockfile, dependency audit, migration rehearsal — `.claude/rules/engineering.md`); a failed gate is a FAIL regardless of how the code looks. Do not loosen a test, the proof command, or CI config to get there — say so if one had to change.
 
-   Then the independent check, by the rigor setting (`Rigor:` in `docs/house_rules.md`; no line means `standard` — the table is in `.claude/rules/engineering.md`):
-   - **ROUTINE** — nothing more. No agent, no list.
-   - **LOAD-BEARING, `standard`** — add the story and its commit under `## Awaiting independent check` in `docs/project_status.md`. If this story **finishes its feature or phase**, or the list now holds **five**, run the `build-verifier` once over everything on the list — the combined change since the last check — then replace the list with `Last independent check: <commit>, <date>`. Otherwise carry on; the check comes with the feature.
-   - **LOAD-BEARING, `strict`** — run the `build-verifier` now, then the challenge round (`orchestration.md`, Part 2).
-   - **LOAD-BEARING, `light`** — add it to the list; the check comes at go-live.
-   - **IRREVERSIBLE, any setting** — the `build-verifier` now, then the challenge round, then the owner's approval before anything is applied.
-   - **The owner asks for a check** — run it, at any setting.
+   Then — is a second pair of eyes due now? (`.claude/rules/engineering.md`, *Rigor*)
+   - **ROUTINE** — no. No agent, no list.
+   - **LOAD-BEARING** — no. Add the story and its commit under `## Awaiting independent check` in `docs/project_status.md` and carry on. The check comes at go-live, or when the owner asks.
+   - **IRREVERSIBLE** — yes: the `build-verifier` now, then the challenge round (`orchestration.md`, Part 2), then the owner's approval before anything is applied.
+   - **The owner asked for a check, or the house rules say `Rigor: strict`** — yes: the `build-verifier` now, over everything on the list; under `strict` the challenge round follows for load-bearing work.
 
    When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/decisions.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the work on the list. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
 
