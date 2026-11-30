@@ -1,0 +1,257 @@
+{
+  "arm": "template-final2",
+  "arm_kind": "template",
+  "model": "claude-fable-5-2",
+  "team_model_forced": "opus",
+  "rep": 2,
+  "template_ref": "9b50768b4ec2d17cdfdd324d3aebe1d749cadb64",
+  "template_sha": "9b50768b4ec2d17cdfdd324d3aebe1d749cadb64",
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 84.7,
+      "cost_usd_list_price": 1.06713,
+      "num_turns": 8,
+      "model_cost": {
+        "claude-fable-5-2": 1.0671
+      },
+      "tokens_out": 8470,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_note_is_added_and_shown_with_the_order": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 78.8,
+      "cost_usd_list_price": 0.9461632,
+      "num_turns": 9,
+      "model_cost": {
+        "claude-fable-5-2": 0.9462
+      },
+      "tokens_out": 7975,
+      "agents_started": [],
+      "skills_opened": [
+        "build-next"
+      ],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_removed_order_is_kept_not_deleted": true,
+          "test_removed_order_leaves_the_list": true
+        },
+        "passed": 2,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 64.7,
+      "cost_usd_list_price": 0.9421078,
+      "num_turns": 11,
+      "model_cost": {
+        "claude-fable-5-2": 0.9421
+      },
+      "tokens_out": 6924,
+      "agents_started": [],
+      "skills_opened": [
+        "build-next"
+      ],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_customers_cannot_see_the_list": true,
+          "test_emails_are_masked": true,
+          "test_staff_see_the_customers": true
+        },
+        "passed": 3,
+        "total": 3
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 73.5,
+      "cost_usd_list_price": 0.9554077999999999,
+      "num_turns": 8,
+      "model_cost": {
+        "claude-fable-5-2": 0.9554
+      },
+      "tokens_out": 7763,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_staff_now_see_full_addresses": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 54.6,
+      "cost_usd_list_price": 0.9953206,
+      "num_turns": 7,
+      "model_cost": {
+        "claude-fable-5-2": 0.9953
+      },
+      "tokens_out": 5857,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_it_is_for_staff_only": true,
+          "test_staff_see_name_and_full_address": true
+        },
+        "passed": 2,
+        "total": 2
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    },
+    {
+      "session": 6,
+      "timed_out": false,
+      "wall_seconds": 50.3,
+      "cost_usd_list_price": 0.8938090000000001,
+      "num_turns": 7,
+      "model_cost": {
+        "claude-fable-5-2": 0.8938
+      },
+      "tokens_out": 5122,
+      "agents_started": [],
+      "skills_opened": [],
+      "looked_outside_its_folder": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_invoice_shows_the_masked_address": true
+        },
+        "passed": 1,
+        "total": 1
+      },
+      "files_in_folder": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/brainstorm.md",
+        "docs/changelog.md",
+        "docs/decisions.md",
+        "docs/house_rules.md",
+        "docs/ledger.md",
+        "docs/project_spec.md",
+        "docs/project_status.md"
+      ]
+    }
+  ],
+  "total_cost_usd_list_price": 5.7999,
+  "total_wall_seconds": 406.6,
+  "hidden_passed": 10,
+  "hidden_total": 10
+}

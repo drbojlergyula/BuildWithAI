@@ -202,3 +202,14 @@ Design and the release rule fixed before the run: `bench/round4/README.md`. The 
 | Defects shipped (round 3, 12 tests) | not run | not run | 0 in 4 sequences (notes arm: 1 in 4) |
 
 Same measured quality, half the cost and a third of the time of v3.2.2. Against a plain assistant with one notes paragraph it is still about twice the cost for the same measured result.
+
+### Check on the final commits (six-session task)
+
+| Commit | Model | Hidden tests | Cost / sequence | Time | Agents |
+|---|---|---|---|---|---|
+| `45f4748` | Opus ×2 | 20/20 | $2.94 | 6.6 min | 0 |
+| `45f4748` | Fable ×2 | 20/20 | $5.43, $8.30 | 6.5, 12.7 min | 0, 3 |
+| final (owner-dictated rule change is recorded, not reviewed) | Opus ×1 | 10/10 | $2.90 | 6.0 min | 0 |
+| final | Fable ×2 | 20/20 | $5.94, $5.80 | 7.0, 6.8 min | 0, 0 |
+
+One Fable sequence at `45f4748` treated the owner's own rule change in session 4 as a governance change and started a checker and two reviewers. One sentence was added to the rule; in three further sequences it did not recur. Records: `bench/round2/results/round2d`, `round2e`.
