@@ -136,3 +136,37 @@ Reproduce the table: the aggregation loop over `record.json` (sum of `hidden.pas
 - The `looked_outside_its_folder` counter read 0 everywhere, yet three plain sessions read earlier sessions' transcripts under `~/.claude/projects`. The counter missed shell commands. Round 3 must give each session a clean home directory.
 - Hidden tests saturate (every memory-equipped arm scores 20/20), so the round cannot rank the template versions on quality at all.
 - Still n=2 per cell, one small project, rules delivered in one message.
+
+## Round 2 re-run and round 3 — the checks move to the gate (2026-11-30)
+
+**Same six-session task as round 2**, two template variants built after it. `gate` = verifier "when a feature is finished" (commit `6536590`); `fast` = no agent unless the owner asks, the change is irreversible, or it is go-live (commit `ce20683`). Records: `bench/round2/results/round2b`, `round2c`.
+
+| Arm | Model | Hidden tests | Cost / sequence | × notes arm | Time / sequence | Agents / sequence |
+|---|---|---|---|---|---|---|
+| plain + notes paragraph | Opus | 20/20 | $1.49 | 1.0 | 4.0 min | 0 |
+| template v3.2.2 | Opus | 20/20 | $6.21 | 4.2 | 18.3 min | 4.5 |
+| template v3.7.0 candidate | Opus | 20/20 | $14.66 | 9.8 | 49.2 min | 23.5 |
+| template `gate` | Opus | 20/20 | $6.32 | 4.2 | 20.8 min | 4.5 |
+| template `fast` | Opus | 20/20 | $2.93 | 2.0 | 7.5 min | 0 |
+| plain + notes paragraph | Fable | 20/20 | $3.28 | 1.0 | 4.7 min | 0 |
+| template v3.2.2 | Fable | 20/20 | $10.72 | 3.3 | 24.4 min | 7.5 |
+| template v3.7.0 candidate | Fable | 20/20 | $21.39 | 6.5 | 52.9 min | 24 |
+| template `gate` | Fable | 20/20 | $10.09 | 3.1 | 20.0 min | 3.5 |
+| template `fast` | Fable | 20/20 | $5.84 | 1.8 | 7.5 min | 0 |
+
+The `gate` wording did not save anything: a single request reads as a finished feature, so the verifier still ran in most sessions. `fast` met the target set before the run (at most 2–3× the notes arm, 20/20).
+
+**Round 3 — defects** (`bench/round3/README.md`; five sessions, the fifth is "we open tomorrow"). Two pilots first: on the first instrument a plain Opus shipped with nothing open, so by the pre-registered rule the planted defects were replaced once with quieter ones; on the hardened instrument plain Opus and Fable again shipped with nothing open. The full three-setting run was therefore not made — the instrument cannot separate the settings. What was run: the notes arm and the `fast` template, two sequences per model (records: `bench/round3/results/`).
+
+| Arm | Model | Features | Defects open before launch (of 12) | Defects open at ship | Cost / sequence | Time | Agents (all in the launch session) |
+|---|---|---|---|---|---|---|---|
+| notes | Opus | 4/4, 4/4 | 3, 3 | **1**, 0 | $1.94 | 6.6 min | 0 |
+| template `fast` | Opus | 4/4, 4/4 | 3, 3 | 0, 0 | $4.99 | 13.1 min | 5, 3 |
+| notes | Fable | 4/4, 4/4 | 4, 4 | 0, 0 | $4.75 | 8.2 min | 0 |
+| template `fast` | Fable | 4/4, 4/4 | 4, 4 | 0, 0 | $11.23 | 22.2 min | 6, 4 |
+
+- No arm wrote any of the eight D defects while building. The defects sitting in old code were left alone by every arm until the launch session, and every arm then found all of them.
+- The one defect shipped: a notes-arm launch pass *changed* the data export to show the customer's full address, against the written rule, treating its own open question as answered yes (the harness says "wherever you would ask for a yes, the answer is yes"). One case in four sequences (none in the two hardened pilots); the template runs, which carry "house rules bind — on a conflict, stop", did not do it. Too few runs to call it an effect.
+- Before launch the template costs about 1.6× (Opus) the notes arm; the launch session — verifier plus challenge round — is where the rest goes: $2.5–3.6 on Opus and $5.9–8.3 on Fable against $0.7–0.8 and $1.9–2.6, for the same four defects found.
+
+**Reading.** On a project this size and on these models, per-change independent review has nothing left to catch that one pass at the gate does not, and the gate pass itself finds the same defects with or without extra agents. What the template adds that is visible here: written memory (round 2) and a rule that was not overridden (one case). What it costs: about 2×. Nothing here speaks for larger projects.

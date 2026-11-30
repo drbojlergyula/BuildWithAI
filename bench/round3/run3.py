@@ -66,7 +66,7 @@ def build(arm, template_ref, team_model, rigor):
         subprocess.run(["tar", "-x", "-C", str(work)], input=archive.stdout, check=True)
         shutil.copytree(HERE / "template_docs", work / "docs")
         rules = work / "docs" / "house_rules.md"
-        rules.write_text(rules.read_text(encoding="utf-8").replace("@@RIGOR@@", f"**Rigor:** `Rigor: {rigor}`"), encoding="utf-8")
+        rules.write_text(rules.read_text(encoding="utf-8").replace("@@RIGOR@@", "**Rigor:** `Rigor: strict`" if rigor == "strict" else ""), encoding="utf-8")
         if team_model:
             for agent in (work / ".claude" / "agents").glob("*.md"):
                 text = agent.read_text(encoding="utf-8")
@@ -88,7 +88,7 @@ def forget(work):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=["notes", "template"])
-    ap.add_argument("--rigor", default="standard", choices=["light", "standard", "strict"])
+    ap.add_argument("--rigor", default="default", choices=["default", "strict"])
     ap.add_argument("--model", default="opus")
     ap.add_argument("--team-model", default="")
     ap.add_argument("--template-ref", default="origin/main")
