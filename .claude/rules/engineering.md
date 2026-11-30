@@ -1,3 +1,34 @@
+---
+paths:
+  - ".github/**"
+  - "**/migrations/**"
+  - "**/*migration*"
+  - "**/*schema*"
+  - "**/*auth*"
+  - "**/*login*"
+  - "**/*session*"
+  - "**/*permission*"
+  - "**/*crypt*"
+  - "**/package.json"
+  - "**/package-lock.json"
+  - "**/requirements*.txt"
+  - "**/pyproject.toml"
+  - "**/go.mod"
+  - "**/Cargo.toml"
+  - "**/.env*"
+  - "**/Dockerfile*"
+  - "**/docker-compose*"
+  - ".claude/skills/build-next/**"
+  - ".claude/skills/fix-bug/**"
+  - ".claude/skills/new-feature/**"
+  - ".claude/skills/go-live/**"
+  - ".claude/skills/night-shift/**"
+  - ".claude/skills/adopt-project/**"
+  - ".claude/skills/start/**"
+  - ".claude/agents/build-verifier.md"
+  - ".claude/agents/challenger.md"
+---
+
 # Engineering by risk — the evidence layer
 
 Three principles: **risk determines rigor**; **agents make claims, gates produce evidence**; **the routine path stays free.** Everything below serves those three. A non-engineer never needs to read this file — it works underneath.
@@ -12,9 +43,11 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 
 ## Change tiers
 
-- **ROUTINE** — cosmetic, copy, local logic touching no data, auth, money, or dependency → build + verify. Nothing added. Ever.
-- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → gates + adversarial verification (the challenge round — `.claude/skills/build-next/orchestration.md`) + a decision card.
-- **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + mandatory owner approval; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
+- **ROUTINE** — cosmetic, copy, local logic touching no data, auth, money, or dependency → build it, run it, done. Nothing added. Ever.
+- **LOAD-BEARING** — sign-in / session / crypto, permissions, data model or migration, file handling, money, new dependency, external integration, CI or config → the evidence gates, **run by the session itself as part of the build**. Independent review comes at the gate (below) — when the owner asks, at go-live, or at once if the change is irreversible — not after every change.
+- **IRREVERSIBLE / REGULATED** — data deletion or transformation at scale, production infrastructure, secrets, anything under the profile's regulated flag, and the governance files → gates + the independent verifier + the challenge round + mandatory owner approval, always; above the ceiling → professional review recommended. Such a change may be *prepared* on a branch (code written, migration rehearsed on a copy) but never *applied* — running it against real data, infrastructure, or secrets is the owner's click.
+
+**The owner's own word is not a change to review.** When the owner dictates a house rule, changes one, or corrects the work, writing it into `docs/house_rules.md` or `docs/lessons.md` is recording a decision — no tier, no agent. The code that follows from it gets its tier like any other code. Measured why: one run in four treated "from now on staff may see full addresses", said by the owner, as a governance change and started a checker and two reviewers for it.
 
 **Deterministic triggers** — the floor, computed from the diff, never from memory and never argued away. Two passes, because one is not enough:
 
@@ -24,12 +57,29 @@ Ask the owner only when **all three** hold: (1) the feature touches something ri
 
 **Measure before you commit to an architecture.** When a design depends on a platform limit or a data property — a memory ceiling, a payload size, whether a dataset even contains the field — write the smallest script that measures the real number *before* building on the assumption, and record the number in `docs/decisions.md`. A decision reversed by data is a normal outcome, not a failure: log it as `REVERSED BY MEASUREMENT — [what was assumed] → [what was measured]`. Measured why: a field run discovered mid-build that aggregating one day of data needed 461 MB against a 128 MB worker limit, and an already-written pipeline had to be thrown away.
 
-**Bias:** when torn, classify up — over-classifying costs minutes, under-classifying costs the product.
+**Bias:** when torn between LOAD-BEARING and IRREVERSIBLE, classify up — that line is the one that cannot be walked back. Between ROUTINE and LOAD-BEARING there is little to be torn about: load-bearing costs the session a few commands, not an agent.
+
+## Rigor — where the independent checks run
+
+**Every change:** the session runs what it built, and for load-bearing work runs the evidence gates itself. That is never skipped. A *second pair of eyes* — the `build-verifier` in a fresh context — comes at four moments only:
+
+1. **The owner asks** ("verify it", "get a second opinion").
+2. **The change is IRREVERSIBLE** — the verifier, then the challenge round (two or three reviewers, each alone), then the owner's approval.
+3. **Go-live** — the verifier, once, over everything load-bearing since the last independent check.
+4. **Unattended work** — at night the verifier runs on every delegated story: nobody is watching the session's own claims.
+
+Otherwise no agent is started. One line in `docs/house_rules.md` — `Rigor: strict` — puts the verifier after every load-bearing story and the challenge round after every load-bearing change, for an owner who wants that and accepts the cost.
+
+- **One line keeps track.** `Last independent check: <commit>, <date>` in `docs/project_status.md`. When the verifier runs it checks everything load-bearing that changed since that commit, as one job, and moves the line. No list per change.
+- **Say what was and was not independently checked** in the closing message: "checked by the session; independent check comes at go-live or when you ask" is honest; "verified" for work only the session ran is not.
+- An older `Challenge round: off / irreversible only / always` line is still honoured for the challenge round.
+
+Measured why, three times. (1) Six sessions on one project: a verifier after every story and a challenge round after every load-bearing change cost 6.5–9.8 times a plain assistant keeping notes and took about 50 minutes against 4, for the same score on the hidden tests; every session had tripped a load-bearing trigger. (2) A middle setting — "verify when the feature is finished" — was tried and still started the verifier in most sessions, because a single request reads as a finished feature; a rule that needs interpreting is not a saving. (3) On a project with four defects sitting in old code, a plain assistant left all four alone while building and found all four in one pass when told the shop opens tomorrow: at this size the check that pays is the one at the gate.
 
 ## Evidence gates by tier
 
-- **ROUTINE:** none added — the verifier's behaviour check as before.
-- **LOAD-BEARING:** the proof command · **secret scan of the diff** — use `gitleaks` or `detect-secrets` if the project has one; otherwise run *these* patterns rather than improvising, because an invented regex misses real keys (measured: a hand-rolled pattern missed a live `sk_live_…` because it expected the keyword before the `=`): `sk_live_[A-Za-z0-9]{16,}` · `AKIA[0-9A-Z]{16}` · `gh[pousr]_[A-Za-z0-9]{20,}` · `-----BEGIN [A-Z ]*PRIVATE KEY-----` · `xox[baprs]-[A-Za-z0-9-]{10,}` · `eyJ[A-Za-z0-9_-]{20,}\.` · and any assignment whose name matches `(secret|token|passwd|password|api[_-]?key|access[_-]?key)` with a literal value of 12+ characters · lockfile present and committed · dependency audit on dependency changes (`npm audit` / `pip-audit` / the stack's equivalent) · migration rehearsal on a copy before applying · architecture constraint tests if the project has them. **A failed gate is a FAIL, regardless of what any agent thinks.** **And every check needs a both-directions test:** prove it passes on good input *and* fails on bad input, before you trust what it says. A check that has only ever been seen passing is an assumption wearing a green tick. Measured why, across three independent field runs: one found five of its eight real defects by reading output and disbelieving it rather than by any gate; another found three separate bugs *inside its own checking tools* — including a secret scanner that never matched anything. If the proof command is still `none yet`, the first load-bearing change *creates* the first test — the one that proves this change — and records it as the proof command; "no tests exist" is never a reason to skip the gate.
+- **ROUTINE:** none added — the session runs what it built.
+- **LOAD-BEARING** (run by the session; re-run by the verifier when it comes): the proof command · **secret scan of the diff** — use `gitleaks` or `detect-secrets` if the project has one; otherwise run *these* patterns rather than improvising, because an invented regex misses real keys (measured: a hand-rolled pattern missed a live `sk_live_…` because it expected the keyword before the `=`): `sk_live_[A-Za-z0-9]{16,}` · `AKIA[0-9A-Z]{16}` · `gh[pousr]_[A-Za-z0-9]{20,}` · `-----BEGIN [A-Z ]*PRIVATE KEY-----` · `xox[baprs]-[A-Za-z0-9-]{10,}` · `eyJ[A-Za-z0-9_-]{20,}\.` · and any assignment whose name matches `(secret|token|passwd|password|api[_-]?key|access[_-]?key)` with a literal value of 12+ characters · lockfile present and committed · dependency audit on dependency changes (`npm audit` / `pip-audit` / the stack's equivalent) · migration rehearsal on a copy before applying · architecture constraint tests if the project has them. **A failed gate is a FAIL, regardless of what any agent thinks.** **And every check needs a both-directions test:** prove it passes on good input *and* fails on bad input, before you trust what it says. A check that has only ever been seen passing is an assumption wearing a green tick. Measured why, across three independent field runs: one found five of its eight real defects by reading output and disbelieving it rather than by any gate; another found three separate bugs *inside its own checking tools* — including a secret scanner that never matched anything. If the proof command is still `none yet`, the first load-bearing change *creates* the first test — the one that proves this change — and records it as the proof command; "no tests exist" is never a reason to skip the gate.
 - **IRREVERSIBLE:** all of the above + a demonstrated backup/rollback path + owner approval.
 
 **Provenance** — every evidence line states who ran it: `CI` (agent-independent) · `agent-local` (the agent ran it; semi-deterministic) · `claimed` (not run). Load-bearing claims at go-live count only `CI` or owner-witnessed evidence. **The first time a project has a proof command and nothing automated runs it, offer CI** — a minimal workflow that runs the proof command on push. Whichever workflow first records or creates the proof command owns this (`/start`, `/adopt-project`, `/build-next`); a session that builds without them must still offer it before calling load-bearing work done. Measured why: an autonomous build produced 78 passing tests and no CI, so every one of those checks stayed `agent-local` — the weakest evidence tier that still counts. **Vocabulary:** agents may say *appears / suggests*; only gates *pass*; only the owner *accepts*. **Numbers in owner-facing reports follow the same rule:** every figure is either reproducible by a command stated beside it, or labelled an estimate. Measured why: an otherwise checkable build record led with "9,547 lines of code written" — a headline figure that could not be reproduced from the shipped repository (5,370 lines of source), in a document whose entire value was that every other claim could be.

@@ -1,3 +1,8 @@
+---
+paths:
+  - ".claude/rules/trusted-sources.md"
+---
+
 # Trusted sources — what a session may install without the owner
 
 Sometimes the work needs a tool that is not installed — most often a browser-testing skill when a web UI must be verified. Installing software is a real decision, so this list is the **entire universe** of what an AI session (a night shift especially) may install unattended. Not on this list = not installable without the owner, full stop.

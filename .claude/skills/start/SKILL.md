@@ -187,7 +187,7 @@ Update these files in order:
 
 7. **`docs/decisions.md`** — clear the example rows and seed the log with the real decisions just made (stack choice, MVP cut lines, anything debated) — one line each: date, decision, why.
 
-8. **`docs/ledger.md`** — clear the template's own roster and ledger rows; leave the headings, the card format, and an empty table. The project's ledger starts with its first delegated piece of work.
+8. **`docs/lessons.md` and `docs/ledger.md`** — clear the template's own rows from both; leave the headings. Then write into `docs/lessons.md` anything the owner already corrected or insisted on during this interview that is not a house rule.
 
 9. **The assistant-facing overview files** — update the Overview section of `CLAUDE.md` (and `AGENTS.md` if this repo has one) to describe the real product. The tools sections do not need changing — the AI team applies to every project.
 
@@ -216,8 +216,6 @@ Do not list more than this now — the rest is introduced when it becomes useful
 Then ask:
 
 > Based on your project, are there any other repeatable tasks worth automating? For example: adding a new record, running a regular check, publishing content, generating a report?
-
-**Then the staffing pass** (`.claude/rules/team.md`) — you are the chief of staff for one step. Read the plan just written and ask yourself whether any story needs a role the standing team does not cover, where doing it in place would be poor work. For most projects the honest answer is *no — the team covers it*; say so in one line and move on. If there is a real gap, propose each hire as a card (role, why no existing agent fits, tools, model, expected use, the evidence it must produce, when it is let go), at most five, and create nothing until the owner says yes to that card. Approved hires get an agent file and a card in the roster of `docs/ledger.md`. No agent is ever created to fill out an org chart.
 
 If the user identifies something, create a new skill or agent for it in `.claude/` — briefly explain which type fits and why, then write the file. **Only the owner's own answer authorises this.** In profile-driven setup (Phase 0b) there is nobody to answer: propose the candidates in `docs/brainstorm.md` as assumptions and let the owner say yes — an invented skill is scope the owner never asked for, however cheap it looks.
 

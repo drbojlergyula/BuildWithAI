@@ -69,7 +69,9 @@ Same model, same task text, same product facts, same permissions, a fresh copy f
 4. *The mid-tier gap:* a plain-words request should start the checks, or the README must say they start only on stronger models (it now says so).
 5. *The challenge round stays as it is* until round 2: it showed no gain these tests could see, but it did change code, so its own kill criterion is not met.
 
-**Decision:** *round 1 run and published; the routine-path fix is next.*
+**The routine-path fix, done (v3.7.0).** Always-loaded text cut from about 6,900 words to about 1,150 — a short `AGENTS.md`, every rule file loading only when its files are touched. Re-measured on Opus: an everyday change 2.79× → 1.48× the plain run (limit 1.5×; 1.3×–1.7× run by run); risky change and bug fix unchanged at about 4.6× and 4.2×, team still starting. The mid tier, asked in plain words, now starts the team. A hire request still reaches the team rule by pointer on both tiers. **On Fable the routine path is still over the limit** (1.75× and 2.95×, mean 2.35×): one run sent the routine change to the independent checker — an open decision.
+
+**Decision:** *round 1 run and published; the routine path fixed in v3.7.0; round 2 — work across sessions — is next.*
 
 ### Learned skills — the design *(step 3 of the fleet loop; designed 2026-12-01, built in v3.6.0)*
 

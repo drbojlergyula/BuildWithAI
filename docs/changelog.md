@@ -10,6 +10,74 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.7.0 — 2026-12-01: Fast by default, and it learns
+
+Four benchmark rounds — about 250 runs on Opus and Fable — decided this release. The owner's rule for it: a new version ships only if it is measurably a better product than the last. Against v3.2.2 this one gives the same measured results at half the cost and a third of the time.
+
+### Changed — a second pair of eyes at the gate, not at every step
+- **By default no agent is started while building.** The assistant runs the tests and the safety checks itself on every risky change. The independent checker runs when you ask, before launch, at once for anything irreversible, and on every story of a night shift. The reviewers (challenge round) run for irreversible changes and when you ask.
+- **`Rigor: strict`** in the house rules brings back the checker after every risky story and the reviewers after every risky change.
+- **"When torn, classify up" now applies only to the irreversible line.**
+- Measured why: checking every risky change cost 6.5 to 9.8 times a plain assistant keeping notes, for the same score; a middle setting ("check when the feature is finished") was tried and saved nothing.
+
+### Added — lessons
+- **`docs/lessons.md`**: when you correct the assistant, reject something or have to repeat yourself, it writes one line in your words, at once. Every session reads the file first (in Claude Code it loads by itself) and checks finished work against it. About thirty lines; past that, lessons are promoted to house rules or learned skills, never dropped. A lesson can never loosen a check or a rule.
+
+### Removed — ceremony no measurement supported
+- Hire cards, the cap of five and the dismissal round: ask for a specialist and you get one on your yes, within the same fixed limits as before.
+- The staffing pass in `/start` and `/new-feature`.
+- Ledger lines for daytime work: `docs/ledger.md` is now the night shift's record only. Existing ledgers are left as they are.
+- The challenge round at go-live and the per-change waiting list: one line, `Last independent check: <commit>`, replaces it.
+
+### Measured (two sequences per cell — `bench/RESULTS.md` on the `bench` branch)
+| | v3.2.2 | per-change review (never released) | v3.7.0 |
+|---|---|---|---|
+| Six sessions on one project, hidden tests | 20/20 | 20/20 | 20/20 |
+| …cost against a plain assistant with a notes paragraph, Opus / Fable | 4.2× / 3.3× | 9.8× / 6.5× | **2.0× / 1.8×** |
+| …time | 18–24 min | 49–53 min | **7.5 min** |
+| Corrections kept in later sessions | 11/11 | — | 11/11 |
+| Defects shipped (12 tests, four sequences) | — | — | 0 |
+
+What this does **not** show: that the template beats a careful plain assistant on a small project. It does not — same results, about twice the usage. Large projects, unspoken corrections and the night shift are unmeasured.
+
+### Also in this release — the short core
+The first fix the benchmark asked for.
+
+### Changed — the core is short, the detail is opened when it applies
+- **`AGENTS.md` is now about 1,000 words** (was 2,245): the memory table, five standing duties, a list of what to open when, and compact tables of skills and agents.
+- **Every rule file loads only when it is needed.** In Claude Code each rule now names the files it is about and loads when one of them is touched; `AGENTS.md` points to it for everything else. Other assistants already read rules by pointer, so nothing changes for them.
+- **Nothing was deleted.** Portfolio mode moved to `.claude/rules/portfolio.md`; cost tiers, the delegation matrix and the notes on autonomous work to `.claude/rules/delegation.md`; "spec first" to `.claude/rules/documentation.md` — word for word.
+- **`CLAUDE.md`** trimmed to match.
+
+### Fixed — a request in plain words now starts the workflow
+The core says so in one line: a request to build, fix or add something, in whatever words, is the matching skill. Before this, a mid-tier model asked in plain words started no checker and no reviewers.
+
+### Measured (benchmark, Opus, two runs per cell — `bench/RESULTS.md` on the `bench` branch)
+| | v3.6.0 | v3.7.0 |
+|---|---|---|
+| Everyday change, against a plain run | 2.79× | **1.48×** |
+| Risky change | 4.60× | 4.63× |
+| Bug fix | 4.16× | 4.16× |
+| Hidden tests | all pass | all pass |
+| Team starts on risky work (Opus) | yes | yes |
+| Team starts on risky work (mid tier, plain words) | **no** | **yes** |
+
+- 1.48× is at the limit, not comfortably under it: run by run it ranges from 1.3× to 1.7×.
+- **On Fable the limit is not met:** 1.75× and 2.95× in two runs (mean 2.35×, was 2.83×). The dearer run opened the build workflow and sent the routine change to the independent checker — the core's "use the workflows" line and its "routine: build it, check it, done" line pull in different directions there. Open: whether a routine change gets the independent checker at all.
+- The cost of risky work did not move — it is the checker and the reviewers, not the text.
+- A hire request with the team rule no longer loaded by default still produced a card and created nothing, on both tiers (one run each).
+
+**For projects:** run `/template-update`. Expect `AGENTS.md` and `CLAUDE.md` to show as heavily changed — the update merges them section by section and keeps your own overview. No migration.
+
+---
+
+## 2026-12-01 — Benchmark round 2: six sessions on one project (no release)
+
+- 96 runs: four arms (plain, plain + one notes paragraph, template v3.2.2, v3.7.0 candidate) × Opus and Fable × two sequences of six fresh-start sessions.
+- Hidden tests: plain 14/20 on both models; every other arm 20/20.
+- Cost per sequence against the notes arm: v3.2.2 3.3–4.2×, v3.7.0 6.5–9.8×. Time: about 4 minutes against 18–24 and 49–53.
+- Flaws found in the instrument: sessions could read earlier transcripts in the home folder; the tests saturate. Full reading: `bench/RESULTS.md` on the `bench` branch.
+
 ## 2026-12-01 — Benchmark round 1: measured against a plain assistant (no release)
 
 The template had no outcome numbers of its own. Now it has, and they are not flattering.

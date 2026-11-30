@@ -1,6 +1,6 @@
 ---
 name: build-next
-description: Build the next feature from the plan — picks the next not-started story from the project status, assembles everything needed, implements it, has it independently verified, and records the result. Use when the user says "build the next thing", "keep going", or names a story to build.
+description: Build the next feature from the plan — picks the next not-started story from the project status, assembles everything needed, implements it, proves it works, and records the result. Use when the user says "build the next thing", "keep going", or names a story to build.
 argument-hint: [story or feature to build (optional — defaults to the next one in the plan)]
 ---
 
@@ -14,6 +14,7 @@ The bridge between the spec and reality. One command takes the next planned stor
    **A whole feature?** If the owner named a feature or a phase holding two or more stories, this becomes a coordinated run: open `orchestration.md` (beside this file) and follow Part 1 — run plan, one yes, then one builder at a time. A single story stays on the steps below.
 
 2. **Assemble the context packet.** Before writing any code, gather — briefly, not exhaustively:
+   - `docs/lessons.md` — what the owner has already corrected; none of it may happen again
    - The user stories and acceptance criteria for this feature from `docs/project_spec.md`
    - The relevant constraints from `docs/architecture.md` (components, routes, data touched)
    - `docs/house_rules.md` — the non-negotiables
@@ -23,18 +24,26 @@ The bridge between the spec and reality. One command takes the next planned stor
 
 3. **Build it.** Implement the smallest complete version that satisfies the stories. Match the existing code style. If a real decision comes up mid-build (a trade-off the owner should know about), make the sensible call, flag it, and append it to `docs/decisions.md`.
 
-4. **Verify it — independently, with evidence.** Run the build-verifier agent on the feature with its tier. It exercises the real flow and, for load-bearing and above, runs the tier's **evidence gates** (proof command, secret scan, lockfile, dependency audit, migration rehearsal) — a failed gate is a FAIL regardless of how the code looks. It returns PASS / FAIL with evidence, each line labelled by who ran it. **First load-bearing change in a project with no CI running the proof command?** Offer to add a minimal CI workflow that runs it (owner's yes; it is itself a load-bearing change — make the offer and carry on: it does not hold up the challenge round or the record, and an unanswered offer is repeated once in the closing line) — CI is the only executor the agent cannot influence, and from then on load-bearing evidence can carry the `CI` label. If it fails, fix and re-verify — do not declare done on a failed verification. If the report includes a lesson line, append it to the top of `docs/decisions.md` — a failure that teaches nothing will be paid for twice. If verification is impossible in this environment, the verdict is NOT VERIFIABLE, not a pass: tell the user exactly what to click or run to confirm it themselves, and record the story as built-unverified until they do. An undeclared change to a test, the proof command, or CI config is a FAIL on its own — the build may not loosen the check it is judged by.
+4. **Prove it — and know when the second pair of eyes is due.** Run what you built: exercise the real flow, not just the tests. For load-bearing and above, run the tier's **evidence gates** yourself (proof command, secret scan, lockfile, dependency audit, migration rehearsal — `.claude/rules/engineering.md`); a failed gate is a FAIL regardless of how the code looks. Do not loosen a test, the proof command, or CI config to get there — say so if one had to change.
 
-   **Load-bearing or irreversible?** After the verifier's PASS, run the challenge round — `orchestration.md`, Part 2: two or three `challenger` reviewers, each with a different lens and none seeing the others; objections merged by claim, answered once by the builder (here: you), anything still disputed decided by the owner. The house rules may switch it (`Challenge round: off / irreversible only / always`). A ROUTINE story never gets one.
+   Then — is a second pair of eyes due now? (`.claude/rules/engineering.md`, *Rigor*)
+   - **ROUTINE** — no. No agent, no list.
+   - **LOAD-BEARING** — no. Carry on; the check comes at go-live, or when the owner asks.
+   - **IRREVERSIBLE** — yes: the `build-verifier` now, then the challenge round (`orchestration.md`, Part 2), then the owner's approval before anything is applied.
+   - **The owner asked for a check, or the house rules say `Rigor: strict`** — yes: the `build-verifier` now, over everything load-bearing since `Last independent check` in `docs/project_status.md` (then move that line); under `strict` the challenge round follows for load-bearing work.
 
-5. **Record the progress.** Append one ledger line for each agent this build delegated to — normally the `build-verifier` — to `docs/ledger.md`: agent, model, the tokens and time the tool reported (`not reported` if it gave none; never an estimate), what it was for, and the evidence it produced with who ran it (`.claude/rules/team.md`). Then mark the story done in `docs/project_status.md` and run the `/update-docs-and-commit` workflow to handle the changelog, decision log, and commit — do not re-derive those steps here; that skill owns them.
+   When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/decisions.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the `Last independent check` line where it was. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
+
+   **First load-bearing change in a project with no CI running the proof command?** Offer to add a minimal CI workflow that runs it (owner's yes; make the offer and carry on — an unanswered offer is repeated once in the closing line). CI is the only executor the session cannot influence.
+
+5. **Record the progress.** Mark the story done in `docs/project_status.md` and run the `/update-docs-and-commit` workflow to handle the changelog, decision log, lessons and commit — do not re-derive those steps here; that skill owns them.
 
 6. **Point forward.** Close with what is next in the plan, in one line: "Next in the plan: *[story]* — say `/build-next` when ready."
 
 ## Rules
 
 - One story per invocation — unless the owner named a whole feature, which runs as a coordinated run under `orchestration.md`. If the story is too big to build in one go, say so and propose splitting it in the spec first.
-- The verification step is not optional. A feature that was never run is not done — and a load-bearing feature whose gates never ran is not verified, only described.
-- A ROUTINE change never gets a gate or a question. If it does, that is a template bug — say so.
+- Running it is not optional. A feature that was never run is not done — and a load-bearing feature whose gates never ran is not checked, only described. Say in the closing message which of the two it got: the session's own check, or the independent one.
+- A ROUTINE change never gets a gate, an agent or a question. If it does, that is a template bug — say so.
 - Respect `docs/house_rules.md` as hard constraints — if a story conflicts with a house rule, stop and ask rather than quietly violating it.
 - If the template is untouched (the `template-state: untouched-example` sentinel comment is present in `docs/project_spec.md`) or no plan exists in the status doc, suggest `/start` (new project) or `/adopt-project` (existing code) instead.

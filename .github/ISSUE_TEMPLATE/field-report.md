@@ -18,10 +18,10 @@ labels: field-report
 
 ## Numbers (copied from the project's own records)
 
-- **Ledger, delegated work only:** runs · tokens · lines with evidence
-- **Hires:** alive · dismissed
+- **Lessons:** how many lines in `docs/lessons.md` · how many were promoted to a house rule or a learned skill
+- **Hires:** alive
 - **Learned skills:** alive · removed · how many were used a second time (counts only — never their content)
 - **Nights:** built · rulings · accepted · branches merged
-- **Kill criteria:** did the ledger change a decision? did any hire show no ledger lines?
+- **Did a lesson ever have to be given twice?** yes / no — if yes, which kind
 
 ## Anything that worked better than expected

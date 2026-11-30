@@ -2,12 +2,14 @@
 
 @AGENTS.md
 
+@docs/lessons.md
+
 ## Claude Code specifics
 
-Everything above comes from `AGENTS.md`, the canonical instructions shared by all assistants. The notes below apply to Claude Code only.
+`AGENTS.md` above is the canonical core, shared by every assistant. These notes apply to Claude Code only.
 
-- **Skills are native.** The workflows in `.claude/skills/` are real slash commands here (`/start`, `/adopt-project`, `/build-next`, `/new-feature`, `/save-point`, `/go-back`, `/update-docs-and-commit`, `/put-me-in-context`, `/doc-sync-check`, `/fix-bug`, `/go-live`, `/night-shift`, `/template-update`, `/add-project`). Invoke them directly; they may also trigger automatically when relevant — except `/go-back`, `/night-shift`, and `/add-project`, which only the user may invoke.
-- **Founder experience.** A statusline (`.claude/statusline.sh`, template installs only — wired in `settings.json`) shows the current phase and last save point; a Founder output style lives in `.claude/output-styles/` (auto-applied for plugin installs, opt-in via `/config` here).
-- **The AI team runs as real subagents.** `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder`, and `challenger` in `.claude/agents/` execute in their own context with scoped tools. The advisor keeps persistent memory in `.claude/agent-memory/` — expect it to remember past reviews. The cost tiering described in `AGENTS.md` is enforced automatically here via each agent's `model` frontmatter.
-- **SessionStart hook.** `.claude/hooks/session-start.sh` detects the template state via the `template-state` sentinel in `docs/project_spec.md`: untouched → offer `/start`; set up → offer 2–3 next actions from `docs/project_status.md`; no docs (plugin install) → suggest `/adopt-project` for existing code. It is wired twice on purpose: `settings.json` for template clones, `hooks.json` for plugin installs.
-- **When editing shared behavior**, edit `AGENTS.md` or the skill/agent files — never duplicate instructions into this file. This file stays thin on purpose.
+- **Skills are slash commands here:** `/start`, `/adopt-project`, `/build-next`, `/new-feature`, `/save-point`, `/go-back`, `/update-docs-and-commit`, `/put-me-in-context`, `/doc-sync-check`, `/fix-bug`, `/go-live`, `/night-shift`, `/template-update`, `/add-project`. Only the user may invoke `/go-back`, `/night-shift` and `/add-project`.
+- **The team runs as real subagents:** `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder` and `challenger`, each in its own context, on the model its file names. The advisor keeps memory in `.claude/agent-memory/`.
+- **Rule files load on their own** when you touch the files they are about (their `paths:` header) — and whenever `AGENTS.md` points you to one, read it.
+- **Welcome hook:** `.claude/hooks/session-start.sh` greets by template state. A statusline and a Founder output style ship in `.claude/`.
+- **Editing shared behaviour:** change `AGENTS.md`, a rule, a skill or an agent — never copy instructions into this file.

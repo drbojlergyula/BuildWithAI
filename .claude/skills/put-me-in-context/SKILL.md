@@ -12,7 +12,7 @@ One prompt replaces onboarding meetings, status emails, and documentation huntin
 0. **Portfolio repo?** (root `portfolio_status.md` exists): ask — or infer — whether the user wants the **portfolio briefing** (one paragraph per project from the index: state, phase, last night's scorecard, what needs the owner) or a **project briefing**. For a project briefing, read that project's `docs/` plus the root `standards.md`; never load sibling projects.
 
 1. **Read everything relevant:**
-   - All files in `docs/`: `project_spec.md`, `architecture.md`, `project_status.md`, `changelog.md`, `brainstorm.md`, `house_rules.md`, `decisions.md` — and `ledger.md` if it exists (roster and phase totals only, not every row)
+   - All files in `docs/`: `project_spec.md`, `architecture.md`, `project_status.md`, `changelog.md`, `brainstorm.md`, `house_rules.md`, `decisions.md`, `lessons.md` — and `ledger.md` if it exists (roster and phase totals only, not every row)
    - Recent git history (`git log --oneline -15`) to catch work the docs may not mention yet
    - If application code exists, glance at the top-level structure so the briefing reflects reality, not just the docs
 
@@ -20,7 +20,7 @@ One prompt replaces onboarding meetings, status emails, and documentation huntin
 
    - **What this project is** — one paragraph, plain English, no jargon
    - **Current status** — active phase, what is done, what is in progress
-   - **Team and spend** — the hires beyond the standing team with one line each on why they are there, and the ledger totals for the current phase, labelled *delegated work only*. Add one line per learned skill written since the last briefing (what it covers; "say 'drop it' to remove"). Skip the section if there are no hires, no ledger lines and nothing learned
+   - **What the project has learned** — the lessons in `docs/lessons.md` (all of them if few; the newest five otherwise), one line per learned skill, and any hire beyond the standing team. Skip the section if all three are empty
    - **House rules in force** — the non-negotiables a newcomer must know before touching anything
    - **Key decisions so far** — the 3–5 most consequential lines from the decision log
    - **Next steps** — the top 3 priorities, in order

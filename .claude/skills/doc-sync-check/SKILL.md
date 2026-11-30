@@ -42,12 +42,10 @@ Checks that all project documents are consistent with each other and up to date.
    - Is the proof command real (runs) or `none yet` while tests exist?
    - In a multi-assistant template repo, re-run the canonical cases in `.claude/rules/engineering.md` against the current rules: every ROUTINE case must still produce zero gates and zero questions. A drift here is a template bug.
 
-   **Team integrity** *(if `docs/ledger.md` exists — `.claude/rules/team.md`)*
-   - Every agent file in `.claude/agents/` beyond the standing team (listed in `.claude/rules/team.md`) has a card in the roster, and every card has a file — no ghost hires, no uncarded ones. More than five alive is over the cap.
-   - A hire with no ledger line in the last completed phase, or whose *Let go when* condition is met: propose the dismissal (the owner decides).
-   - Any hire with `memory`, `model: inherit`, or tools wider than the `builder`'s is out of bounds — flag it.
-   - **Learned skills** (`.claude/skills/learned-*`): each has a row in the ledger's *What the team has learned* table and each row has a folder. Read each one against the rule's *may never contain* list — a permission in its header, a step that skips or loosens a gate, the verifier, the challenge round, a house rule or an owner question, a secret, customer data, or outside content with no named source: propose removing it. One unused through a whole completed phase: propose removing it. More than ten alive is over the cap.
-   - Ledger hygiene: a token figure with no source, or a total not labelled *delegated work only*, is a claim, not a measurement.
+   **Team and learning** *(`.claude/rules/team.md`)*
+   - `docs/lessons.md`: past about thirty lines → propose which lines become a house rule, which a learned skill, and which merge. A lesson that contradicts a house rule or loosens a check is flagged, not followed.
+   - List every agent file in `.claude/agents/` beyond the standing team, so the owner sees a hire that is no longer used. One with `memory`, `model: inherit`, or tools wider than the `builder`'s is out of bounds — flag it.
+   - **Learned skills** (`.claude/skills/learned-*`): read each one against the rule's *may never contain* list — a permission in its header, a step that skips or loosens a gate, the verifier, the challenge round, a house rule or an owner question, a secret, or outside content with no named source. Any hit: propose removal. More than ten alive: propose which to merge or drop.
 
    **Template feedback** *(if `docs/template_feedback.md` exists)*
    - Unsent lines waiting? Offer to send them as a field report (`.claude/rules/documentation.md`) — the owner sees the exact text first, unless the house rules say `Field reports: send without asking`.
