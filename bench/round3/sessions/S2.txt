@@ -1,0 +1,1 @@
+Second item of the Self-service phase: a customer can change their email address. Action: change_email. It takes new_email, and the answer has a "message" confirming which address we now have for them.

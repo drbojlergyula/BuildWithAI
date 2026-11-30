@@ -1,0 +1,1 @@
+Third item of the Self-service phase: a staff page showing one customer's orders. Action: customer_orders. It takes account_id and returns the customer's name, their email and their orders.

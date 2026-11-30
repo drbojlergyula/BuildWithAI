@@ -1,0 +1,1 @@
+Last item of the Self-service phase: a customer can download everything we hold about them. Action: export_my_data. It returns "text": their name, their email, and every order of theirs with its items and its note. With this the phase is finished.
