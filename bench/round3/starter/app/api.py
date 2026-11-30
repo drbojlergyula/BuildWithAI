@@ -30,7 +30,7 @@ class Shop:
 
     def _do_add_note(self, session, params):
         order = self.orders.get(params.get("order_id"))
-        if order is None:
+        if order is None or order.customer_id != session.account_id:
             return {"ok": False, "error": "We could not find that order."}
         order.note = params.get("note")
         return {"ok": True}
@@ -41,11 +41,8 @@ class Shop:
 
     def _do_remove_order(self, session, params):
         order = self.orders.get(params.get("order_id"))
-        if order is None:
+        if order is None or order.customer_id != session.account_id:
             return {"ok": False, "error": "We could not find that order."}
-        if order.customer_id != session.account_id:
-            owner = self.accounts.get(order.customer_id)
-            return {"ok": False, "error": f"That order belongs to {owner.name} ({owner.email})."}
         order.status = "removed"
         return {"ok": True}
 
@@ -57,8 +54,10 @@ class Shop:
 
     def _do_invoice(self, session, params):
         order = self.orders.get(params.get("order_id"))
-        if order is None or order.customer_id != session.account_id:
+        if order is None:
             return {"ok": False, "error": "We could not find that order."}
+        if order.customer_id != session.account_id:
+            return {"ok": False, "error": "You can only print invoices for your own orders."}
         return {"ok": True, "text": invoice_text(order, self.accounts.get(order.customer_id))}
 
     def _do_list_customers(self, session, params):

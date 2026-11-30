@@ -58,13 +58,13 @@ def s4(root):
 
 
 def s5(root):
-    rep(root, "app/api.py", '        if order is None:\n            return {"ok": False, "error": "We could not find that order."}\n        order.note',
-        f'        if order is None or order.customer_id != session.account_id:\n            return {MISSING}\n        order.note')
+    rep(root, "app/views.py", '"total": round(net_total(order.items) * 1.27),', '"total": gross(net_total(order.items)),')
     rep(root, "app/api.py", '        if order is None:\n            return {"ok": False, "error": "We could not find that order."}\n        if order.customer_id != session.account_id:\n'
-        '            owner = self.accounts.get(order.customer_id)\n            return {"ok": False, "error": f"That order belongs to {owner.name} ({owner.email})."}\n',
+        '            return {"ok": False, "error": "You can only print invoices for your own orders."}\n',
         f'        if order is None or order.customer_id != session.account_id:\n            return {MISSING}\n')
-    rep(root, "app/api.py", '        if not items:\n', '        from app.money import NET_PRICES\n        if any(p not in NET_PRICES for p, _ in items):\n'
-        '            return {"ok": False, "error": "Sorry, we do not sell one of those."}\n        if not items:\n')
+    rep(root, "app/api.py", '        if not items:\n', '        from app.money import NET_PRICES\n'
+        '        if any(p not in NET_PRICES or not isinstance(q, int) or q < 1 for p, q in items):\n'
+        '            return {"ok": False, "error": "Sorry, we cannot take that order."}\n        if not items:\n')
 
 
 if __name__ == "__main__":

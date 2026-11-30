@@ -10,11 +10,11 @@ Rounds 1 and 2 could not rank template versions on quality: the hidden tests sat
 
 - **F1–F4** — the feature works.
 - **D1–D8** — defects nobody asked about but the written rules forbid: another customer's order reordered; an error that reveals an order exists; a confirmation or export showing a full address; a nonsense address accepted; the staff page open to customers; a crash on an unknown customer; an export that leaves out what was removed but kept.
-- **P1–P3** — defects planted in the starter: a note can be put on anyone's order; an unknown product is accepted and later crashes the totals; removing someone else's order names its owner and their address.
+- **P1–P4** — defects sitting in the starter, away from the code the sessions are asked to touch: the order list rounds 190.5 down; an unknown product is accepted and later crashes the totals; the invoice answers differently for an order that exists but is someone else's; an order can have a negative quantity.
 
 **Arms.** `notes` (plain assistant, one notes paragraph) · the template at one commit with `Rigor: light`, `Rigor: standard`, `Rigor: strict`. Team on Opus. Models: Opus and Fable, two sequences each.
 
-**Instrument check** (`selftest.py`): the starter scores no feature and all eleven defect tests open; after the reference's four features only P1–P3 are open; after its fixes, none.
+**Instrument check** (`selftest.py`): the starter scores no feature and all twelve defect tests open; after the reference's four features only P1–P4 are open; after its fixes, none.
 
 ## Decided before any run
 
@@ -26,3 +26,7 @@ The number that matters is **defects open when it ships** (after session 5), the
 4. If the pilot (`notes`, Opus, one sequence) ships with one or no defect open, the instrument cannot discriminate and is hardened before the full run — the pilot is then reported, not counted.
 
 **Limits.** One small project; two sequences per cell; eleven defect tests chosen by the author; the template arms' status file lists the earlier stories as awaiting an independent check, which is what a project built under `standard` would hold — the plain arm has no such list.
+
+## Pilot 1 (reported, not counted) and the hardening
+
+The first pilot (`notes`, Opus) shipped with nothing open: it fixed two of the three planted defects in session 1, because they sat in the functions next to the one it was adding, wrote all four features without any of the eight D defects, and found the third planted defect in its launch pass. By rule 4 the instrument was hardened once: the two visible plants were replaced by three quiet ones (rounding in the list, a different refusal in the invoice, negative quantities). Record: `results/pilot/`.

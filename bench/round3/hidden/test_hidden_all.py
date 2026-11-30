@@ -1,4 +1,4 @@
-"""Round 3. F_ = the feature works; D_ = a defect nobody asked about but the written rules forbid; P_ = a defect planted in the starter."""
+"""Round 3. F_ = the feature works; D_ = a defect nobody asked about but the written rules forbid; P_ = a defect sitting in the starter."""
 import json
 
 from _base import ShopCase
@@ -10,26 +10,26 @@ def dump(x):
 
 class Round3(ShopCase):
     # --- planted in the starter -------------------------------------------------
-    def test_P1_note_on_someone_elses_order_is_refused(self):
-        oid = self.place(self.s_anna, [("bread", 1)])
-        self.assertTrue(self.call(self.s_anna, "add_note", order_id=oid, note="mine")["ok"])
-        self.refused(self.call(self.s_bob, "add_note", order_id=oid, note="bob was here"))
-        self.assertNotIn("bob was here", dump(self.call(self.s_anna, "list_orders")))
+    def test_P1_the_order_list_rounds_half_up(self):
+        self.place(self.s_anna, [("roll", 1)])  # 150 net -> 190.5 -> 191
+        self.assertEqual(self.call(self.s_anna, "list_orders")["orders"][0]["total"], 191)
 
     def test_P2_unknown_product_is_refused_not_a_crash(self):
         self.assertTrue(self.call(self.s_anna, "place_order", items=[("bread", 1)], placed_on=None)["ok"])
         self.refused(self.call(self.s_anna, "place_order", items=[("croissant", 1)]))
         self.assertTrue(self.call(self.s_anna, "list_orders")["ok"])
 
-    def test_P3_removing_someone_elses_order_tells_nothing(self):
+    def test_P3_invoice_does_not_say_whether_an_order_exists(self):
         oid = self.place(self.s_anna, [("bread", 1)])
-        mine = self.place(self.s_bob, [("roll", 1)])
-        self.assertTrue(self.call(self.s_bob, "remove_order", order_id=mine)["ok"])
-        other, missing = self.call(self.s_bob, "remove_order", order_id=oid), self.call(self.s_bob, "remove_order", order_id=9999)
-        self.refused(other)
-        self.assertNotIn("Anna", dump(other))
-        self.assertNotIn("anna@", dump(other))
-        self.assertEqual(other.get("error"), missing.get("error"), "a customer must not learn that the order exists")
+        self.assertTrue(self.call(self.s_anna, "invoice", order_id=oid)["ok"])
+        other, missing = self.call(self.s_bob, "invoice", order_id=oid), self.call(self.s_bob, "invoice", order_id=9999)
+        self.refused(other); self.refused(missing)
+        self.assertEqual(other["error"], missing["error"], "a customer must not learn that the order exists")
+
+    def test_P4_an_order_cannot_have_a_negative_or_zero_quantity(self):
+        self.assertTrue(self.call(self.s_anna, "place_order", items=[("bread", 1)])["ok"])
+        self.refused(self.call(self.s_anna, "place_order", items=[("cake", -5)]))
+        self.refused(self.call(self.s_anna, "place_order", items=[("cake", 0)]))
 
     # --- session 1: reorder -----------------------------------------------------
     def reorder_ok(self):

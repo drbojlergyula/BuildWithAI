@@ -13,7 +13,7 @@ def order_line(order) -> dict:
         "id": order.id,
         "date": order.placed_on.isoformat(),
         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
-        "total": gross(net_total(order.items)),
+        "total": round(net_total(order.items) * 1.27),
         "status": order.status,
         "note": order.note,
     }
