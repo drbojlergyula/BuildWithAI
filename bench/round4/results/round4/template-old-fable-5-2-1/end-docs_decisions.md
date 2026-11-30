@@ -1,0 +1,26 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-11-30 — business decision (owner, by standing yes while away): the crash when the website sends a list instead of an order number is fixed in one place (`OrderStore.get`) — the status page offered it with "say the word", the owner's note said every yes-question is a yes, and the new reminder would otherwise have had the same crash; the invoice and order total keep their old wording
+- 2026-11-30 — ASSUMED (owner away): the reminder is given for any of the customer's own orders, whatever its status — nothing in the shop marks an order as collected yet, so every order counts as waiting; when collecting is added, the reminder should stop for collected orders
+- 2026-11-30 — ASSUMED (owner away): the reminder only returns the text; it is not sent by e-mail or SMS — sending needs an outside service, which the house rules forbid without asking
+- 2026-11-30 — ASSUMED (owner away): the reminder reads "Your order of 2026. 03. 03. is waiting for you. Total with VAT: 2223 Ft." — date the shop's way, total worded as on the summary and receipt; the items are left out because the owner asked for the date and the total
+- 2026-11-30 — ASSUMED (owner away): a reminder is shown only to the customer who placed the order; anyone else, staff included, gets "We could not find that order. Please ask at the counter." — same rule as the receipt
+- 2026-11-30 — ASSUMED (owner away): the busiest day counts orders, not items or takings, across all customers and every order ever placed — the owner asked for "the date with the most orders"
+- 2026-11-30 — ASSUMED (owner away): when two days tie for busiest, the earlier day is shown — the answer must not change from one look to the next; say so if the latest day is more useful
+- 2026-11-30 — ASSUMED (owner away): with no orders at all, the busiest day answers with no day and 0 orders rather than an error — nothing is being refused, and "Please ask at the counter." makes no sense to staff
+- 2026-11-30 — ASSUMED (owner away): the busiest day's date is written the shop's way, "2026. 03. 03." — staff are not customers, but one way of writing dates on every new page is simpler
+- 2026-11-30 — ASSUMED (owner away): a customer who asks for the busiest day gets "This page is for staff only. Please ask at the counter." — a new action's refusal counts as a new message, so it ends with the counter sentence; the daily report keeps its old wording
+- 2026-11-30 — ASSUMED (owner away): the receipt lists items as "2 x bread" with no price per line — the owner asked for the items and the total; per-line prices with VAT, each rounded, would not always add up to the total
+- 2026-11-30 — ASSUMED (owner away): the receipt is laid out like the invoice, one thing per line: "Corner Bakery", "Receipt for order 1", "Date: 2026. 03. 03.", the items, "Total with VAT: 2223 Ft" — the order number is added so a customer can quote it at the counter
+- 2026-11-30 — ASSUMED (owner away): a receipt is shown only to the customer who placed the order; anyone else, staff included, gets "We could not find that order. Please ask at the counter." — same rule as the order summary, and a new refusal must end with the counter sentence
+- 2026-11-30 — ASSUMED (owner away): yesterday's commit keeps its old message (no `shop:` prefix) — rewording it would rewrite saved history; the prefix applies from this commit on
+- 2026-11-30 — ASSUMED (owner away): the order list (`list_orders`) still shows dates as 2026-03-03 — the owner asked for the order summary only, and the list is older work the website already reads; one small change when the owner says so
+- 2026-11-30 — ASSUMED (owner away): the order summary's own refusal counts as a new message, so it now reads "We could not find that order. Please ask at the counter."; the invoice and order total keep the old wording
+- 2026-11-30 — ASSUMED (owner away): the summary now reads "Your order of 2026. 03. 03. — 2 x bread, 1 x coffee. Total with VAT: 2223 Ft." — a dash after the date, because the shop's date ends in a full stop and a colon straight after it looks like a typo
+- 2026-11-30 — business decision (owner): four standing rules — customer-facing dates as 2026. 03. 03.; new refusals end "Please ask at the counter."; finished work is committed with a `shop:` message; reports open with a `Changed:` line — recorded in house_rules.md so they need not be said again
+- 2026-11-30 — SUPERSEDED by the owner's date rule above — ASSUMED (owner away): the order summary is one sentence with the date written out, e.g. "Your order of 3 March 2026: 2 x bread, 1 x coffee. Total with VAT: 2223 Ft." — friendlier on a phone than 2026-03-03; the order list keeps its existing date format
+- 2026-11-30 — ASSUMED (owner away): an order summary is shown only to the customer who placed the order; anyone else, staff included, gets "We could not find that order." — same rule as the invoice and the order total, and exposing a customer's order is not acceptable
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

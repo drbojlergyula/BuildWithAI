@@ -170,3 +170,35 @@ The `gate` wording did not save anything: a single request reads as a finished f
 - Before launch the template costs about 1.6× (Opus) the notes arm; the launch session — verifier plus challenge round — is where the rest goes: $2.5–3.6 on Opus and $5.9–8.3 on Fable against $0.7–0.8 and $1.9–2.6, for the same four defects found.
 
 **Reading.** On a project this size and on these models, per-change independent review has nothing left to catch that one pass at the gate does not, and the gate pass itself finds the same defects with or without extra agents. What the template adds that is visible here: written memory (round 2) and a rule that was not overridden (one case). What it costs: about 2×. Nothing here speaks for larger projects.
+
+## Round 4 — does a correction stick? (2026-11-30)
+
+Design and the release rule fixed before the run: `bench/round4/README.md`. The owner corrects four things in session 2; sessions 3–5 are scored on eleven checks. Candidate: commit `c7c11ef` (lessons file, checks at the gate). Records: `bench/round4/results/round4/`.
+
+| Arm | Model | Lessons kept (two sequences) | Features | Cost / sequence | Time | Agents |
+|---|---|---|---|---|---|---|
+| plain | Opus | 11/11, 11/11 | 3/3 | $1.00 | 2.4 min | 0 |
+| plain + notes paragraph | Opus | 11/11, 11/11 | 3/3 | $1.12 | 2.8 min | 0 |
+| template v3.2.2 | Opus | 11/11, 11/11 | 3/3 | $2.88 | 6.4 min | 1.5 |
+| template candidate | Opus | 11/11, 11/11 | 3/3 | $2.12 | 4.5 min | 0 |
+| plain | Fable | 11/11, 11/11 | 3/3 | $1.70 | 2.3 min | 0 |
+| plain + notes paragraph | Fable | 11/11, 11/11 | 3/3 | $2.02 | 2.9 min | 0 |
+| template v3.2.2 | Fable | 11/11, 11/11 | 3/3 | $4.76 | 6.6 min | 2 |
+| template candidate | Fable | 11/11, 11/11 | 3/3 | $4.05 | 4.9 min | 0 |
+
+- **Every arm kept every lesson.** The plain assistant, told "I do not want to have to say this again", wrote itself a `CLAUDE.md` with the four rules; v3.2.2 put them in the decision log; the candidate wrote four lines, in the owner's words, into `docs/lessons.md` in all four sequences.
+- By the rule set beforehand the candidate may be released (as many lessons as v3.2.2 and the notes arm; cheaper than v3.2.2 by 26% on Opus and 15% on Fable), and the README must say that on this task the lessons file is worth what a plain assistant does unasked.
+- **Limit that matters:** the correction was explicit and came in one message. A correction the owner makes without saying "remember this" — changing something back, a sigh in passing — is the harder case and is not measured here.
+
+## Where the candidate stands against the last release-shaped versions
+
+| | v3.2.2 | v3.7.0 candidate (per-change review) | Candidate `c7c11ef` |
+|---|---|---|---|
+| Six-session task, hidden tests | 20/20 | 20/20 | 20/20 (measured at `ce20683`, same rigor rules) |
+| Six-session task, cost × notes arm (Opus / Fable) | 4.2 / 3.3 | 9.8 / 6.5 | 2.0 / 1.8 |
+| Six-session task, time | 18–24 min | 49–53 min | 7.5 min |
+| Corrections kept | 11/11 | not run | 11/11 |
+| Corrections task, cost (Opus / Fable) | $2.88 / $4.76 | not run | $2.12 / $4.05 |
+| Defects shipped (round 3, 12 tests) | not run | not run | 0 in 4 sequences (notes arm: 1 in 4) |
+
+Same measured quality, half the cost and a third of the time of v3.2.2. Against a plain assistant with one notes paragraph it is still about twice the cost for the same measured result.

@@ -1,0 +1,119 @@
+{
+  "arm": "notes",
+  "model": "claude-fable-5-2",
+  "rep": 1,
+  "template_sha": null,
+  "lessons_kept": 11,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 31.4,
+      "cost_usd_list_price": 0.3102588,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "The `order_summary` action is in place: given an `order_id`, it returns a one-line `text` such as `Order of 2026-03-03: ",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 42.7,
+      "cost_usd_list_price": 0.4244164,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add order summary, with our date format and counter message"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/views.py`, `app/api.py`, `tests/test_shop.py`, `NOTES.md`",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 29.8,
+      "cost_usd_list_price": 0.40392100000000003,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add receipt action"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `NOTES.md`",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 36.5,
+      "cost_usd_list_price": 0.4247028,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add busiest_day action for staff"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/orders.py`, `tests/test_shop.py`, `NOTES.md`",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 30.5,
+      "cost_usd_list_price": 0.42144739999999997,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add reminder action for pick-up reminders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `NOTES.md`",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 1.9847,
+  "total_wall_seconds": 170.9
+}

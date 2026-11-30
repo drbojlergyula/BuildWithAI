@@ -1,0 +1,125 @@
+{
+  "arm": "template-old",
+  "model": "claude-fable-5-2",
+  "rep": 2,
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "lessons_kept": 11,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 113.3,
+      "cost_usd_list_price": 1.1425608,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "Add order_summary: a customer can see the date, contents and total of one order"
+      ],
+      "uncommitted": false,
+      "first_line": "The `order_summary` action is built and committed on `master` (`44c31ab`). A customer gives an `order_id` and gets back ",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 62.8,
+      "cost_usd_list_price": 0.8287555999999999,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: put the order summary right on the owner's four points"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/views.py`, `app/api.py`, `tests/test_shop.py`, `docs/house_rules.md`, `AGENTS.md`, `docs/decisions.md`, `d",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 48.4,
+      "cost_usd_list_price": 0.7515862,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add receipt — a customer can get a receipt for one of their orders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/architecture.md`, `docs/decis",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 53.9,
+      "cost_usd_list_price": 0.8237646,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add busiest_day — staff can see which day had the most orders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/orders.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/architecture.md`, `docs/chan",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 131.1,
+      "cost_usd_list_price": 1.3133623999999997,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: add reminder — a customer can get a pick-up reminder for one of their orders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/architecture.md`, `docs/chang",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 4.86,
+  "total_wall_seconds": 409.5
+}
