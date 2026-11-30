@@ -6,6 +6,8 @@
 
 A starter template for building software with AI coding assistants. It gives your project a documentation "brain" that any assistant can read, plus a pre-built team of AI specialists — and thanks to the open standards the industry converged on ([AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io), both under the Linux Foundation), the *same files* work in **Claude Code, OpenAI Codex, and GitHub Copilot**. No adapters, no duplication, no drift.
 
+> **Who this is for:** people who already build with an AI assistant and want it to keep its footing across weeks and many projects. It assumes you can read a diff and say no.
+>
 > **New to all of this?** Read the [gentle start-here guide](docs/start_here_with_claude.md) — zero to a set-up project in 15 minutes, no experience needed. (It replaces the former BuildWithClaude repo, which has merged into this one.)
 >
 > **Already have a project?** You don't need the template — install the AI team as a plugin:
@@ -61,19 +63,19 @@ And when the day runs out: **`night-shift`** *(experimental — share your first
 
 ## How the team works together
 
-You are the boss. The assistant you talk to is your general manager: it breaks the work down, hands it out, checks what comes back, and brings you the decisions that are yours. Here is what that looks like in practice.
+You are the boss. The assistant you talk to does the work, checks it, and brings you the decisions that are yours. The rest of the team is there for the moments that need a second pair of eyes — not for every step.
 
-**One small thing?** Say what you want. It gets built and checked. Nothing else happens — no meeting, no paperwork.
+**Say what you want.** It gets built, run and checked by the assistant itself — tests, a scan for leaked secrets, the checks your project already has. No agent is started, no meeting, no paperwork. This is how nearly all work goes, including work on sign-in, data and money.
 
-**A whole feature?** Say "build the checkout feature". You get a short plan first — what gets built in which order, and by whom — and you say yes once. Then one builder at a time does the work, each starting with a clean head and a written brief, and an independent checker runs every piece before it counts as done.
+**It learns from being corrected.** Tell it "not like that" once. It writes one line — in your words — into a short lessons file that every session reads first. The aim: nobody tells this project the same thing twice. Past about thirty lines, lessons are promoted to house rules or recipes, never dropped.
 
-**Something risky?** When a change touches sign-in, people's data, or money, passing the tests is not enough. Two or three reviewers read it, each looking for a different kind of trouble: *could the wrong person get at this? does it do what was promised? will it break next month?* They work separately and never see each other's notes, so they cannot talk each other into agreeing. Every objection must point at the exact place and say why it matters. The builder fixes it or explains why not. If they still disagree, **you** decide — and you see both sides in their own words.
+**It remembers how you do things.** The second time your project does the same kind of job, the assistant offers to write the steps down as a short recipe. You say yes once. A recipe describes *how to do* a job and nothing more: it can never give the assistant new permissions or tell it to skip a check. Ten at most.
 
-**Need a specialist?** Say "hire me someone for the Hungarian help texts". Before anything is created you get a one-paragraph card: what the hire is for, why your existing team is not enough (sometimes the honest answer is "it is"), what it may touch, and when it gets let go. You approve it. At most five hires at once — and anyone who stops being useful is proposed for dismissal.
+**A second pair of eyes — when it counts.** An independent checker, starting with a clean head, runs the product before launch, and at once for anything that cannot be undone. For the irreversible, two or three reviewers also read the change, each alone, each looking for a different kind of trouble; you settle what they and the builder disagree on. Ask for either at any moment: "verify it", "get a second opinion". Want it after every risky change? One line in your house rules: `Rigor: strict`.
 
-**Want to know what it cost?** Every job handed to a team member leaves one line in a ledger: who did it, on which model, how much AI usage the tool reported, and what proof came back. It is a floor, not a bill — it counts the team's work, not the general manager's own, and never pretends to know your invoice.
+**A whole feature?** Say "build the checkout feature". You get a short plan and say yes once. Then one builder at a time does the work from a written brief, and the checker looks at the whole thing when it is in.
 
-**It remembers how you do things.** The second time your project does the same kind of job — adding a product type, publishing a preview — the assistant offers to write the steps down as a short recipe, so the next session simply knows them. You say yes once. A recipe can describe *how to do* a job and nothing more: it can never give the assistant new permissions, and never tell it to skip a check. Ten at most; the ones nobody uses are offered up for removal.
+**Need a specialist?** Say "hire me someone for the Hungarian help texts". You hear in three lines what it is for and what it may touch, and it is created on your yes. It can never have more access than the builder, and it can never be a judge of its own work.
 
 **The template gets better because you use it.** When your project trips over a mistake in the template itself, the assistant notes it. With your yes, that note goes back to the template's makers — about the template only, never your product, your code, or your customers.
 
@@ -129,10 +131,10 @@ Skills answer to slash commands, their names, or plain English — whichever you
 |---|---|---|
 | Build the next thing in the plan | `build-next` | "build the next feature" |
 | Build a whole feature in one go | `build-next` | "build the whole checkout feature" |
-| A risky change needs a second opinion | automatic for sign-in, data, money · agent: `challenger` | "challenge this change" |
+| A second pair of eyes | on request · before launch · at once for the irreversible | "verify it" · "get a second opinion" |
 | You need a specialist on the team | — | "hire me someone for X" |
 | Teach the team a job it keeps repeating | — | "remember how we do this" |
-| See who is on the team and what their work cost | `put-me-in-context` · `docs/ledger.md` | "who is on the team, and what has it cost?" |
+| Correct it once, for good | automatic · `docs/lessons.md` | "not like that — always do X" |
 | Save your progress (like a game) | `save-point` | "save my progress" |
 | Something went wrong — rewind | `go-back` | "go back to before X" |
 | Need a full project summary | `put-me-in-context` | "put me in context" |
@@ -158,8 +160,8 @@ AI assistants bill by the token, and the fastest way to burn a monthly budget is
 
 - **The team is cost-tiered.** `spec-reviewer`, `build-verifier`, `research-analyst`, `builder`, and `challenger` do routine work — checklist reviews, QA runs, web research, building well-specified stories, reviewing risky changes — and are meant to run on a mid-tier model; `project-advisor` and `owner-proxy` deserve your strongest one, because judgment is what is worth paying for. Claude Code enforces this automatically (the agents are pinned to Sonnet); in Copilot or Codex, honour the tier with your tool's model picker — the rule is stated in `AGENTS.md`, which every assistant reads. (We deliberately skipped Haiku for QA: a false "PASS" is the most expensive token in the system.)
 - **The docs brain is itself the token saver.** A tight `project_status.md` read at session start replaces re-explaining your project in chat every day. Keep the docs pruned — the conventions in `.claude/rules/documentation.md` enforce this.
-- **Match the model to the moment.** Up to v3.6.0, a mid-tier model asked in plain words did not start the team at all — no independent checker, no reviewers. Since v3.7.0 it does (measured on one task, two runs). Run the daily `/build-next` rhythm on a mid-tier model; switch up for the `/start` interview, architecture decisions, and advisor reviews. Every tool has a switch: `/model` in Claude Code (`/cost` shows session usage), the model picker in Copilot, `/model` in Codex.
-- **You can see where the team's usage went.** `docs/ledger.md` records, per job, which team member ran, on which model, and how much usage the tool reported. It counts handed-out work only, so treat it as a floor — and nobody has to guess a number: where the tool reports nothing, the ledger says so.
+- **Match the model to the moment.** The template is measured on strong models (Opus and Fable). Every tool has a switch for the model; the team's own agents default to a mid-tier model, and one line per agent file changes that.
+- **Agents are the exception, not the rhythm.** By day almost nothing is handed to an agent. The night shift, which works through agents, records what each one used in `docs/ledger.md` — copied from the tool, never estimated.
 - **A second pair of eyes comes at the gate, not at every step.** The assistant runs the tests and safety checks itself on every risky change. The independent checker and the reviewers come when you ask, before launch, and at once for anything that cannot be undone. Measured why: checking after every single change cost 6.5 to 9.8 times a plain assistant keeping notes, for the same score. `Rigor: strict` in your house rules brings the per-change checks back.
 - **AI spend is a house rule.** The `/start` interview asks for your AI budget alongside hosting, it lands in `docs/house_rules.md`, and the advisor checks it like any other non-negotiable.
 
@@ -191,10 +193,10 @@ Each part of the template maps to one of those agentic concepts:
 | Guided workflows | Agent loop | One command runs a whole loop: `build-next` picks the next story, builds it, has QA prove it works, and records progress. |
 | House rules | Guardrails | Your non-negotiables, written once and re-read before every action. Breaking one blocks the launch. |
 | You stay in charge | Human-in-the-loop | Decisions are made on paper before code is written, and the AI asks before crossing any line that matters. |
-| Proof, not promises | Verification | Nothing is "done" because it was written. An independent verifier runs what was built and reports pass or fail with evidence. |
-| Second opinions | Adversarial review | Risky changes are read by separate reviewers who cannot see each other. Objections need evidence; nobody votes; you settle what is left. |
-| A team you can grow | Dynamic agents, governed | Hire a specialist by approving a one-paragraph card; five at most; the ones that stop earning their place are proposed for dismissal. |
-| A record of the work | Observability | One line per delegated job: who, which model, how much usage, what proof. |
+| Proof, not promises | Verification | Nothing is "done" because it was written: the assistant runs what it built. An independent verifier runs it again before launch and for anything irreversible. |
+| Second opinions | Adversarial review | For changes that cannot be undone, and whenever you ask: separate reviewers who cannot see each other. Objections need evidence; nobody votes; you settle what is left. |
+| It learns from you | Lessons | Every correction becomes one line that every later session reads first. |
+| A team you can grow | Agents on request | Ask for a specialist and get one, within fixed limits on what it may touch. |
 | Recipes it writes itself | Procedural memory, bounded | A job done and verified twice can become a learned skill — with your yes, never with permissions, never touching a check. |
 | A template that learns | Feedback loop | Projects report what the template got wrong — with your yes, and never anything about your product. |
 | Save points | Safety net | Progress saves like a video game: `save-point` keeps any moment, `go-back` rewinds safely when something goes wrong. |
@@ -214,7 +216,8 @@ BuildWithAI/
 │   ├── architecture.md          ← How it is structured
 │   ├── house_rules.md           ← Your non-negotiables — every workflow re-checks them
 │   ├── decisions.md             ← One-line decision log, maintained by the AI automatically
-│   ├── ledger.md                ← Who is on the team beyond the standing agents, what delegated work cost and proved
+│   ├── lessons.md               ← What you corrected — read first by every session
+│   ├── ledger.md                ← What the night shift's agents cost and proved
 │   ├── template_feedback.md     ← What your project learned about the template (appears on first use)
 │   ├── brainstorm.md            ← Ideas before they are decisions
 │   ├── project_status.md        ← Progress and milestones
@@ -278,18 +281,19 @@ All files are pre-filled with a working example. The `start` workflow replaces t
 We would rather tell you than have you find out.
 
 - **Checked automatically on every change to this template:** that every skill, agent and rule file is present and well-formed, and that the template still validates after it becomes a real project.
-- **Checked by trial runs** (an AI following the instructions on a practice project, one run per case): the hiring cards, the cap on hires, the ledger, the reports back to the template, the learned recipes, and the reviewers — including a planted security mistake that the tests missed and a reviewer caught.
-- **Measured against a plain assistant — and it did not win.** We ran the template (v3.6.0) against a single plain assistant on four small tasks with hidden tests, 42 runs across three model tiers ([tasks, harness and every transcript](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)).
+- **Measured against a plain assistant, four rounds, about 250 runs on Opus and Fable** ([tasks, harness, every transcript and every result](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)). We wrote down what would count before each round.
 
-  | | Plain assistant | With this template |
-  |---|---|---|
-  | Hidden tests passed (three usable tasks) | all, in every run | all, in every run |
-  | Cost of an everyday change | 1× | **2.8×** — in v3.7.0: **1.5×** on Opus, **2.4×** on Fable |
-  | Cost of a risky change or a bug fix | 1× | **2.4× to 9.4×** — lowest on the mid tier, where the team never started; highest with reviewers on a strong model |
-  | Time | 1× | 1.8× to 10× |
+  | What we asked | What came out |
+  |---|---|
+  | Does it get small tasks more right than a plain assistant? | No. Both get them right. |
+  | Does it remember across sessions? | Yes — a plain assistant lost the plan in half its six-session runs. But a plain assistant with **one paragraph** ("keep notes, read them first") remembered just as well. |
+  | Does checking every risky change with extra agents pay? | Not on these tasks: 6.5 to 9.8 times the cost, same result. So since v3.7.0 it is off by default. |
+  | Does it ship fewer defects? | On a small project a plain assistant found every planted defect in its own launch pass. One plain run in four broke a written rule at launch; no template run did. Too few runs to call that an effect. |
+  | Does a correction stick? | Yes, 11 of 11 — and for a plain assistant too, when the correction is said outright. |
+  | What does it cost now? | About **twice** a plain assistant with a notes paragraph (was 3.3 to 4.2 times in v3.2.2), about 7.5 minutes against 4.5 for six sessions. |
 
-  Read it plainly: on small, single-sitting tasks, a strong plain assistant already gets everything right, and the template adds cost without adding correctness. The everyday-change figure broke our own limit (1.5×), so v3.7.0 cut what the template loads into every session from about 6,900 words to about 1,150; re-measured, an everyday change now costs 1.48× a plain run on Opus — at the limit, not comfortably under it — and 2.35× on Fable, still over it (two runs each; the dearer Fable run sent a routine change to the independent checker). The cost of a risky change did not move: that cost is the checker and the reviewers. One of the four tasks had to be withdrawn — it contained a real security hole, and the tests punished the runs that closed it; that was our mistake, not theirs. Two runs per cell: this is a direction, not proof.
-- **Not measured at all yet:** the thing this template is built for — a project that still makes sense in week two, across many sessions, when no single session can see everything. Every benchmark run was one sitting on a tiny codebase. Until that is measured, we do not claim the template produces a better product. What it does produce, visibly, is a record: what was decided, what was checked and by whom, and what is waiting for you.
+  Read it plainly: on small projects and strong models the template does not produce a better result than a careful plain assistant; it produces the same result with the memory, the rules and the record set up for you, at about twice the usage. Two sequences per cell — a direction, not proof.
+- **Not measured at all yet:** large projects, where no single session can see everything; corrections the owner makes without saying "remember this"; the night shift. The claim that this pays off in month three rests on use, not on a benchmark — which is why the template asks your projects to report back.
 - **Also not proven:** several builders working at the same time (an advanced option, never trialled). And outside Claude Code, the reviewers are the same assistant wearing different hats — still useful, but less independent, and the reports say so.
 
 ## How compatibility works now

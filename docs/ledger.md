@@ -1,30 +1,9 @@
 # Team Ledger
 
-<!-- Who is on the team beyond the standing team, and what delegated work cost and proved.
+<!-- What the night shift's agents cost and proved.
      Maintained AUTOMATICALLY by the workflows — see `.claude/rules/team.md`.
-     Never loaded by default: opened by briefings, the staffing pass, and /doc-sync-check.
+     Never loaded by default. Written by /night-shift only.
      The rows below are this template's own history; /start replaces them with your project's. -->
-
-## Roster — hires beyond the standing team
-
-Cap: five alive at once. Each hire has a card; a hire with no ledger line in a completed phase is proposed for dismissal.
-
-*(no hires yet — the standing team covers the plan)*
-
-<!-- Card format:
-### <agent-name> — hired YYYY-MM-DD
-**Role:** … · **Why not an existing agent:** … · **Tools:** … · **Model:** … and why · **Expected use:** … · **Must produce:** … · **Let go when:** …
--->
-
-**Former team:** *(none)*
-
-## What the team has learned
-
-Recipes for jobs this project repeats (`.claude/skills/learned-*`). Ten at most; one unused through a whole completed phase is proposed for removal.
-
-| Skill | Born | From which work | Last used | Times used | Source, if from outside |
-|---|---|---|---|---|---|
-| *(none yet)* | | | | | |
 
 ## Ledger — delegated work only
 

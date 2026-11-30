@@ -10,9 +10,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## v3.7.0 — 2026-12-01: A short core
+## v3.7.0 — 2026-12-01: Fast by default, and it learns
 
-The first fix the benchmark asked for. Round 1 measured an everyday change at 2.79 times the cost of a plain assistant doing the same thing, against a limit of 1.5 written down beforehand. The cause was text: about 6,900 words loaded into every session, whatever the session was for.
+Four benchmark rounds — about 250 runs on Opus and Fable — decided this release. The owner's rule for it: a new version ships only if it is measurably a better product than the last. Against v3.2.2 this one gives the same measured results at half the cost and a third of the time.
+
+### Changed — a second pair of eyes at the gate, not at every step
+- **By default no agent is started while building.** The assistant runs the tests and the safety checks itself on every risky change. The independent checker runs when you ask, before launch, at once for anything irreversible, and on every story of a night shift. The reviewers (challenge round) run for irreversible changes and when you ask.
+- **`Rigor: strict`** in the house rules brings back the checker after every risky story and the reviewers after every risky change.
+- **"When torn, classify up" now applies only to the irreversible line.**
+- Measured why: checking every risky change cost 6.5 to 9.8 times a plain assistant keeping notes, for the same score; a middle setting ("check when the feature is finished") was tried and saved nothing.
+
+### Added — lessons
+- **`docs/lessons.md`**: when you correct the assistant, reject something or have to repeat yourself, it writes one line in your words, at once. Every session reads the file first (in Claude Code it loads by itself) and checks finished work against it. About thirty lines; past that, lessons are promoted to house rules or learned skills, never dropped. A lesson can never loosen a check or a rule.
+
+### Removed — ceremony no measurement supported
+- Hire cards, the cap of five and the dismissal round: ask for a specialist and you get one on your yes, within the same fixed limits as before.
+- The staffing pass in `/start` and `/new-feature`.
+- Ledger lines for daytime work: `docs/ledger.md` is now the night shift's record only. Existing ledgers are left as they are.
+- The challenge round at go-live and the per-change waiting list: one line, `Last independent check: <commit>`, replaces it.
+
+### Measured (two sequences per cell — `bench/RESULTS.md` on the `bench` branch)
+| | v3.2.2 | per-change review (never released) | v3.7.0 |
+|---|---|---|---|
+| Six sessions on one project, hidden tests | 20/20 | 20/20 | 20/20 |
+| …cost against a plain assistant with a notes paragraph, Opus / Fable | 4.2× / 3.3× | 9.8× / 6.5× | **2.0× / 1.8×** |
+| …time | 18–24 min | 49–53 min | **7.5 min** |
+| Corrections kept in later sessions | 11/11 | — | 11/11 |
+| Defects shipped (12 tests, four sequences) | — | — | 0 |
+
+What this does **not** show: that the template beats a careful plain assistant on a small project. It does not — same results, about twice the usage. Large projects, unspoken corrections and the night shift are unmeasured.
+
+### Also in this release — the short core
+The first fix the benchmark asked for.
 
 ### Changed — the core is short, the detail is opened when it applies
 - **`AGENTS.md` is now about 1,000 words** (was 2,245): the memory table, five standing duties, a list of what to open when, and compact tables of skills and agents.
