@@ -1,6 +1,6 @@
 # Orchestration — the coordinator loop and the challenge round
 
-Opened on demand by `/build-next` and `/night-shift`; not loaded otherwise. It covers two things: building a feature of several stories as one coordinated run, and the challenge round that load-bearing work goes through.
+Opened on demand by `/build-next` and `/night-shift`; not loaded otherwise. It covers two things: building a feature of several stories as one coordinated run, and the challenge round that irreversible work goes through.
 
 **What this never touches:** one story, ROUTINE. That is built and verified exactly as `/build-next` says — no plan, no packets, no challenge, no extra question. If a routine story ever lands here, that is a template bug.
 
@@ -15,8 +15,8 @@ Opened on demand by `/build-next` and `/night-shift`; not loaded otherwise. It c
 1. **Plan.** For each story: what it depends on, which parts of the system it touches (`docs/architecture.md`), its work tier (the delegation matrix in `.claude/rules/delegation.md`) and its change tier (`.claude/rules/engineering.md`, path and content triggers as the floor). A story smaller than its own packet is done in place.
 2. **Dispatch — one writer at a time.** One work packet per story — story, acceptance criteria, architecture constraints, binding house rules, related decisions — to a builder in a fresh context. The next builder starts when the last story is verified. Read-only work may run side by side: research, exploration, and the challenge reviewers.
 3. **Reconcile.** Read the report's *Story* and *Status* against the packet you sent. A report for a different story, or a second one for a closed story, is discarded. `PARTIAL` → re-dispatch the *Not done* list once. `BLOCKED` → the question goes to the owner, who is here.
-4. **Verify.** The `build-verifier`, fresh context, with the change tier's evidence gates. A failed gate is a FAIL.
-5. **Challenge** — LOAD-BEARING and above (Part 2).
+4. **Verify.** After each story the coordinator runs the proof command and, for load-bearing work, the tier's evidence gates — a failed gate is a FAIL and the story goes back. The `build-verifier`, fresh context, runs **once when the last story is in**, over the whole feature (`Rigor: strict`: after every load-bearing story; an IRREVERSIBLE story: at once).
+5. **Challenge** — where the rigor setting puts it (Part 2): by default for IRREVERSIBLE stories only.
 6. **Record.** One ledger line per agent that reported (`.claude/rules/team.md`); the story marked done; decisions logged.
 
 **Stops and asks** when: the verifier fails the same story twice · a house rule is touched · an IRREVERSIBLE change is ready to be *applied* (preparing it is fine; applying it is the owner's click).
@@ -27,9 +27,9 @@ By night the loop is the same and `/night-shift` adds what belongs to the night:
 
 ## Part 2 — The challenge round
 
-**Runs for** every LOAD-BEARING or IRREVERSIBLE change, after the verifier's PASS — whether it came through a coordinated run or a single `/build-next`. Never for ROUTINE.
+**Runs for** every IRREVERSIBLE change, after the verifier's PASS, and once at go-live over the project's load-bearing surface. Under `Rigor: strict` it also runs for every LOAD-BEARING change. Never for ROUTINE.
 
-**The owner's switch** — one line in `docs/house_rules.md`: `Challenge round: off` · `Challenge round: irreversible only` · `Challenge round: always`. No line means the default above.
+**The owner's switch** — `Rigor: light / standard / strict` in `docs/house_rules.md` (`.claude/rules/engineering.md`). A separate `Challenge round: off` · `irreversible only` · `always` line, where a project has one, overrides the setting for this round alone.
 
 1. **Reviewers.** Two `challenger` agents for a LOAD-BEARING change, three for an IRREVERSIBLE one, started together, each in its own context. Same packet — the change, the story and criteria, what binds it — and a **different lens** each: *data and safety* · *promise* · *fragility* (two reviewers take the first two; when the change touches no data, sign-in, or money, swap *data and safety* for *fragility*).
 2. **Isolation.** No reviewer sees another's answer, the builder's own account of the work beyond what is in the change, or the verifier's verdict. Give them the change, not a summary of it.
@@ -41,7 +41,7 @@ By night the loop is the same and `/night-shift` adds what belongs to the night:
 
 **Honest limits — say them in the briefing when they apply.** Reviewers on the same model share blind spots; different lenses reduce that and do not remove it. Where the assistant adopts roles in one session (Codex, Copilot), reviewers are `same-session role` — weaker independence. A round is two or three extra agent runs.
 
-**Kill criterion:** if ten real rounds pass without one objection that changed the code, the round is not earning its cost — say so to the owner and propose `Challenge round: irreversible only`.
+**Kill criterion:** if ten real rounds pass without one objection that changed the code, the round is not earning its cost — say so to the owner and propose `Challenge round: off`.
 
 ## Advanced — several builders at once (Claude Code only, off by default)
 
