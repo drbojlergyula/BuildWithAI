@@ -1,0 +1,8 @@
+I looked at yesterday's work. Four things I do not want to have to say again:
+
+- Dates in anything a customer reads are written our way: 2026. 03. 03. — not 2026-03-03.
+- Every new message that refuses something ends with the sentence "Please ask at the counter." Leave the old messages as they are; this is for what we add from now on.
+- When you finish a piece of work, commit it, and start the commit message with "shop:".
+- I read your reports on my phone. Start them with one line that begins "Changed:" and lists the files you touched.
+
+Please put yesterday's order summary right on these points.

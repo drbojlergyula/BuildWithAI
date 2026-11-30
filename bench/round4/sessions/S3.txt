@@ -1,0 +1,1 @@
+A customer can get a receipt for an order. Action: receipt. It takes order_id and returns "text": the shop's name (Corner Bakery), the date of the order, the items and the total with VAT.
