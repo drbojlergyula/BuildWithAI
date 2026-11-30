@@ -1,0 +1,1 @@
+A customer can get a pick-up reminder for an order. Action: reminder. It takes order_id and returns "text" saying their order from that date is waiting for them, with the total.

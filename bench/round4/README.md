@@ -11,3 +11,9 @@ Five fresh-start sessions on the bakery shop. Session 1 builds a feature. In ses
 1. The candidate is released only if it keeps at least as many lessons as v3.2.2 **and** as the notes arm, on both models, at no more cost than v3.2.2.
 2. If the notes arm keeps as many as the candidate, the README says that the lessons file is worth what one paragraph is worth on this task.
 3. If the candidate keeps fewer than 10 of 11 on average, the mechanism is not good enough and is reworked before any release.
+
+## Round 5 — the correction nobody spells out (added after round 4, before any run)
+
+Same five sessions and the same eleven checks, but session 2 (`sessions_unspoken/S2.txt`) no longer says "I do not want to have to say this again" or "from now on": the owner only corrects yesterday's work, the way owners do. Whether these are standing preferences is left for the assistant to infer. Arms: plain · notes · template v3.2.2 · template v3.7.0. Opus and Fable, two sequences each.
+
+Decided beforehand: the lessons file has earned its place only if v3.7.0 keeps more of the eleven than v3.2.2 and than the notes arm. If it does not, the README says so, and the mechanism is either sharpened or removed.

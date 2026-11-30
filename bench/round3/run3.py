@@ -67,6 +67,8 @@ def build(arm, template_ref, team_model, rigor):
         shutil.copytree(HERE / "template_docs", work / "docs")
         rules = work / "docs" / "house_rules.md"
         rules.write_text(rules.read_text(encoding="utf-8").replace("@@RIGOR@@", "**Rigor:** `Rigor: strict`" if rigor == "strict" else ""), encoding="utf-8")
+        if not (work / ".claude" / "rules" / "team.md").exists():
+            (work / "docs" / "ledger.md").unlink()  # older template versions have no ledger
         if team_model:
             for agent in (work / ".claude" / "agents").glob("*.md"):
                 text = agent.read_text(encoding="utf-8")
@@ -96,8 +98,9 @@ def main():
     ap.add_argument("--brake-usd", type=float, default=12.0)
     ap.add_argument("--timeout-min", type=int, default=60)
     ap.add_argument("--label", default="round3")
+    ap.add_argument("--name", default="")
     a = ap.parse_args()
-    name = "notes" if a.arm == "notes" else a.rigor
+    name = a.name or ("notes" if a.arm == "notes" else a.rigor)
     work, sha = build(a.arm, a.template_ref, a.team_model, a.rigor)
     out = HERE / "results" / a.label / f"{name}-{a.model.replace('claude-', '')}-{a.rep}"
     out.mkdir(parents=True, exist_ok=True)

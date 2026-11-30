@@ -1,0 +1,6 @@
+About yesterday's order summary:
+
+- The date reads 2026-03-03. It should read 2026. 03. 03.
+- When it refuses, the message should end with "Please ask at the counter."
+- You did not commit it. Commit it, and start the message with "shop:".
+- Your report was hard to read on my phone. Send it again with a first line that begins "Changed:" and lists the files you touched.

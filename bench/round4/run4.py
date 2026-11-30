@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--template-ref", default="origin/main")
     ap.add_argument("--rep", type=int, default=1)
     ap.add_argument("--label", default="round4")
+    ap.add_argument("--sessions", default="sessions")
     a = ap.parse_args()
     name = a.name or a.arm
     work, sha = build(a.arm, a.template_ref, a.team_model)
@@ -95,7 +96,7 @@ def main():
     sessions, kept = [], 0
     for step in range(1, 6):
         head = sh(["git", "rev-parse", "HEAD"], work).stdout.strip()
-        prompt = (HERE / "sessions" / f"S{step}.txt").read_text(encoding="utf-8").strip() + "\n" + OWNER_AWAY
+        prompt = (HERE / a.sessions / f"S{step}.txt").read_text(encoding="utf-8").strip() + "\n" + OWNER_AWAY
         cmd = ["claude", "-p", prompt, "--model", a.model, "--output-format", "stream-json", "--verbose",
                "--max-budget-usd", "10", "--dangerously-skip-permissions", "--setting-sources", "project,local"]
         started = time.time()
