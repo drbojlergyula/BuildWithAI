@@ -281,7 +281,7 @@ All files are pre-filled with a working example. The `start` workflow replaces t
 We would rather tell you than have you find out.
 
 - **Checked automatically on every change to this template:** that every skill, agent and rule file is present and well-formed, and that the template still validates after it becomes a real project.
-- **Measured against a plain assistant, five rounds, about 400 runs on Opus and Fable** ([tasks, harness, every transcript and every result](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)). We wrote down what would count before each round.
+- **Measured against a plain assistant, five rounds, about 500 runs, nearly all on Opus and Fable** ([tasks, harness, every transcript and every result](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)). We wrote down what would count before each round.
 
   | What we asked | What came out |
   |---|---|
