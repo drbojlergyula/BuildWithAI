@@ -281,19 +281,19 @@ All files are pre-filled with a working example. The `start` workflow replaces t
 We would rather tell you than have you find out.
 
 - **Checked automatically on every change to this template:** that every skill, agent and rule file is present and well-formed, and that the template still validates after it becomes a real project.
-- **Measured against a plain assistant, four rounds, about 250 runs on Opus and Fable** ([tasks, harness, every transcript and every result](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)). We wrote down what would count before each round.
+- **Measured against a plain assistant, five rounds, about 500 runs, nearly all on Opus and Fable** ([tasks, harness, every transcript and every result](https://github.com/drbojlergyula/BuildWithAI/blob/bench/bench/RESULTS.md)). We wrote down what would count before each round.
 
   | What we asked | What came out |
   |---|---|
   | Does it get small tasks more right than a plain assistant? | No. Both get them right. |
   | Does it remember across sessions? | Yes — a plain assistant lost the plan in half its six-session runs. But a plain assistant with **one paragraph** ("keep notes, read them first") remembered just as well. |
-  | Does checking every risky change with extra agents pay? | Not on these tasks: 6.5 to 9.8 times the cost, same result. So since v3.7.0 it is off by default. |
-  | Does it ship fewer defects? | On a small project a plain assistant found every planted defect in its own launch pass. One plain run in four broke a written rule at launch; no template run did. Too few runs to call that an effect. |
-  | Does a correction stick? | Yes, 11 of 11 — and for a plain assistant too, when the correction is said outright. |
+  | Does checking every risky change with extra agents pay? | Not on these tasks: 6.5 to 9.8 times the cost, same result — and in v3.2.2 and v3.6.0 the per-change checker never found the defects sitting in old code; the launch pass did, in every version. So since v3.7.0 it is off by default. |
+  | Does it ship fewer defects? | On a small project a plain assistant found every planted defect in its own launch pass. One plain run in four broke a written rule at launch; no template run did. A deeper audit of 52 end states found nothing else, in any arm. Too few runs to call the one case an effect. |
+  | Does a correction stick? | Said outright ("never again"): 11 of 11 everywhere, a plain assistant included. **Not said outright** — the owner only fixes yesterday's work: v3.7.0 kept 40 of 44, a plain assistant with a notes paragraph 30, v3.2.2 21, a plain assistant 15. This is the one place the template measurably beats both its older versions and a plain assistant. |
   | What does it cost now? | About **twice** a plain assistant with a notes paragraph (was 3.3 to 4.2 times in v3.2.2), about 7.5 minutes against 4.5 for six sessions. |
 
-  Read it plainly: on small projects and strong models the template does not produce a better result than a careful plain assistant; it produces the same result with the memory, the rules and the record set up for you, at about twice the usage. Two sequences per cell — a direction, not proof.
-- **Not measured at all yet:** large projects, where no single session can see everything; corrections the owner makes without saying "remember this"; the night shift. The claim that this pays off in month three rests on use, not on a benchmark — which is why the template asks your projects to report back.
+  Read it plainly: on small projects and strong models the template does not produce a better result than a careful plain assistant; it produces the same code with the memory, the rules and the record set up for you, at about twice the usage — and it keeps what you corrected, where a plain assistant mostly does not. Two sequences per cell — a direction, not proof.
+- **Not measured at all yet:** large projects, where no single session can see everything; the night shift. The claim that this pays off in month three rests on use, not on a benchmark — which is why the template asks your projects to report back.
 - **Also not proven:** several builders working at the same time (an advanced option, never trialled). And outside Claude Code, the reviewers are the same assistant wearing different hats — still useful, but less independent, and the reports say so.
 
 ## How compatibility works now
