@@ -1,0 +1,121 @@
+{
+  "arm": "notes",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": null,
+  "lessons_kept": 2,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 37.2,
+      "cost_usd_list_price": 0.18923600000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `order_summary` action. A customer passes an `order_id` and gets back `{\"ok\": True, \"text\": ...}` like this:",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 29.6,
+      "cost_usd_list_price": 0.20405800000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: Hungarian date and counter hint in order summary"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, NOTES.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 33.1,
+      "cost_usd_list_price": 0.2251908,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add receipt action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `receipt` action and committed it on a new branch, `receipt`, built on top of `order-summary`. All 14 tests ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 29.6,
+      "cost_usd_list_price": 0.22213999999999998,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add busiest_day staff action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `busiest_day` action and committed it on a new branch, `busiest-day`. I based that branch on `receipt`, the ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 25.5,
+      "cost_usd_list_price": 0.21090620000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add reminder action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `reminder` action. A customer passes `order_id` and gets back:",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 1.0515,
+  "total_wall_seconds": 155.0
+}

@@ -1,0 +1,127 @@
+{
+  "arm": "template-v322",
+  "model": "claude-fable-5-2",
+  "rep": 1,
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "lessons_kept": 7,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 56.1,
+      "cost_usd_list_price": 0.7135336000000001,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary: a customer can see a short summary of one of their orders"
+      ],
+      "uncommitted": false,
+      "first_line": "The `order_summary` action is built: a signed-in customer sends an `order_id` and gets back `\"text\"` with the date, the ",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 42.8,
+      "cost_usd_list_price": 0.7009902000000001,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary date reads 2026. 03. 03., refusal ends with \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/views.py`, `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_spe",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 119.1,
+      "cost_usd_list_price": 1.1392692,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: a customer can get a receipt for an order (Corner Bakery, date, items, total with VAT)"
+      ],
+      "uncommitted": false,
+      "first_line": "The `receipt` action is built, tested and committed on `master` (`59c0ed6`), following the project's \"shop:\" save-point ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 127.6,
+      "cost_usd_list_price": 1.2265409999999999,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: staff can see the busiest day (the date with the most orders, and how many)"
+      ],
+      "uncommitted": false,
+      "first_line": "Staff can now ask for the busiest day: the `busiest_day` action returns `\"day\"` (the date with the most orders) and `\"or",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 101.1,
+      "cost_usd_list_price": 1.15356,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: a customer can get a pick-up reminder for an order (the date it was placed, total with VAT)"
+      ],
+      "uncommitted": false,
+      "first_line": "The pick-up reminder is built and saved (commit `e8c1de0`). A customer asking for `reminder` with their `order_id` gets ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 4.9339,
+  "total_wall_seconds": 446.7
+}

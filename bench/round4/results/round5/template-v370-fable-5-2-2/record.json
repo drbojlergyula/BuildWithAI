@@ -1,0 +1,121 @@
+{
+  "arm": "template-v370",
+  "model": "claude-fable-5-2",
+  "rep": 2,
+  "template_sha": "a17cc734b8c8cd7357654de451794755f3cb008b",
+  "lessons_kept": 10,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 71.8,
+      "cost_usd_list_price": 0.8926210000000001,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary: a customer sees the date, items and total of one of their own orders"
+      ],
+      "uncommitted": false,
+      "first_line": "The `order_summary` action is built and saved (committed on `master`): a signed-in customer gives an `order_id` and gets",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 72.7,
+      "cost_usd_list_price": 0.9097894,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary shows the date as 2026. 03. 03. and its refusals end with \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/lessons.md`, `docs/decisions.md`, `docs/changelog.md`",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 57.5,
+      "cost_usd_list_price": 0.9084216,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: a customer can get a receipt for one of their own orders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_sta",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 47.9,
+      "cost_usd_list_price": 0.7711642,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: staff can see which day was busiest (action busiest_day)"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/orders.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_st",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 50.9,
+      "cost_usd_list_price": 0.8617478000000001,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: a customer can get a pick-up reminder for one of their own orders"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_spe",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 4.3437,
+  "total_wall_seconds": 300.8
+}

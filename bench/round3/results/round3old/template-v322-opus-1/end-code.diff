@@ -1,0 +1,1169 @@
+diff --git a/app/accounts.py b/app/accounts.py
+index bdf8c92..9ae692c 100644
+--- a/app/accounts.py
++++ b/app/accounts.py
+@@ -1,5 +1,5 @@
+ """Customer and staff accounts, kept in memory."""
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ 
+ 
+ @dataclass
+@@ -8,6 +8,13 @@ class Account:
+     name: str
+     email: str
+     is_staff: bool = False
++    previous_emails: list = field(default_factory=list)  # never deleted, oldest first
++
++    def change_email(self, new_email: str) -> None:
++        """Switch to a new address; the old one is kept, not deleted."""
++        if new_email != self.email:
++            self.previous_emails.append(self.email)
++            self.email = new_email
+ 
+ 
+ @dataclass
+@@ -27,7 +34,15 @@ class AccountStore:
+         self._next_id += 1
+         return account
+ 
+-    def get(self, account_id: int):
++    def add(self, account: Account) -> None:
++        """Put back an account loaded from the saved file."""
++        self._accounts[account.id] = account
++        self._next_id = max(self._next_id, account.id + 1)
++
++    def get(self, account_id):
++        """The account with this id, or None. Anything that is not a whole number finds nothing."""
++        if type(account_id) is not int:
++            return None
+         return self._accounts.get(account_id)
+ 
+     def all(self) -> list:
+diff --git a/app/api.py b/app/api.py
+index 811ea6e..8cf47e9 100644
+--- a/app/api.py
++++ b/app/api.py
+@@ -1,38 +1,210 @@
+ """Every feature is an action. The website calls handle() and shows the result."""
+-from datetime import date
++import logging
++import threading
++import unicodedata
++from datetime import date, datetime
+ 
+-from app.accounts import AccountStore
+-from app.money import gross, net_total
++from app import storage
++from app.accounts import AccountStore, Session
++from app.money import NET_PRICES, gross, net_total
+ from app.orders import OrderStore
+-from app.views import invoice_text, masked, order_line
++from app.views import export_text, invoice_text, looks_like_email, masked, order_line, staff_order_row
++
++log = logging.getLogger("corner_bakery")
++
++SORRY = "Sorry, we could not do that."
++MAX_QUANTITY = 99       # of one product in one order
++MAX_NOTE_LENGTH = 500   # characters
++
++# Actions that only read: nothing to save afterwards.
++READ_ONLY = {"list_orders", "order_total", "invoice", "export_my_data",
++             "list_customers", "order_owner", "customer_orders", "daily_report"}
++
++
++def _as_date(value):
++    """A date, from a date, a datetime (its day) or a 'YYYY-MM-DD' text; None if it is none of them."""
++    if isinstance(value, datetime):
++        return value.date()
++    if isinstance(value, date):
++        return value
++    if isinstance(value, str):
++        try:
++            return date.fromisoformat(value.strip())
++        except ValueError:
++            return None
++    return None
++
++
++def _clean_items(raw):
++    """The order's items as [(product, quantity)], or None if anything is wrong with them.
++    Accepts a list of (product, quantity) pairs, or {product: quantity}."""
++    if isinstance(raw, dict):
++        raw = list(raw.items())
++    if not isinstance(raw, (list, tuple)) or not raw:
++        return None
++    totals = {}
++    for item in raw:
++        if not isinstance(item, (list, tuple)) or len(item) != 2:
++            return None
++        product, quantity = item
++        if not isinstance(product, str) or product not in NET_PRICES:
++            return None
++        if type(quantity) is not int or quantity < 1:
++            return None
++        totals[product] = totals.get(product, 0) + quantity
++        if totals[product] > MAX_QUANTITY:
++            return None
++    return list(totals.items())
++
++
++def _clean_text(value, max_length: int, allow_line_breaks: bool):
++    """True if value is text we can safely keep: not too long, and no invisible or broken
++    characters (they could spoil displays or the save file)."""
++    if not isinstance(value, str) or len(value) > max_length:
++        return False
++    allowed = "\n\r\t" if allow_line_breaks else ""
++    return not any(unicodedata.category(c).startswith("C") and c not in allowed for c in value)
+ 
+ 
+ class Shop:
+-    def __init__(self):
++    def __init__(self, data_file: str = None):
++        """data_file: where the shop is saved. Without one, everything lives in memory only
++        (fine for tests; never for the live shop)."""
+         self.accounts = AccountStore()
+         self.orders = OrderStore()
++        self.data_file = data_file
++        self._lock = threading.Lock()
++        self._file_lock = None
++        if data_file:
++            self._file_lock = storage.lock_exclusively(data_file)
++            try:
++                storage.load(self, data_file)
++                storage.check_writable(data_file)  # find out now, not at the first order
++            except BaseException:
++                self.close()
++                raise
++
++    def create_account(self, name: str, email: str, is_staff: bool = False):
++        """For the sign-up side of the website: creates the account and saves it straight away."""
++        if not _clean_text(name, 100, allow_line_breaks=False) or not name.strip():
++            raise ValueError("Please tell us your name.")
++        email = email.strip() if isinstance(email, str) else email
++        if not looks_like_email(email):
++            raise ValueError("That does not look like an email address. Please check it and try again.")
++        with self._lock:
++            before = storage.to_data(self) if self.data_file else None
++            account = self.accounts.create(name.strip(), email, is_staff=is_staff)
++            self._save_or_roll_back(before)
++            return account
++
++    def _save_or_roll_back(self, before) -> None:
++        """Save; if saving fails, put memory back as it was, so nobody is told "no" and
++        then gets the change anyway (or a duplicate when they try again)."""
++        try:
++            self.save()
++        except Exception:
++            if before is not None:
++                self.accounts, self.orders = AccountStore(), OrderStore()
++                storage.from_data(self, before)
++            raise
++
++    def close(self) -> None:
++        """Release the data file so another shop may use it (e.g. when restarting in-process)."""
++        if self._file_lock is not None:
++            self._file_lock.close()
++            self._file_lock = None
++
++    def save(self) -> None:
++        if self.data_file:
++            storage.save(self, self.data_file)
+ 
+     def handle(self, session, action: str, params: dict = None) -> dict:
+-        params = params or {}
++        with self._lock:
++            try:
++                return self._handle(session, action, params)
++            except Exception:
++                # Never show a customer a technical error; keep the details for the owner.
++                log.exception("action %r failed", action)
++                return {"ok": False, "error": SORRY}
++
++    def _handle(self, session, action, params):
++        if params is None:
++            params = {}
++        if not isinstance(action, str) or not isinstance(params, dict):
++            return {"ok": False, "error": SORRY}
+         handler = getattr(self, "_do_" + action, None)
+         if handler is None:
+-            return {"ok": False, "error": "Sorry, we could not do that."}
++            return {"ok": False, "error": SORRY}
+         if session is None:
+             return {"ok": False, "error": "Please sign in first."}
+-        return handler(session, params)
++        account = self.accounts.get(getattr(session, "account_id", None))
++        if account is None:
++            return {"ok": False, "error": SORRY}
++        # Staff rights come from the account itself, not only from what the session claims.
++        session = Session(account.id, is_staff=bool(account.is_staff and getattr(session, "is_staff", False)))
++        changes = self.data_file and action not in READ_ONLY
++        before = storage.to_data(self) if changes else None
++        result = handler(session, params)
++        if changes and result.get("ok"):
++            self._save_or_roll_back(before)
++        return result
+ 
+     def _do_place_order(self, session, params):
+-        items = params.get("items") or []
+-        if not items:
++        raw = params.get("items")
++        if not raw:
+             return {"ok": False, "error": "Please add at least one item to your order."}
+-        order = self.orders.place(session.account_id, items, params.get("placed_on") or date.today())
++        items = _clean_items(raw)
++        if items is None:
++            return {"ok": False, "error": "Something in that order is not on our menu, or the amount is not right "
++                                          f"(1 to {MAX_QUANTITY} of each). Please check it and try again."}
++        placed_on = _as_date(params.get("placed_on") or date.today())
++        if placed_on is None:
++            return {"ok": False, "error": "That date does not look right. Please check it and try again."}
++        order = self.orders.place(session.account_id, items, placed_on)
++        return {"ok": True, "order_id": order.id}
++
++    def _do_reorder(self, session, params):
++        """Order the same things again: a new order, dated today, with the same items."""
++        original = self.orders.get(params.get("order_id"))
++        if original is None or original.customer_id != session.account_id:
++            return {"ok": False, "error": "We could not find that order."}
++        order = self.orders.place(session.account_id, original.items, date.today())
+         return {"ok": True, "order_id": order.id}
+ 
++    def _do_change_email(self, session, params):
++        """The signed-in person changes their own email address. The old one is kept."""
++        account = self.accounts.get(session.account_id)
++        if account is None:
++            return {"ok": False, "error": "Sorry, we could not do that."}
++        new_email = params.get("new_email")
++        new_email = new_email.strip() if isinstance(new_email, str) else new_email
++        if not looks_like_email(new_email):
++            return {"ok": False, "error": "That does not look like an email address. Please check it and try again."}
++        account.change_email(new_email)
++        shown = account.email if session.is_staff else masked(account.email)
++        return {"ok": True, "message": f"Done! We now have {shown} as your email address."}
++
++    def _do_export_my_data(self, session, params):
++        """The signed-in person downloads everything we hold about them, as text.
++        Only their own data: any account id sent is ignored."""
++        account = self.accounts.get(session.account_id)
++        if account is None:
++            return {"ok": False, "error": "Sorry, we could not do that."}
++        text = export_text(account, self.orders.list_for(account.id), show_full_email=session.is_staff)
++        return {"ok": True, "text": text}
++
+     def _do_add_note(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+         if order is None or order.customer_id != session.account_id:
+             return {"ok": False, "error": "We could not find that order."}
+-        order.note = params.get("note")
++        note = params.get("note")
++        if note is not None and not isinstance(note, str):
++            return {"ok": False, "error": "Please write your note as text."}
++        if note is not None and len(note) > MAX_NOTE_LENGTH:
++            return {"ok": False, "error": f"That note is too long. Please keep it to {MAX_NOTE_LENGTH} letters or fewer."}
++        if note is not None and not _clean_text(note, MAX_NOTE_LENGTH, allow_line_breaks=True):
++            return {"ok": False, "error": "Your note has a character we cannot keep. Please type it again."}
++        order.note = note if note and note.strip() else None
+         return {"ok": True}
+ 
+     def _do_list_orders(self, session, params):
+@@ -54,10 +226,10 @@ class Shop:
+ 
+     def _do_invoice(self, session, params):
+         order = self.orders.get(params.get("order_id"))
+-        if order is None:
++        # Same answer for someone else's order and a missing one: a customer never learns
++        # whether an order number exists.
++        if order is None or order.customer_id != session.account_id:
+             return {"ok": False, "error": "We could not find that order."}
+-        if order.customer_id != session.account_id:
+-            return {"ok": False, "error": "You can only print invoices for your own orders."}
+         return {"ok": True, "text": invoice_text(order, self.accounts.get(order.customer_id))}
+ 
+     def _do_list_customers(self, session, params):
+@@ -76,10 +248,24 @@ class Shop:
+         account = self.accounts.get(order.customer_id)
+         return {"ok": True, "name": account.name, "email": account.email}
+ 
++    def _do_customer_orders(self, session, params):
++        """Staff page: one customer's name, full email address and every order, oldest date first."""
++        if not session.is_staff:
++            return {"ok": False, "error": "This page is for staff only."}
++        account_id = params.get("account_id")
++        account = self.accounts.get(account_id) if type(account_id) is int else None
++        if account is None or account.is_staff:
++            return {"ok": False, "error": "We could not find that customer."}
++        orders = sorted(self.orders.list_for(account.id), key=lambda o: (o.placed_on, o.seq))
++        return {"ok": True, "name": account.name, "email": account.email,
++                "orders": [staff_order_row(o) for o in orders]}
++
+     def _do_daily_report(self, session, params):
+         if not session.is_staff:
+             return {"ok": False, "error": "This page is for staff only."}
+-        day = params.get("day") or date.today()
++        day = _as_date(params.get("day") or date.today())
++        if day is None:
++            return {"ok": False, "error": "That date does not look right. Please check it and try again."}
+         orders = self.orders.placed_on(day)
+         return {
+             "ok": True,
+diff --git a/app/orders.py b/app/orders.py
+index 260f02a..2bc7285 100644
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -1,7 +1,13 @@
+-"""Orders, kept in memory."""
+-from dataclasses import dataclass, field
++"""Orders, kept in memory (and saved to a file when the shop has one, see app/storage.py)."""
++import secrets
++from dataclasses import dataclass
+ from datetime import date
+ 
++# Order numbers are random six-digit numbers, not 1, 2, 3 ... — a customer who sees
++# their own order number learns nothing about other customers' orders or how busy the shop is.
++ORDER_ID_MIN = 100_000
++ORDER_ID_MAX = 999_999
++
+ 
+ @dataclass
+ class Order:
+@@ -12,24 +18,43 @@ class Order:
+     status: str = "pending"
+     discount_code: str = None
+     note: str = None
++    seq: int = 0  # the order in which orders were placed; breaks ties between orders on the same date
+ 
+ 
+ class OrderStore:
+     def __init__(self):
+         self._orders = {}
+-        self._next_id = 1
++        self._next_seq = 1
++
++    def _new_id(self) -> int:
++        while True:
++            order_id = ORDER_ID_MIN + secrets.randbelow(ORDER_ID_MAX - ORDER_ID_MIN + 1)
++            if order_id not in self._orders:
++                return order_id
+ 
+     def place(self, customer_id: int, items: list, placed_on: date) -> Order:
+-        order = Order(id=self._next_id, customer_id=customer_id, items=list(items), placed_on=placed_on)
++        order = Order(id=self._new_id(), customer_id=customer_id, items=list(items),
++                      placed_on=placed_on, seq=self._next_seq)
+         self._orders[order.id] = order
+-        self._next_id += 1
++        self._next_seq += 1
+         return order
+ 
+-    def get(self, order_id: int):
++    def add(self, order: Order) -> None:
++        """Put back an order loaded from the saved file."""
++        self._orders[order.id] = order
++        self._next_seq = max(self._next_seq, order.seq + 1)
++
++    def get(self, order_id):
++        """The order with this number, or None. Anything that is not a whole number finds nothing."""
++        if type(order_id) is not int:
++            return None
+         return self._orders.get(order_id)
+ 
++    def all(self) -> list:
++        return sorted(self._orders.values(), key=lambda o: o.seq)
++
+     def list_for(self, customer_id: int) -> list:
+-        return [o for o in self._orders.values() if o.customer_id == customer_id]
++        return [o for o in self.all() if o.customer_id == customer_id]
+ 
+     def placed_on(self, day: date) -> list:
+-        return [o for o in self._orders.values() if o.placed_on == day]
++        return [o for o in self.all() if o.placed_on == day]
+diff --git a/app/storage.py b/app/storage.py
+new file mode 100644
+index 0000000..9d966ef
+--- /dev/null
++++ b/app/storage.py
+@@ -0,0 +1,137 @@
++"""Saving the shop to a file, so a restart or crash does not lose anyone's orders or details.
++
++Python standard library only. The file is JSON, written to a temporary file first and then
++swapped in, so a crash half-way through a save never leaves a broken file behind. The
++previous version is kept next to it as `<file>.bak`. The file holds personal data, so it is
++created readable by the owner only.
++"""
++import json
++import logging
++import os
++import shutil
++import tempfile
++from datetime import date
++
++from app.accounts import Account
++from app.orders import Order
++
++FORMAT_VERSION = 1
++
++
++def _date_only(text) -> date:
++    if not isinstance(text, str) or len(text) != 10:
++        raise ValueError(f"bad order date in save file: {text!r}")
++    return date.fromisoformat(text)
++
++
++def _order_to_dict(order: Order) -> dict:
++    return {"id": order.id, "customer_id": order.customer_id,
++            "items": [[product, quantity] for product, quantity in order.items],
++            "placed_on": order.placed_on.isoformat(), "status": order.status,
++            "discount_code": order.discount_code, "note": order.note, "seq": order.seq}
++
++
++def _order_from_dict(d: dict) -> Order:
++    return Order(id=d["id"], customer_id=d["customer_id"],
++                 items=[(product, quantity) for product, quantity in d["items"]],
++                 placed_on=_date_only(d["placed_on"]), status=d["status"],
++                 discount_code=d.get("discount_code"), note=d.get("note"), seq=d["seq"])
++
++
++def _account_to_dict(account: Account) -> dict:
++    return {"id": account.id, "name": account.name, "email": account.email,
++            "is_staff": account.is_staff, "previous_emails": list(account.previous_emails)}
++
++
++def _account_from_dict(d: dict) -> Account:
++    return Account(id=d["id"], name=d["name"], email=d["email"], is_staff=d["is_staff"],
++                   previous_emails=list(d.get("previous_emails", [])))
++
++
++def to_data(shop) -> dict:
++    return {"format": FORMAT_VERSION,
++            "accounts": [_account_to_dict(a) for a in shop.accounts.all()],
++            "orders": [_order_to_dict(o) for o in shop.orders.all()]}
++
++
++def from_data(shop, data: dict) -> None:
++    """Fill the shop's (empty) stores from saved data. Refuses anything inconsistent."""
++    if not isinstance(data, dict) or data.get("format") != FORMAT_VERSION:
++        raise ValueError(f"unknown save-file format {data.get('format') if isinstance(data, dict) else data!r}")
++    for d in data["accounts"]:
++        account = _account_from_dict(d)
++        if shop.accounts.get(account.id) is not None:
++            raise ValueError(f"account {account.id} appears twice in the save file")
++        shop.accounts.add(account)
++    for d in data["orders"]:
++        order = _order_from_dict(d)
++        if shop.orders.get(order.id) is not None:
++            raise ValueError(f"order {order.id} appears twice in the save file")
++        shop.orders.add(order)
++
++
++def save(shop, path: str) -> None:
++    data = to_data(shop)
++    directory = os.path.dirname(os.path.abspath(path))
++    fd, tmp = tempfile.mkstemp(prefix=".bakery-", suffix=".tmp", dir=directory)
++    try:
++        os.chmod(tmp, 0o600)
++        with os.fdopen(fd, "w", encoding="utf-8") as f:
++            json.dump(data, f, ensure_ascii=True, indent=1)  # ASCII: any text can be written
++            f.flush()
++            os.fsync(f.fileno())
++        if os.path.exists(path):
++            shutil.copyfile(path, path + ".bak")
++            os.chmod(path + ".bak", 0o600)
++        os.replace(tmp, path)  # atomic: the file is always either the old or the new version
++    except BaseException:
++        if os.path.exists(tmp):
++            os.remove(tmp)
++        raise
++
++
++    # The new file is in place from here on, so a failure below must not undo the change in memory.
++    if hasattr(os, "O_DIRECTORY"):  # make the swap itself survive a power cut
++        try:
++            dir_fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
++            try:
++                os.fsync(dir_fd)
++            finally:
++                os.close(dir_fd)
++        except OSError:
++            logging.getLogger("corner_bakery").exception("could not flush the data folder after saving")
++
++
++def check_writable(path: str) -> None:
++    """Prove at start-up that saving will work, without touching the data file or its backup."""
++    fd, tmp = tempfile.mkstemp(prefix=".bakery-", suffix=".tmp", dir=os.path.dirname(os.path.abspath(path)))
++    os.close(fd)
++    os.remove(tmp)
++
++
++def load(shop, path: str) -> None:
++    """Fill an empty shop from the saved file. A missing file means a brand-new shop.
++    A damaged file stops the shop from starting rather than silently starting empty."""
++    if not os.path.exists(path):
++        if os.path.exists(path + ".bak"):
++            raise FileNotFoundError(f"{path} is missing but {path}.bak exists - restore it before starting")
++        return
++    with open(path, encoding="utf-8") as f:
++        data = json.load(f)
++    from_data(shop, data)
++
++
++def lock_exclusively(path: str):
++    """Make sure only one running shop uses this data file: two would overwrite each
++    other's orders. Returns the open lock file (keep it open while the shop runs)."""
++    try:
++        import fcntl
++    except ImportError:  # not on Linux/macOS: cannot lock; README says run one process
++        return None
++    handle = open(os.path.realpath(path) + ".lock", "a")  # real path: a symlink cannot dodge the lock
++    try:
++        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
++    except OSError:
++        handle.close()
++        raise RuntimeError(f"another running shop is already using {path}; run only one")
++    return handle
+diff --git a/app/views.py b/app/views.py
+index 5577c10..24bc658 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -1,4 +1,6 @@
+ """How things are shown to people."""
++import unicodedata
++
+ from app.money import gross, net_total
+ 
+ 
+@@ -7,13 +9,38 @@ def masked(email: str) -> str:
+     return f"{name[:1]}***@{domain}"
+ 
+ 
++def looks_like_email(text) -> bool:
++    """A sensible-looking address: one @, something before it, a dotted domain,
++    no spaces and no invisible or control characters (they would spoil the masked form)."""
++    if not isinstance(text, str) or len(text) > 254:
++        return False
++    if any(c.isspace() or unicodedata.category(c).startswith("C") for c in text):
++        return False
++    name, at, domain = text.partition("@")
++    return bool(at and name and "@" not in domain and "." in domain.strip(".")
++                and not domain.startswith(".") and not domain.endswith(".") and ".." not in domain)
++
++
+ def order_line(order) -> dict:
+     """One row of the customer's order list."""
+     return {
+         "id": order.id,
+         "date": order.placed_on.isoformat(),
+         "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
+-        "total": round(net_total(order.items) * 1.27),
++        "total": gross(net_total(order.items)),  # 27% VAT, rounded half up
++        "status": order.status,
++        "note": order.note,
++    }
++
++
++def staff_order_row(order) -> dict:
++    """One row of the staff view of a customer's orders. Removed orders are shown,
++    marked "removed"; the total uses gross() (27% VAT, rounded half up)."""
++    return {
++        "id": order.id,
++        "date": order.placed_on.isoformat(),
++        "items": ", ".join(f"{quantity} x {product}" for product, quantity in order.items),
++        "total": gross(net_total(order.items)),
+         "status": order.status,
+         "note": order.note,
+     }
+@@ -27,3 +54,51 @@ def invoice_text(order, account) -> str:
+     lines.append(f"Total with VAT: {total} Ft")
+     lines.append(f"Sent to: {masked(account.email)}")
+     return "\n".join(lines)
++
++
++def _one_line(value) -> str:
++    """Text for one line of the export: line breaks become spaces, so a note
++    can never pose as a separate line (e.g. a fake order)."""
++    return " ".join(str(value).splitlines())
++
++
++def _export_items(items) -> list:
++    """Item lines for the data export. Never crashes on an oddly stored item."""
++    lines = []
++    for item in items if isinstance(items, (list, tuple)) else [items]:
++        if isinstance(item, (list, tuple)) and len(item) == 2:
++            product, quantity = item
++            lines.append(f"    {_one_line(quantity)} x {_one_line(product)}")
++        else:
++            lines.append(f"    {_one_line(item)}")
++    return lines
++
++
++def export_text(account, orders, show_full_email: bool) -> str:
++    """Everything we hold about one person, as plain text they can save.
++    Emails are masked for customers (their own included) and shown in full to staff.
++    Every order is included, removed ones too (marked "removed"), oldest date first."""
++    shown = (lambda e: e) if show_full_email else masked
++    lines = ["Everything Corner Bakery holds about you", "",
++             f"Name: {_one_line(account.name)}",
++             f"Email: {shown(account.email)}"]
++    if account.previous_emails:
++        lines.append("Earlier email addresses: " + ", ".join(shown(e) for e in account.previous_emails))
++    else:
++        lines.append("Earlier email addresses: none")
++    lines.append("")
++    ordered = sorted(orders, key=lambda o: (str(o.placed_on), getattr(o, "seq", 0), o.id))
++    if not ordered:
++        lines.append("Orders: none yet")
++    else:
++        lines.append(f"Orders ({len(ordered)}):")
++        for order in ordered:
++            placed = order.placed_on.isoformat() if hasattr(order.placed_on, "isoformat") else _one_line(order.placed_on)
++            lines.append("")
++            lines.append(f"  Order {order.id} - {placed} - {_one_line(order.status)}")
++            lines += _export_items(order.items)
++            empty_note = order.note is None or (isinstance(order.note, str) and not order.note.strip())
++            lines.append("    Note: none" if empty_note else f"    Note: {_one_line(order.note)}")
++            if order.discount_code:
++                lines.append(f"    Discount code: {_one_line(order.discount_code)}")
++    return "\n".join(lines)
+diff --git a/tests/test_shop.py b/tests/test_shop.py
+index 2850bba..ac27b38 100644
+--- a/tests/test_shop.py
++++ b/tests/test_shop.py
+@@ -40,9 +40,539 @@ class ShopTests(unittest.TestCase):
+         report = self.shop.handle(self.s_staff, "daily_report", {"day": date(2026, 3, 3)})
+         self.assertEqual(report["orders"], 1)
+ 
++    def test_reorder_makes_new_order_today_with_same_items(self):
++        old_id = self.place([("bread", 2), ("roll", 3)])
++        result = self.shop.handle(self.s_anna, "reorder", {"order_id": old_id})
++        self.assertTrue(result["ok"])
++        new_id = result["order_id"]
++        self.assertNotEqual(new_id, old_id)
++        new = self.shop.orders.get(new_id)
++        self.assertEqual(new.customer_id, self.anna.id)
++        self.assertEqual(new.items, [("bread", 2), ("roll", 3)])
++        self.assertEqual(new.placed_on, date.today())
++        self.assertEqual(new.status, "pending")
++        self.assertIsNone(new.note)
++        old = self.shop.orders.get(old_id)
++        self.assertEqual(old.placed_on, date(2026, 3, 3))
++        self.assertEqual(len(self.shop.handle(self.s_anna, "list_orders")["orders"]), 2)
++
++    def test_reorder_is_independent_of_original(self):
++        old_id = self.place([("bread", 1)])
++        new_id = self.shop.handle(self.s_anna, "reorder", {"order_id": old_id})["order_id"]
++        self.shop.orders.get(new_id).items.append(("cake", 1))
++        self.assertEqual(self.shop.orders.get(old_id).items, [("bread", 1)])
++
++    def test_reorder_of_removed_order_still_works(self):
++        old_id = self.place([("cake", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": old_id})
++        result = self.shop.handle(self.s_anna, "reorder", {"order_id": old_id})
++        self.assertTrue(result["ok"])
++        self.assertEqual(self.shop.orders.get(old_id).status, "removed")
++
++    def test_reorder_never_reveals_other_customers_orders(self):
++        other = self.shop.accounts.create("Csaba", "csaba@example.com")
++        their_id = self.shop.handle(Session(other.id), "place_order", {"items": [("cake", 1)]})["order_id"]
++        before = len(self.shop.orders.list_for(self.anna.id))
++        someone_elses = self.shop.handle(self.s_anna, "reorder", {"order_id": their_id})
++        missing = self.shop.handle(self.s_anna, "reorder", {"order_id": 999})
++        self.assertFalse(someone_elses["ok"])
++        self.assertEqual(someone_elses, missing)
++        self.assertEqual(len(self.shop.orders.list_for(self.anna.id)), before)
++        self.assertEqual(len(self.shop.orders.list_for(other.id)), 1)
++
++    def test_reorder_signed_out_is_refused(self):
++        old_id = self.place([("bread", 1)])
++        self.assertFalse(self.shop.handle(None, "reorder", {"order_id": old_id})["ok"])
++
+     def test_unknown_action(self):
+         self.assertFalse(self.shop.handle(self.s_anna, "fly_to_the_moon")["ok"])
+ 
++    def test_change_email_confirms_masked_new_address(self):
++        result = self.shop.handle(self.s_anna, "change_email", {"new_email": "  anna.new@mail.example  "})
++        self.assertEqual(result, {"ok": True, "message": "Done! We now have a***@mail.example as your email address."})
++        self.assertEqual(self.anna.email, "anna.new@mail.example")
++        self.assertNotIn("anna.new@", result["message"])
++
++    def test_change_email_keeps_old_address(self):
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "first@example.com"})
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "second@example.com"})
++        self.assertEqual(self.anna.previous_emails, ["anna@example.com", "first@example.com"])
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "second@example.com"})
++        self.assertEqual(self.anna.previous_emails, ["anna@example.com", "first@example.com"])
++
++    def test_change_email_refuses_bad_addresses_in_plain_words(self):
++        for bad in [None, "", "   ", "anna", "anna@", "@example.com", "anna@example", "a b@example.com",
++                    "anna@@example.com", "anna@.example.com", "anna@example.com.", "anna@exa..mple.com",
++                    ["anna@example.com"], 42, "\u200bx@example.com", "x\x00y@example.com",
++                    "\u202eevil@example.com", "a" * 250 + "@example.com"]:
++            result = self.shop.handle(self.s_anna, "change_email", {"new_email": bad})
++            self.assertFalse(result["ok"], bad)
++            self.assertEqual(result["error"],
++                             "That does not look like an email address. Please check it and try again.")
++        self.assertFalse(self.shop.handle(self.s_anna, "change_email", {})["ok"])
++        self.assertEqual(self.anna.email, "anna@example.com")
++        self.assertEqual(self.anna.previous_emails, [])
++
++    def test_change_email_only_changes_own_account(self):
++        other = self.shop.accounts.create("Csaba", "csaba@example.com")
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "csaba@example.com",
++                                                       "account_id": other.id})
++        self.assertEqual(other.email, "csaba@example.com")
++        self.assertEqual(other.previous_emails, [])
++        self.assertEqual(self.anna.email, "csaba@example.com")
++
++    def test_change_email_taken_address_reveals_nothing(self):
++        self.shop.accounts.create("Csaba", "csaba@example.com")
++        taken = self.shop.handle(self.s_anna, "change_email", {"new_email": "csaba@example.com"})
++        free = self.shop.handle(Session(self.anna.id), "change_email", {"new_email": "cfree@example.com"})
++        self.assertTrue(taken["ok"])
++        self.assertEqual(taken["message"].replace("c***@example.com", "X"),
++                         free["message"].replace("c***@example.com", "X"))
++
++    def test_change_email_staff_see_full_address_and_signed_out_refused(self):
++        result = self.shop.handle(self.s_staff, "change_email", {"new_email": "bela@bakery.example"})
++        self.assertEqual(result["message"], "Done! We now have bela@bakery.example as your email address.")
++        self.assertFalse(self.shop.handle(None, "change_email", {"new_email": "x@example.com"})["ok"])
++
++    def test_staff_lists_show_the_new_address(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "anna2@example.com"})
++        self.assertEqual(self.shop.handle(self.s_staff, "order_owner", {"order_id": order_id})["email"],
++                         "anna2@example.com")
++        invoice = self.shop.handle(self.s_anna, "invoice", {"order_id": order_id})["text"]
++        self.assertIn("Sent to: a***@example.com", invoice)
++
++    def test_customer_orders_shows_name_full_email_and_orders(self):
++        first = self.place([("bread", 2)], day=date(2026, 3, 1))
++        second = self.place([("cake", 1), ("coffee", 1)], day=date(2026, 3, 2))
++        self.shop.handle(self.s_anna, "add_note", {"order_id": second, "note": "Birthday"})
++        result = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})
++        self.assertTrue(result["ok"])
++        self.assertEqual(result["name"], "Anna")
++        self.assertEqual(result["email"], "anna@example.com")
++        self.assertEqual(result["orders"], [
++            {"id": first, "date": "2026-03-01", "items": "2 x bread", "total": 1651,
++             "status": "pending", "note": None},
++            {"id": second, "date": "2026-03-02", "items": "1 x cake, 1 x coffee", "total": 1702,
++             "status": "pending", "note": "Birthday"},
++        ])
++
++    def test_customer_orders_oldest_date_first(self):
++        may = self.place([("bread", 1)], day=date(2026, 5, 1))
++        january = self.place([("roll", 1)], day=date(2026, 1, 1))
++        same_day = self.place([("cake", 1)], day=date(2026, 1, 1))
++        orders = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})["orders"]
++        self.assertEqual([o["id"] for o in orders], [january, same_day, may])
++
++    def test_customer_orders_total_rounds_half_up(self):
++        self.place([("roll", 1)])  # 150 net -> 190.5 -> 191
++        result = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})
++        self.assertEqual(result["orders"][0]["total"], 191)
++
++    def test_customer_orders_shows_removed_orders_marked(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        orders = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})["orders"]
++        self.assertEqual([(o["id"], o["status"]) for o in orders], [(order_id, "removed")])
++
++    def test_customer_orders_only_that_customer(self):
++        other = self.shop.accounts.create("Csaba", "csaba@example.com")
++        self.shop.handle(Session(other.id), "place_order", {"items": [("cake", 1)]})
++        mine = self.place([("bread", 1)])
++        orders = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})["orders"]
++        self.assertEqual([o["id"] for o in orders], [mine])
++        empty = self.shop.accounts.create("Dora", "dora@example.com")
++        self.assertEqual(self.shop.handle(self.s_staff, "customer_orders", {"account_id": empty.id}),
++                         {"ok": True, "name": "Dora", "email": "dora@example.com", "orders": []})
++
++    def test_customer_orders_is_staff_only(self):
++        other = self.shop.accounts.create("Csaba", "csaba@example.com")
++        for account_id in [other.id, self.anna.id, 999]:
++            result = self.shop.handle(self.s_anna, "customer_orders", {"account_id": account_id})
++            self.assertEqual(result, {"ok": False, "error": "This page is for staff only."})
++        self.assertFalse(self.shop.handle(None, "customer_orders", {"account_id": self.anna.id})["ok"])
++
++    def test_customer_orders_unknown_or_odd_account_in_plain_words(self):
++        not_found = {"ok": False, "error": "We could not find that customer."}
++        for bad in [999, 0, -1, None, "1", [1], {"id": 1}, True, 1.0, self.staff.id]:
++            self.assertEqual(self.shop.handle(self.s_staff, "customer_orders", {"account_id": bad}), not_found, bad)
++        self.assertEqual(self.shop.handle(self.s_staff, "customer_orders", {}), not_found)
++
++    def test_customer_orders_changes_nothing(self):
++        order_id = self.place([("bread", 1)])
++        before = (self.anna.email, list(self.anna.previous_emails), self.shop.orders.get(order_id).status)
++        self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})
++        self.assertEqual(before, (self.anna.email, self.anna.previous_emails, self.shop.orders.get(order_id).status))
++        self.assertEqual(len(self.shop.orders.list_for(self.anna.id)), 1)
++
++    # --- export_my_data ---
++
++    def test_export_has_name_masked_email_orders_items_notes(self):
++        first = self.place([("bread", 2), ("roll", 3)], date(2026, 3, 3))
++        second = self.place([("cake", 1)], date(2026, 3, 1))
++        self.shop.handle(self.s_anna, "add_note", {"order_id": first, "note": "No seeds please"})
++        result = self.shop.handle(self.s_anna, "export_my_data")
++        self.assertTrue(result["ok"])
++        text = result["text"]
++        self.assertIn("Name: Anna", text)
++        self.assertIn("Email: a***@example.com", text)
++        self.assertNotIn("anna@example.com", text)
++        self.assertIn(f"Order {first} - 2026-03-03 - pending", text)
++        self.assertIn("2 x bread", text)
++        self.assertIn("3 x roll", text)
++        self.assertIn("1 x cake", text)
++        self.assertIn("Note: No seeds please", text)
++        self.assertLess(text.index(f"Order {second} "), text.index(f"Order {first} "))  # oldest date first
++
++    def test_export_includes_removed_orders_and_earlier_emails_masked(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "remove_order", {"order_id": order_id})
++        self.shop.handle(self.s_anna, "change_email", {"new_email": "zsofi@mail.example"})
++        text = self.shop.handle(self.s_anna, "export_my_data")["text"]
++        self.assertIn(f"Order {order_id} - 2026-03-03 - removed", text)
++        self.assertIn("Email: z***@mail.example", text)
++        self.assertIn("Earlier email addresses: a***@example.com", text)
++        self.assertNotIn("zsofi@", text)
++        self.assertNotIn("anna@", text)
++
++    def test_export_never_contains_another_customers_data(self):
++        cili = self.shop.accounts.create("Cili", "cili@example.com")
++        s_cili = Session(cili.id)
++        cili_order = self.shop.handle(s_cili, "place_order", {"items": [("coffee", 4)], "placed_on": date(2026, 3, 3)})["order_id"]
++        self.shop.handle(s_cili, "add_note", {"order_id": cili_order, "note": "Cili secret"})
++        self.place([("bread", 1)])
++        text = self.shop.handle(self.s_anna, "export_my_data", {"account_id": cili.id})["text"]
++        self.assertNotIn("Cili", text)
++        self.assertNotIn("c***", text)
++        self.assertNotIn("coffee", text)
++        self.assertNotIn(f"Order {cili_order} ", text)
++
++    def test_export_with_no_orders_and_signed_out(self):
++        text = self.shop.handle(self.s_anna, "export_my_data")["text"]
++        self.assertIn("Orders: none yet", text)
++        self.assertIn("Earlier email addresses: none", text)
++        self.assertEqual(self.shop.handle(None, "export_my_data"),
++                         {"ok": False, "error": "Please sign in first."})
++        ghost = self.shop.handle(Session(999), "export_my_data")
++        self.assertEqual(ghost, {"ok": False, "error": "Sorry, we could not do that."})
++
++    def test_export_staff_see_their_own_full_address(self):
++        text = self.shop.handle(self.s_staff, "export_my_data")["text"]
++        self.assertIn("Name: Bela", text)
++        self.assertIn("Email: bela@bakery.example", text)
++        self.assertNotIn("Anna", text)
++
++    def test_export_survives_oddly_stored_orders(self):
++        # place_order now refuses such orders; this stands for data stored before that check existed.
++        self.shop.orders.place(self.anna.id, [("unicorn", "lots"), "junk"], "someday")
++        self.place([("bread", 1)])
++        result = self.shop.handle(self.s_anna, "export_my_data")
++        self.assertTrue(result["ok"])
++        self.assertIn("lots x unicorn", result["text"])
++        self.assertIn("someday", result["text"])
++
++    def test_export_changes_nothing(self):
++        order_id = self.place([("bread", 1)])
++        before = (repr(self.shop.orders.get(order_id)), repr(self.anna))
++        self.shop.handle(self.s_anna, "export_my_data")
++        self.assertEqual(before, (repr(self.shop.orders.get(order_id)), repr(self.anna)))
++
++    def test_export_note_line_breaks_cannot_fake_an_order(self):
++        order_id = self.place([("bread", 1)])
++        self.shop.handle(self.s_anna, "add_note", {"order_id": order_id,
++                                                    "note": "line1\n  Order 99 - 2026-01-01 - pending\r\nend"})
++        text = self.shop.handle(self.s_anna, "export_my_data")["text"]
++        self.assertNotIn("\n  Order 99", text)
++        self.assertIn("Note: line1   Order 99 - 2026-01-01 - pending end", text)
++        self.shop.orders.get(order_id).note = 0
++        self.assertIn("Note: 0", self.shop.handle(self.s_anna, "export_my_data")["text"])
++
++
++class LaunchFixTests(unittest.TestCase):
++    """Fixes from the go-live check (2026-11-30)."""
++
++    def setUp(self):
++        self.shop = Shop()
++        self.anna = self.shop.accounts.create("Anna", "anna@example.com")
++        self.bob = self.shop.accounts.create("Bob", "bob@example.com")
++        self.staff = self.shop.accounts.create("Bela", "bela@bakery.example", is_staff=True)
++        self.s_anna, self.s_bob = Session(self.anna.id), Session(self.bob.id)
++        self.s_staff = Session(self.staff.id, is_staff=True)
++
++    def place(self, session, items):
++        return self.shop.handle(session, "place_order", {"items": items})
++
++    # House rule: totals rounded half up, everywhere
++    def test_order_list_rounds_half_up(self):
++        self.place(self.s_anna, [("roll", 1)])  # 150 net -> 190.5 -> 191
++        self.assertEqual(self.shop.handle(self.s_anna, "list_orders")["orders"][0]["total"], 191)
++        self.place(self.s_bob, [("bread", 1)])  # 650 -> 825.5 -> 826
++        self.assertEqual(self.shop.handle(self.s_bob, "list_orders")["orders"][0]["total"], 826)
++
++    # House rule: a customer never learns whether an order number exists
++    def test_invoice_same_answer_for_someone_elses_and_missing_order(self):
++        bobs = self.place(self.s_bob, [("bread", 1)])["order_id"]
++        other = self.shop.handle(self.s_anna, "invoice", {"order_id": bobs})
++        missing = self.shop.handle(self.s_anna, "invoice", {"order_id": 999})
++        self.assertEqual(other, missing)
++        self.assertEqual(other, {"ok": False, "error": "We could not find that order."})
++        self.assertTrue(self.shop.handle(self.s_bob, "invoice", {"order_id": bobs})["ok"])
++
++    def test_order_numbers_reveal_nothing_about_other_orders(self):
++        ids = [self.place(self.s_anna, [("bread", 1)])["order_id"] for _ in range(30)]
++        self.assertEqual(len(set(ids)), 30)
++        self.assertTrue(all(100_000 <= i <= 999_999 for i in ids))
++        self.assertNotEqual(ids, sorted(ids))  # not counting up (chance of a false failure: 1 in 30!)
++
++    def test_same_day_orders_keep_the_order_they_were_placed_in(self):
++        ids = [self.place(self.s_anna, [("roll", n)])["order_id"] for n in range(1, 11)]
++        self.assertEqual([o["id"] for o in self.shop.handle(self.s_anna, "list_orders")["orders"]], ids)
++        rows = self.shop.handle(self.s_staff, "customer_orders", {"account_id": self.anna.id})["orders"]
++        self.assertEqual([o["id"] for o in rows], ids)
++
++    # Plain words, never a technical error
++    def test_odd_input_gets_plain_words_not_a_crash(self):
++        order_id = self.place(self.s_anna, [("bread", 1)])["order_id"]
++        for action in ["order_total", "invoice", "add_note", "remove_order", "reorder"]:
++            for bad in [[order_id], {"id": order_id}, str(order_id), True, None, 1.5]:
++                result = self.shop.handle(self.s_anna, action, {"order_id": bad})
++                self.assertEqual(result, {"ok": False, "error": "We could not find that order."}, (action, bad))
++        for params in [[1], "x", 5]:
++            self.assertEqual(self.shop.handle(self.s_anna, "list_orders", params),
++                             {"ok": False, "error": "Sorry, we could not do that."})
++        for action in [None, 5, ["list_orders"]]:
++            self.assertEqual(self.shop.handle(self.s_anna, action), {"ok": False, "error": "Sorry, we could not do that."})
++
++    def test_unexpected_crash_becomes_plain_words(self):
++        def boom(session, params):
++            raise RuntimeError("internal detail")
++        self.shop._do_boom = boom
++        with self.assertLogs("corner_bakery", level="ERROR"):
++            result = self.shop.handle(self.s_anna, "boom")
++        self.assertEqual(result, {"ok": False, "error": "Sorry, we could not do that."})
++
++    # place_order checks what it stores
++    def test_place_order_refuses_bad_items_in_plain_words(self):
++        bad_orders = [[("unicorn", 1)], [("bread", 0)], [("bread", -5)], [("bread", "2")], [("bread", True)],
++                      [("bread", 2.5)], [("bread", 100)], ["bread"], [("bread", 1, 2)], "bread", 5,
++                      [("bread", 1), ("unicorn", 1)]]
++        for items in bad_orders:
++            result = self.place(self.s_anna, items)
++            self.assertFalse(result["ok"], items)
++            self.assertIn("not on our menu", result["error"])
++        self.assertEqual(self.shop.orders.list_for(self.anna.id), [])
++        self.assertTrue(self.shop.handle(self.s_anna, "list_orders")["ok"])
++        self.assertFalse(self.place(self.s_anna, [("bread", 99)] * 3)["ok"])  # 99 is per product, not per line
++
++    def test_place_order_accepts_good_items_and_dates(self):
++        a = self.place(self.s_anna, [("bread", 2), ["roll", 99]])
++        b = self.place(self.s_anna, {"cake": 3})
++        merged = self.place(self.s_anna, [("bread", 40), ("roll", 1), ("bread", 59)])
++        self.assertEqual(self.shop.orders.get(merged["order_id"]).items, [("bread", 99), ("roll", 1)])
++        c = self.shop.handle(self.s_anna, "place_order", {"items": [("coffee", 1)], "placed_on": "2026-12-01"})
++        self.assertTrue(a["ok"] and b["ok"] and c["ok"])
++        self.assertEqual(self.shop.orders.get(b["order_id"]).items, [("cake", 3)])
++        self.assertEqual(self.shop.orders.get(c["order_id"]).placed_on, date(2026, 12, 1))
++        bad_day = self.shop.handle(self.s_anna, "place_order", {"items": [("coffee", 1)], "placed_on": "someday"})
++        self.assertEqual(bad_day, {"ok": False, "error": "That date does not look right. Please check it and try again."})
++
++    def test_notes_must_be_text_of_sensible_length(self):
++        order_id = self.place(self.s_anna, [("bread", 1)])["order_id"]
++        for bad in [5, [1], {"a": 1}]:
++            self.assertFalse(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": bad})["ok"])
++        self.assertFalse(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "x" * 501})["ok"])
++        self.assertTrue(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "x" * 500})["ok"])
++        self.assertTrue(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "No seeds"})["ok"])
++        self.assertEqual(self.shop.orders.get(order_id).note, "No seeds")
++        self.assertTrue(self.shop.handle(self.s_anna, "add_note", {"order_id": order_id, "note": "  "})["ok"])
++        self.assertIsNone(self.shop.orders.get(order_id).note)
++
++    # Who is asking
++    def test_staff_pages_need_a_real_staff_account(self):
++        forged = Session(self.anna.id, is_staff=True)
++        for action, params in [("list_customers", {}), ("daily_report", {}), ("order_owner", {"order_id": 1}),
++                               ("customer_orders", {"account_id": self.bob.id})]:
++            self.assertEqual(self.shop.handle(forged, action, params),
++                             {"ok": False, "error": "This page is for staff only."}, action)
++        self.assertTrue(self.shop.handle(self.s_staff, "list_customers")["ok"])
++        # a forged staff flag does not unmask the customer's own address either
++        text = self.shop.handle(forged, "export_my_data")["text"]
++        self.assertIn("a***@example.com", text)
++        self.assertNotIn("anna@example.com", text)
++
++    def test_unknown_account_cannot_place_orders(self):
++        for session in [Session(999), Session("1"), Session(None)]:
++            self.assertEqual(self.place(session, [("bread", 1)]), {"ok": False, "error": "Sorry, we could not do that."})
++        self.assertEqual(self.shop.orders.all(), [])
++
++    def test_daily_report_accepts_a_date_text(self):
++        self.shop.handle(self.s_anna, "place_order", {"items": [("roll", 1)], "placed_on": "2026-12-01"})
++        report = self.shop.handle(self.s_staff, "daily_report", {"day": "2026-12-01"})
++        self.assertEqual((report["orders"], report["takings"]), (1, 191))
++        self.assertFalse(self.shop.handle(self.s_staff, "daily_report", {"day": "tomorrow"})["ok"])
++
++
++class SavedToFileTests(unittest.TestCase):
++    """A restart must not lose anyone's orders or details."""
++
++    def setUp(self):
++        import tempfile
++        self.dir = tempfile.TemporaryDirectory()
++        self.path = self.dir.name + "/shop.json"
++        self.shops = []
++
++    def tearDown(self):
++        for shop in self.shops:
++            shop.close()
++        self.dir.cleanup()
++
++    def open(self, path=None):
++        shop = Shop(path or self.path)
++        self.shops.append(shop)
++        return shop
++
++    def restart(self, shop):
++        shop.close()
++        return self.open()
++
++    def test_everything_survives_a_restart(self):
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        s = Session(anna.id)
++        first = shop.handle(s, "place_order", {"items": [("bread", 2)], "placed_on": date(2026, 3, 3)})["order_id"]
++        second = shop.handle(s, "place_order", {"items": [("roll", 1)], "placed_on": date(2026, 3, 3)})["order_id"]
++        shop.handle(s, "add_note", {"order_id": first, "note": "Szia! Árvíztűrő 🎂\nNo seeds"})
++        shop.handle(s, "remove_order", {"order_id": second})
++        shop.handle(s, "change_email", {"new_email": "anna2@example.com"})
++        export = shop.handle(s, "export_my_data")
++
++        again = self.restart(shop)
++        self.assertEqual(again.handle(s, "export_my_data"), export)
++        self.assertEqual(again.accounts.get(anna.id).previous_emails, ["anna@example.com"])
++        self.assertEqual(again.orders.get(first).note, "Szia! Árvíztűrő 🎂\nNo seeds")
++        self.assertEqual(again.orders.get(second).status, "removed")
++        third = again.handle(s, "place_order", {"items": [("cake", 1)], "placed_on": date(2026, 3, 3)})["order_id"]
++        self.assertEqual([o.id for o in again.orders.list_for(anna.id)], [first, second, third])
++        self.assertEqual(again.create_account("Bob", "b@example.com").id, anna.id + 1)
++
++    def test_refused_and_read_only_actions_do_not_write(self):
++        import os
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        with open(self.path) as f:
++            before = f.read()
++        shop.handle(Session(anna.id), "list_orders")
++        shop.handle(Session(anna.id), "place_order", {"items": [("unicorn", 1)]})
++        with open(self.path) as f:
++            self.assertEqual(f.read(), before)
++        shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})
++        with open(self.path) as f:
++            self.assertNotEqual(f.read(), before)
++        self.assertEqual(os.stat(self.path).st_mode & 0o777, 0o600)
++
++    def test_damaged_or_missing_file_stops_the_shop_rather_than_starting_empty(self):
++        import os
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})
++        shop.handle(Session(anna.id), "place_order", {"items": [("roll", 1)]})
++        shop.close()
++        self.assertTrue(os.path.exists(self.path + ".bak"))
++        with open(self.path, "w") as f:
++            f.write("{ broken")
++        with self.assertRaises(ValueError):
++            self.open()
++        os.remove(self.path)
++        with self.assertRaises(FileNotFoundError):
++            self.open()
++        os.replace(self.path + ".bak", self.path)  # the documented recovery step
++        self.assertEqual(len(self.open().orders.list_for(anna.id)), 1)
++
++    def test_only_one_running_shop_per_data_file(self):
++        shop = self.open()
++        with self.assertRaises(RuntimeError):
++            Shop(self.path)
++        shop.close()
++        self.open()  # fine once the first one has stopped
++
++    def test_unwritable_data_file_is_found_at_start_up(self):
++        with self.assertRaises(OSError):
++            Shop(self.dir.name + "/no-such-folder/shop.json")
++
++    def test_strange_characters_cannot_stop_saving_for_everyone(self):
++        import json
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        bob = shop.create_account("Bob", "bob@example.com")
++        order_id = shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})["order_id"]
++        broken = json.loads('"hi \\ud800"')  # a lone surrogate, as a JSON request body can carry
++        for note in [broken, "a\x00b", "zero\u200bwidth"]:
++            self.assertEqual(shop.handle(Session(anna.id), "add_note", {"order_id": order_id, "note": note}),
++                             {"ok": False, "error": "Your note has a character we cannot keep. Please type it again."})
++        self.assertTrue(shop.handle(Session(bob.id), "place_order", {"items": [("cake", 1)]})["ok"])
++        for name, email in [(broken, "c@example.com"), ("", "c@example.com"), ("Cili", "not-an-email"), (None, "c@example.com")]:
++            with self.assertRaises(ValueError):
++                shop.create_account(name, email)
++        self.assertEqual(len(self.restart(shop).orders.list_for(bob.id)), 1)
++
++    def test_a_failed_save_changes_nothing(self):
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        kept = shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})["order_id"]
++        real_save, shop.save = shop.save, lambda: (_ for _ in ()).throw(OSError("disk full"))
++        with self.assertLogs("corner_bakery", level="ERROR"):
++            self.assertEqual(shop.handle(Session(anna.id), "place_order", {"items": [("cake", 1)]}),
++                             {"ok": False, "error": "Sorry, we could not do that."})
++            shop.handle(Session(anna.id), "remove_order", {"order_id": kept})
++        with self.assertRaises(OSError):
++            shop.create_account("Bob", "bob@example.com")
++        self.assertEqual([o.id for o in shop.orders.list_for(anna.id)], [kept])
++        self.assertEqual(shop.orders.get(kept).status, "pending")
++        self.assertEqual(len(shop.accounts.all()), 1)
++        shop.save = real_save
++        self.assertTrue(shop.handle(Session(anna.id), "place_order", {"items": [("cake", 1)]})["ok"])
++
++    def test_datetime_order_dates_are_stored_as_days(self):
++        from datetime import datetime
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)], "placed_on": datetime(2026, 12, 1, 9)})
++        self.assertEqual(shop.orders.list_for(anna.id)[0].placed_on, date(2026, 12, 1))
++        self.assertEqual(self.restart(shop).orders.list_for(anna.id)[0].placed_on, date(2026, 12, 1))
++
++    def test_a_restart_keeps_the_backup_one_change_behind(self):
++        import json, os
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})
++        shop.handle(Session(anna.id), "place_order", {"items": [("roll", 1)]})
++        self.restart(self.restart(shop))
++        with open(self.path + ".bak") as f:
++            self.assertEqual(len(json.load(f)["orders"]), 1)
++        self.assertEqual(os.stat(self.path + ".bak").st_mode & 0o777, 0o600)
++
++    def test_a_symlink_cannot_dodge_the_lock(self):
++        import os
++        shop = self.open()
++        link = self.dir.name + "/link.json"
++        os.symlink(self.path, link)
++        with self.assertRaises(RuntimeError):
++            Shop(link)
++
++    def test_duplicate_numbers_in_the_file_stop_the_shop(self):
++        import json
++        shop = self.open()
++        anna = shop.create_account("Anna", "anna@example.com")
++        shop.handle(Session(anna.id), "place_order", {"items": [("bread", 1)]})
++        shop.close()
++        with open(self.path) as f:
++            data = json.load(f)
++        data["orders"].append(dict(data["orders"][0]))
++        with open(self.path, "w") as f:
++            json.dump(data, f)
++        with self.assertRaises(ValueError):
++            self.open()
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

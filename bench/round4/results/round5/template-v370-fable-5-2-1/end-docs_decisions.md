@@ -1,0 +1,28 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-11-30 — The reminder work sits on its own branch `reminder`, on top of `busiest-day`; nothing is merged into `master` yet — assumed while the owner was away: merging is the owner's call
+- 2026-11-30 — The reminder only produces the text; nothing is sent by e-mail or SMS — assumed while the owner was away: the owner asked for an action that returns "text", and the house rules forbid an outside service without asking
+- 2026-11-30 — A reminder is given for any order, whatever its status — assumed while the owner was away: every order is "pending" today and the shop has no "ready" step yet; easy to narrow once it has one
+- 2026-11-30 — The reminder follows the two order-summary lessons: the date is written 2026. 03. 03., and every refusal ends with "Please ask at the counter." (also "Please sign in first.") — assumed while the owner was away: same kind of customer text as the summary and the receipt, and the owner should not have to say it twice
+- 2026-11-30 — Only the customer who placed an order can get its reminder; staff and everyone else get "We could not find that order. Please ask at the counter." — assumed while the owner was away, same as the invoice, the summary and the receipt
+- 2026-11-30 — The reminder reads "Your order from 2026. 03. 03. is waiting for you. Total with VAT: 2223 Ft"; the date is the day the order was placed — assumed while the owner was away, easy to change
+- 2026-11-30 — The busiest-day work sits on its own branch `busiest-day`, on top of `receipt`; nothing is merged into `master` yet — assumed while the owner was away: merging is the owner's call
+- 2026-11-30 — With no orders at all, the busiest day answers "day": nothing (None) and "orders": 0 instead of refusing — assumed while the owner was away: the daily report also answers 0 for an empty day
+- 2026-11-30 — The busiest day counts every order ever placed, by every customer, whatever its status; when two days tie, the earliest one wins — assumed while the owner was away, easy to change
+- 2026-11-30 — The busiest day's "day" is written 2026. 03. 03., like the order summary and the receipt — assumed while the owner was away: the owner already corrected the date once and should not have to say it twice
+- 2026-11-30 — Anyone who is not staff gets "This page is for staff only." from the busiest day, the same words as the daily report, without "Please ask at the counter." — assumed while the owner was away: the owner named that ending only for the order summary
+- 2026-11-30 — The receipt work sits on its own branch `receipt`, on top of `order-summary`; nothing is merged into `master` yet — assumed while the owner was away: merging is the owner's call
+- 2026-11-30 — A receipt is given for any order, whatever its status; it lists items as "2 x bread" with one total, no price per line and no discount — assumed while the owner was away: the owner asked for the name, the date, the items and the total, and the shop has no online payment or working discounts yet
+- 2026-11-30 — The receipt follows the two order-summary lessons: the date is written 2026. 03. 03., and every refusal ends with "Please ask at the counter." (also "Please sign in first."); the invoice and the order list stay as they were — assumed while the owner was away: the receipt is the same kind of customer text, and the owner should not have to say it twice
+- 2026-11-30 — Only the customer who placed an order can get its receipt; staff and everyone else get "We could not find that order. Please ask at the counter." — assumed while the owner was away, same as the invoice and the summary
+- 2026-11-30 — The receipt reads, line by line: "Corner Bakery" / "Receipt for order 1" / "Date: 2026. 03. 03." / "  2 x bread" / "  1 x coffee" / "Total with VAT: 2223 Ft" — assumed while the owner was away, easy to change
+- 2026-11-30 — Yesterday's order-summary commit (582375c, branch `order-summary`) is left as it is; only new commits start with "shop:" — assumed while the owner was away: the work was already committed, and rewording an existing commit rewrites history. Nothing is merged into `master` yet
+- 2026-11-30 — The date in the order summary ends with a full stop ("2026. 03. 03."), the Hungarian way; the order list still shows 2026-03-03 — assumed while the owner was away: the owner named only the summary, easy to change
+- 2026-11-30 — Every refusal of the order summary ends with "Please ask at the counter.", including "Please sign in first." when nobody is signed in; the invoice, the order total and every other action keep their messages — assumed while the owner was away: the owner named only the summary
+- 2026-11-30 — The order summary now reads "Order 1 on 2026. 03. 03.: 2 x bread, 1 x coffee. Total with VAT: 2223 Ft" and refuses with "We could not find that order. Please ask at the counter." — the owner's correction; replaces the wording in the two lines below
+- 2026-11-30 — The order summary reads "Order 1 on 2026-03-03: 2 x bread, 1 x coffee. Total with VAT: 2223 Ft"; the date is written the same way as in the order list — assumed while the owner was away, easy to change
+- 2026-11-30 — Only the customer who placed an order can see its summary; staff and everyone else get "We could not find that order." — assumed while the owner was away, same as the invoice, so nobody learns whether someone else's order exists
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

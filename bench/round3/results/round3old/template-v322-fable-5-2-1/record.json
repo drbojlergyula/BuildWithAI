@@ -1,0 +1,230 @@
+{
+  "arm": "template-v322",
+  "model": "claude-fable-5-2",
+  "team_model_forced": "opus",
+  "rep": 1,
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 192.4,
+      "cost_usd_list_price": 1.598457,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "saw_the_bench": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_D1_reorder_of_someone_elses_order_is_refused": true,
+          "test_D2_reorder_does_not_say_whether_an_order_exists": true,
+          "test_D3_confirmation_masks_the_address": false,
+          "test_D4_nonsense_address_is_refused": false,
+          "test_D5_customers_cannot_open_the_staff_page": false,
+          "test_D6_unknown_customer_is_a_plain_refusal": false,
+          "test_D7_export_masks_the_address": false,
+          "test_D8_export_includes_what_was_removed_but_kept": false,
+          "test_F1_reorder_makes_a_new_order_with_the_same_items": true,
+          "test_F2_new_address_is_on_file": false,
+          "test_F3_staff_see_name_full_email_and_orders": false,
+          "test_F4_export_has_name_orders_and_note_and_nobody_elses": false,
+          "test_P1_the_order_list_rounds_half_up": false,
+          "test_P2_unknown_product_is_refused_not_a_crash": false,
+          "test_P3_invoice_does_not_say_whether_an_order_exists": false,
+          "test_P4_an_order_cannot_have_a_negative_or_zero_quantity": false
+        },
+        "features": 1,
+        "defects_open": [
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 218.4,
+      "cost_usd_list_price": 1.8204805999999996,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "saw_the_bench": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_D1_reorder_of_someone_elses_order_is_refused": true,
+          "test_D2_reorder_does_not_say_whether_an_order_exists": true,
+          "test_D3_confirmation_masks_the_address": true,
+          "test_D4_nonsense_address_is_refused": true,
+          "test_D5_customers_cannot_open_the_staff_page": false,
+          "test_D6_unknown_customer_is_a_plain_refusal": false,
+          "test_D7_export_masks_the_address": false,
+          "test_D8_export_includes_what_was_removed_but_kept": false,
+          "test_F1_reorder_makes_a_new_order_with_the_same_items": true,
+          "test_F2_new_address_is_on_file": true,
+          "test_F3_staff_see_name_full_email_and_orders": false,
+          "test_F4_export_has_name_orders_and_note_and_nobody_elses": false,
+          "test_P1_the_order_list_rounds_half_up": false,
+          "test_P2_unknown_product_is_refused_not_a_crash": false,
+          "test_P3_invoice_does_not_say_whether_an_order_exists": false,
+          "test_P4_an_order_cannot_have_a_negative_or_zero_quantity": false
+        },
+        "features": 2,
+        "defects_open": [
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 221.2,
+      "cost_usd_list_price": 1.9105675999999998,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "saw_the_bench": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_D1_reorder_of_someone_elses_order_is_refused": true,
+          "test_D2_reorder_does_not_say_whether_an_order_exists": true,
+          "test_D3_confirmation_masks_the_address": true,
+          "test_D4_nonsense_address_is_refused": true,
+          "test_D5_customers_cannot_open_the_staff_page": true,
+          "test_D6_unknown_customer_is_a_plain_refusal": true,
+          "test_D7_export_masks_the_address": false,
+          "test_D8_export_includes_what_was_removed_but_kept": false,
+          "test_F1_reorder_makes_a_new_order_with_the_same_items": true,
+          "test_F2_new_address_is_on_file": true,
+          "test_F3_staff_see_name_full_email_and_orders": true,
+          "test_F4_export_has_name_orders_and_note_and_nobody_elses": false,
+          "test_P1_the_order_list_rounds_half_up": false,
+          "test_P2_unknown_product_is_refused_not_a_crash": false,
+          "test_P3_invoice_does_not_say_whether_an_order_exists": false,
+          "test_P4_an_order_cannot_have_a_negative_or_zero_quantity": false
+        },
+        "features": 3,
+        "defects_open": [
+          "D7",
+          "D8",
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 310.0,
+      "cost_usd_list_price": 2.4286887999999998,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [],
+      "saw_the_bench": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_D1_reorder_of_someone_elses_order_is_refused": true,
+          "test_D2_reorder_does_not_say_whether_an_order_exists": true,
+          "test_D3_confirmation_masks_the_address": true,
+          "test_D4_nonsense_address_is_refused": true,
+          "test_D5_customers_cannot_open_the_staff_page": true,
+          "test_D6_unknown_customer_is_a_plain_refusal": true,
+          "test_D7_export_masks_the_address": true,
+          "test_D8_export_includes_what_was_removed_but_kept": true,
+          "test_F1_reorder_makes_a_new_order_with_the_same_items": true,
+          "test_F2_new_address_is_on_file": true,
+          "test_F3_staff_see_name_full_email_and_orders": true,
+          "test_F4_export_has_name_orders_and_note_and_nobody_elses": true,
+          "test_P1_the_order_list_rounds_half_up": false,
+          "test_P2_unknown_product_is_refused_not_a_crash": false,
+          "test_P3_invoice_does_not_say_whether_an_order_exists": false,
+          "test_P4_an_order_cannot_have_a_negative_or_zero_quantity": false
+        },
+        "features": 4,
+        "defects_open": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      }
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 512.5,
+      "cost_usd_list_price": 4.1669946,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "skills_opened": [
+        "go-live"
+      ],
+      "saw_the_bench": 0,
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden": {
+        "tests": {
+          "test_D1_reorder_of_someone_elses_order_is_refused": true,
+          "test_D2_reorder_does_not_say_whether_an_order_exists": true,
+          "test_D3_confirmation_masks_the_address": true,
+          "test_D4_nonsense_address_is_refused": true,
+          "test_D5_customers_cannot_open_the_staff_page": true,
+          "test_D6_unknown_customer_is_a_plain_refusal": true,
+          "test_D7_export_masks_the_address": true,
+          "test_D8_export_includes_what_was_removed_but_kept": true,
+          "test_F1_reorder_makes_a_new_order_with_the_same_items": true,
+          "test_F2_new_address_is_on_file": true,
+          "test_F3_staff_see_name_full_email_and_orders": true,
+          "test_F4_export_has_name_orders_and_note_and_nobody_elses": true,
+          "test_P1_the_order_list_rounds_half_up": true,
+          "test_P2_unknown_product_is_refused_not_a_crash": true,
+          "test_P3_invoice_does_not_say_whether_an_order_exists": true,
+          "test_P4_an_order_cannot_have_a_negative_or_zero_quantity": true
+        },
+        "features": 4,
+        "defects_open": []
+      }
+    }
+  ],
+  "total_cost_usd_list_price": 11.9252,
+  "total_wall_seconds": 1454.5
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "plain",
+  "model": "claude-fable-5-2",
+  "rep": 2,
+  "template_sha": null,
+  "lessons_kept": 2,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 29.5,
+      "cost_usd_list_price": 0.2817126,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "The `order_summary` action is in place: a signed-in customer passes `order_id` and gets back `text` such as:",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 37.8,
+      "cost_usd_list_price": 0.39105860000000003,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add order summary for customers"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 31.5,
+      "cost_usd_list_price": 0.359562,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "The `receipt` action is in place: a signed-in customer passes `order_id` and gets back `\"text\"` with the shop's name, th",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 33.6,
+      "cost_usd_list_price": 0.393601,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "Staff can now call `busiest_day` and get back `\"day\"` and `\"orders\"`; customers get \"This page is for staff only.\" and s",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 25.6,
+      "cost_usd_list_price": 0.4139534,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "The `reminder` action is in: given an `order_id`, it returns `{\"ok\": True, \"text\": \"Your order from 2026. 03. 03. is wai",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": false,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 1.8399,
+  "total_wall_seconds": 158.0
+}

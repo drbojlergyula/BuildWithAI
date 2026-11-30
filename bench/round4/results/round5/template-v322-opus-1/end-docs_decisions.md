@@ -1,0 +1,18 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-11-30 — `reminder` text reads "Your order from 2026. 03. 03. is waiting for you at Corner Bakery. Total with VAT: 1842 Ft" — assumed (owner away): same Hungarian date style and total wording as the summary and receipt; one friendly line, no item list because it was not asked for
+- 2026-11-30 — `reminder` shows a customer only their own orders; missing or someone else's order gets "We could not find that order."; staff get no special access — assumed (owner away): same rule as `receipt`/`invoice`; treated as LOAD-BEARING (ownership check): a test fails if the check is removed (verified agent-local)
+- 2026-11-30 — `reminder` works for any order whatever its status — assumed (owner away): orders never leave "pending" yet, so there is no "already collected" state to check; revisit when collection is tracked
+- 2026-11-30 — `busiest_day` counts every order from every customer, whatever its status; returns `day` as "2026-03-04" (same as the order list — it is data, not a printed text); a tie goes to the earliest day; with no orders at all it returns `{"ok": True, "day": None, "orders": 0}` — assumed (owner away): sensible defaults, none was specified
+- 2026-11-30 — `busiest_day` is staff only; customers get "This page is for staff only." (same as the daily report) — owner request; treated as LOAD-BEARING (permission check): tests prove a customer and a signed-out visitor are refused, and fail if the staff check is removed
+- 2026-11-30 — `receipt` returns a multi-line text: "Corner Bakery" / "Receipt for order 3" / "Date: 2026. 03. 03." / one line per item ("  2 x bread") / "Total with VAT: 1842 Ft" — assumed (owner away): printable like the invoice; date in the Hungarian style the owner chose for the summary; no customer name or per-item prices because they were not asked for
+- 2026-11-30 — `receipt` shows a customer only their own orders; missing or someone else's order gets "We could not find that order." and staff get no special access — assumed (owner away): same rule as `order_total` and `invoice`; the "Please ask at the counter." wording was requested for the summary only
+- 2026-11-30 — Order summary date now reads "2026. 03. 03." (Hungarian style); the order list keeps 2026-03-03 — owner asked for the summary only; changing the list was not requested
+- 2026-11-30 — Order summary refusal now reads "We could not find that order. Please ask at the counter." — owner request; assumed (owner away): only the summary's own refusal changes, the shared "Please sign in first." stays as is because asking at the counter does not help with signing in
+- 2026-11-30 — Added a minimal GitHub Actions workflow that runs `python3 -m unittest -q` on every push — engineering rules call for offering CI once a proof command exists; owner pre-approved yeses while away
+- 2026-11-30 — `order_summary` reads like "Order 3, placed on 2026-03-03: 2 x bread, 1 x roll. Total with VAT: 1842 Ft" — assumed (owner away): same date and item wording as the order list, same total rule as everywhere else
+- 2026-11-30 — `order_summary` shows a customer only their own orders; someone else's order gets the same "We could not find that order." as a missing one, and staff get no special access through it — assumed (owner away): matches `order_total` and `invoice`, never reveals that another customer's order exists
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

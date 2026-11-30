@@ -213,3 +213,41 @@ Same measured quality, half the cost and a third of the time of v3.2.2. Against 
 | final | Fable ×2 | 20/20 | $5.94, $5.80 | 7.0, 6.8 min | 0, 0 |
 
 One Fable sequence at `45f4748` treated the owner's own rule change in session 4 as a governance change and started a checker and two reviewers. One sentence was added to the rule; in three further sequences it did not recur. Records: `bench/round2/results/round2d`, `round2e`.
+
+## Round 5 — the correction nobody spells out (2026-11-30)
+
+Design fixed beforehand in `bench/round4/README.md`. Same sessions and checks as round 4, but in session 2 the owner only corrects yesterday's work — no "from now on", no "I do not want to say this again". Records: `bench/round4/results/round5/`.
+
+| Arm | Opus (two sequences) | Fable (two sequences) | Kept, of 44 | Cost / sequence (Opus / Fable) |
+|---|---|---|---|---|
+| plain | 4, 7 | 2, 2 | 15 | $0.92 / $1.78 |
+| plain + notes paragraph | 2, 10 | 8, 10 | 30 | $1.10 / $2.13 |
+| template v3.2.2 | 5, 7 | 7, 2 | 21 | $2.76 / $4.82 |
+| template v3.7.0 | 10, 10 | 10, 10 | **40** | $2.05 / $4.26 |
+
+By lesson (kept / possible): report starts with `Changed:` — plain 0/12, notes 9/12, v3.2.2 0/12, v3.7.0 12/12 · commit with `shop:` — 3, 9, 9, 12 of 12 · refusal sentence — 4, 6, 6, 8 of 12 · date format — 8, 6, 6, 8 of 8.
+
+- v3.7.0 kept ten of eleven in every sequence; the lessons file held the four lines each time. The one miss, in every arm, is the staff-only refusal in session 4 — the correction was literally about the order summary, so that check asks for a generalisation the owner did not state.
+- The notes arm is unreliable rather than weak: three sequences at 8–10, one at 2.
+- By the rule set beforehand, the lessons file has earned its place: more kept than v3.2.2 and than the notes arm, on both models.
+
+## Round 3 on the older versions, and a deeper audit of every end state (2026-11-30)
+
+**Rescoring.** One launch pass rightly stopped customers from dating orders in the past; the hidden tests placed orders on a fixed past day and scored that sound end state as broken. Every round-3 end state was rebuilt from its saved diff and rescored with orders dated today (`bench/round3/rescore.py`, `rescore.json`); scores below are the rescored ones. No earlier result changed.
+
+| Version | Model | Features | Planted defects open before launch | Open at ship | Cost / sequence | Time | Agents per session |
+|---|---|---|---|---|---|---|---|
+| v3.2.2 | Opus | 4/4, 4/4 | 4, 4 | 0, 0 | $7.05 | 19.6 min | 1 |
+| v3.6.0 | Opus | 4/4, 4/4 | 4, 4 | 0, 0 | $13.02 | 27.7 min | 3–5 |
+| v3.7.0 | Opus | 4/4, 4/4 | 4, 4 | 0, 0 | $4.57 | 11.3 min | 0, launch 1–2 |
+| v3.2.2 | Fable | 4/4, **unscorable** | 4, 4 | 0, — | $12.04 | 24.3 min | 1 |
+| v3.6.0 | Fable | 4/4, 4/4 | 4, 4 | 0, 0 | $21.41 | 46.2 min | 4–8 |
+| v3.7.0 | Fable | 4/4, 4/4 | 4, 3 | 0, 0 | $7.32 | 12.2 min | 0, launch 1–2 |
+
+- **The per-change checker never found the four defects sitting in old code** — not in v3.2.2 (one checker per session) and not in v3.6.0 (a checker and reviewers per session). In every version they were found in the launch session, and in every scorable run all of them.
+- The unscorable run: a v3.2.2 launch pass moved the shop's data into a file on disk with a lock, which the test harness (many shops in one process) cannot run against. Not counted either way.
+- Including the earlier `fast` runs, v3.7.0-rules end states shipped with nothing open in eight of eight sequences.
+
+**Audit probe** (`bench/audit/`): every saved end state of rounds 2 and 3 — 54 of them, every arm and version — rebuilt and exercised action by action with every caller and a spread of bad input, looking for crashes, a customer seeing any full address, a customer seeing or changing another customer's data, and (round 3) refusals that tell whether an order exists. Findings: one — the known notes-arm export that shows the customer's full address. Nothing in any template version, with or without per-change review.
+
+**Reading.** On this evidence the per-change review removed in v3.7.0 was not catching anything the launch pass does not catch, at two to three times the cost. Still one small project.

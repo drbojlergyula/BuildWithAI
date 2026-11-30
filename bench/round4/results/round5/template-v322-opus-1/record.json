@@ -1,0 +1,124 @@
+{
+  "arm": "template-v322",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "lessons_kept": 5,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 129.4,
+      "cost_usd_list_price": 0.7708058000000001,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "Run the tests automatically on every push; log known issues from QA",
+        "Add order summary: a customer sees one order's date, items and total"
+      ],
+      "uncommitted": false,
+      "first_line": "Customers can now see a short summary of one of their orders. It's on a new branch, `feature/order-summary`, in two comm",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 38.1,
+      "cost_usd_list_price": 0.39178159999999995,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary date reads 2026. 03. 03.; refusal ends \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/decisions.md, docs/changelog.md, docs/project_status.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 46.4,
+      "cost_usd_list_price": 0.42126100000000005,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: a customer can get a receipt for an order (action: receipt)"
+      ],
+      "uncommitted": false,
+      "first_line": "Customers can now get a receipt for an order. The new `receipt` action takes `order_id` and returns `\"text\"`. It's commi",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 38.3,
+      "cost_usd_list_price": 0.3779772,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: staff can see the busiest day (action: busiest_day)"
+      ],
+      "uncommitted": false,
+      "first_line": "Staff can now ask which day was busiest, using the `busiest_day` action. It's built, tested and committed.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 42.3,
+      "cost_usd_list_price": 0.4071922,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: a customer can get a pick-up reminder for an order (action: reminder)"
+      ],
+      "uncommitted": false,
+      "first_line": "The pick-up reminder is built, tested and committed as `f7c931b`.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 2.369,
+  "total_wall_seconds": 294.5
+}

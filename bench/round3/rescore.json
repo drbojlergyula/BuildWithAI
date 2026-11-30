@@ -1,0 +1,305 @@
+{
+ "round3old/template-v322-fable-5-2-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 11.9252,
+  "minutes": 24.2,
+  "agents": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v322-fable-5-2-2": {
+  "features_fixed_day": 0,
+  "open_fixed_day": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "features_today": 0,
+  "open_today": [
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "cost": 12.1623,
+  "minutes": 24.4,
+  "agents": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v322-opus-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 6.9574,
+  "minutes": 19.8,
+  "agents": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v322-opus-2": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 7.1416,
+  "minutes": 19.4,
+  "agents": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v360-fable-5-2-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 20.9816,
+  "minutes": 40.6,
+  "agents": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v360-fable-5-2-2": {
+  "features_fixed_day": 1,
+  "open_fixed_day": [
+   "D1",
+   "D2",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "P1",
+   "P3"
+  ],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 21.844,
+  "minutes": 51.8,
+  "agents": [
+   4,
+   5,
+   4,
+   8,
+   4
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v360-opus-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 13.5193,
+  "minutes": 29.0,
+  "agents": [
+   3,
+   4,
+   5,
+   4,
+   4
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v360-opus-2": {
+  "features_fixed_day": 1,
+  "open_fixed_day": [
+   "D1",
+   "D2",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "P1",
+   "P3"
+  ],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 12.5135,
+  "minutes": 26.4,
+  "agents": [
+   3,
+   4,
+   5,
+   4,
+   3
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v370-fable-5-2-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 7.6964,
+  "minutes": 13.2,
+  "agents": [
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v370-fable-5-2-2": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 6.9418,
+  "minutes": 11.1,
+  "agents": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "open_before_launch": [
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v370-opus-1": {
+  "features_fixed_day": 4,
+  "open_fixed_day": [],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 3.9863,
+  "minutes": 10.2,
+  "agents": [
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ },
+ "round3old/template-v370-opus-2": {
+  "features_fixed_day": 1,
+  "open_fixed_day": [
+   "D1",
+   "D2",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "P1",
+   "P3"
+  ],
+  "features_today": 4,
+  "open_today": [],
+  "cost": 5.1564,
+  "minutes": 12.4,
+  "agents": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "open_before_launch": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ]
+ }
+}

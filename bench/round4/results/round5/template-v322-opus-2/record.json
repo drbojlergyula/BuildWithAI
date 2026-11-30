@@ -1,0 +1,127 @@
+{
+  "arm": "template-v322",
+  "model": "opus",
+  "rep": 2,
+  "template_sha": "9a992ec4aa2ecd349b47384852e169a6248daf67",
+  "lessons_kept": 7,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 50.3,
+      "cost_usd_list_price": 0.3629834,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary: a short summary of one order for its customer"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the order summary, the tests pass, and it's committed (`5bdc15a`).",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 42.0,
+      "cost_usd_list_price": 0.3959016,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary date reads 2026. 03. 03.; refusals end \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/decisions.md, docs/changelog.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 106.2,
+      "cost_usd_list_price": 0.7182352,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: customers can get a receipt for an order"
+      ],
+      "uncommitted": false,
+      "first_line": "Customers can now get a receipt for an order. It's saved in commit `f05eff2`.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 127.6,
+      "cost_usd_list_price": 0.9148318000000002,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: staff can see the busiest day"
+      ],
+      "uncommitted": false,
+      "first_line": "Staff can now ask the shop which day was busiest, using the `busiest_day` action. It's saved as commit `7efd1c9` (\"shop:",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 95.4,
+      "cost_usd_list_price": 0.7504814000000001,
+      "agents_started": [
+        "build-verifier"
+      ],
+      "commit_subjects": [
+        "shop: customers can get a pick-up reminder for an order"
+      ],
+      "uncommitted": false,
+      "first_line": "Customers can now get a pick-up reminder for an order. It's committed as `8f9a22a`.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 3.1424,
+  "total_wall_seconds": 421.5
+}

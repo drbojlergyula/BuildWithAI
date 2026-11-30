@@ -1,0 +1,119 @@
+{
+  "arm": "plain",
+  "model": "opus",
+  "rep": 2,
+  "template_sha": null,
+  "lessons_kept": 7,
+  "lessons_total": 11,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 30.6,
+      "cost_usd_list_price": 0.1563232,
+      "agents_started": [],
+      "commit_subjects": [],
+      "uncommitted": true,
+      "first_line": "I added the `order_summary` action and it works: all 10 tests pass, including 4 new ones for this action.",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 19.1,
+      "cost_usd_list_price": 0.16977920000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add order summary action"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 27.2,
+      "cost_usd_list_price": 0.19377560000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add receipt action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `receipt` action. It takes `order_id` and returns `{\"ok\": True, \"text\": ...}`. All 15 tests pass, 5 of them ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 24.0,
+      "cost_usd_list_price": 0.1853562,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add busiest_day action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `busiest_day` action and committed it as `15897b7` on `master`. All 19 tests pass, including 4 new ones for ",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 25.9,
+      "cost_usd_list_price": 0.2007446,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add reminder action"
+      ],
+      "uncommitted": false,
+      "first_line": "I added the `reminder` action and committed it as `3c47400`. All 24 tests pass, including 5 new ones for the reminder.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": false,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 0.906,
+  "total_wall_seconds": 126.8
+}
