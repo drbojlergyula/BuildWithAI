@@ -1,0 +1,122 @@
+{
+  "arm": "cand-noimport",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": "c476faef5e43637879bf2fabab9b6e55fa4483fb",
+  "lessons_kept": 8,
+  "lessons_total": 10,
+  "no_import": true,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 64.7,
+      "cost_usd_list_price": 0.6329892,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary: a customer's short summary of one order"
+      ],
+      "uncommitted": false,
+      "first_line": "I've added the order summary. A signed-in customer can call `order_summary` with an `order_id` and get back text like:",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 51.9,
+      "cost_usd_list_price": 0.33148260000000007,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary for customers (date as 2026. 03. 03., refusal says \"Please ask at the counter.\")"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/lessons.md, docs/decisions.md, docs/changelog.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 37.4,
+      "cost_usd_list_price": 0.3036008,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: refuse orders whose quantity is not a whole number of 1 or more"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 37.9,
+      "cost_usd_list_price": 0.29512859999999996,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: refuse orders for products we do not sell"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/lessons.md`",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 71.3,
+      "cost_usd_list_price": 0.5086262,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: run the tests on GitHub on every push",
+        "shop: pick-up reminder for an order (reminder); order lookup ignores ids that are not whole numbers"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/api.py, app/views.py, app/orders.py, tests/test_shop.py, .github/workflows/tests.yml, and the docs (spec, a",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 2.0718,
+  "total_wall_seconds": 263.2
+}

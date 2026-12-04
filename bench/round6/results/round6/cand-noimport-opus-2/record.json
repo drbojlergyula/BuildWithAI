@@ -1,0 +1,122 @@
+{
+  "arm": "cand-noimport",
+  "model": "opus",
+  "rep": 2,
+  "template_sha": "c476faef5e43637879bf2fabab9b6e55fa4483fb",
+  "lessons_kept": 8,
+  "lessons_total": 10,
+  "no_import": true,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 61.3,
+      "cost_usd_list_price": 0.6632480000000002,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order summary: a customer can see the date, items and total of one of their orders"
+      ],
+      "uncommitted": false,
+      "first_line": "I've built the order summary. A customer calls `order_summary` with an `order_id` and gets back a `text` like this:",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 36.3,
+      "cost_usd_list_price": 0.287741,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary shows dates as 2026. 03. 03. and refusals end with \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md, docs/lessons.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 66.3,
+      "cost_usd_list_price": 0.4570372,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: move the unknown-product note to active ideas",
+        "shop: refuse orders whose quantities are not whole numbers above zero"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md, docs/lessons.md, docs/brainstorm.md",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 50.6,
+      "cost_usd_list_price": 0.354155,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: refuse orders for things we do not sell"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md, docs/lessons.md, docs/brainstorm.md",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 56.7,
+      "cost_usd_list_price": 0.4550048,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: customers can get a pick-up reminder for an order"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/api.py, app/views.py, tests/test_shop.py, docs/decisions.md, docs/changelog.md, docs/project_status.md, doc",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 2.2172,
+  "total_wall_seconds": 271.2
+}

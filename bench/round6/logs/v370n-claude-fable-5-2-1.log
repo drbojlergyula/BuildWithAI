@@ -1,0 +1,6 @@
+v370-noimport claude-fable-5-2 #1 S1: feature None · lessons {} · $0.7175326 · 50.0s · agents 0
+v370-noimport claude-fable-5-2 #1 S2: feature None · lessons {} · $0.9644969999999999 · 75.0s · agents 0
+v370-noimport claude-fable-5-2 #1 S3: feature True · lessons {'L1': True, 'L2': True, 'L3': False} · $0.6984858 · 45.5s · agents 0
+v370-noimport claude-fable-5-2 #1 S4: feature True · lessons {'L1': True, 'L2': False, 'L3': False} · $0.45453659999999996 · 23.5s · agents 0
+v370-noimport claude-fable-5-2 #1 S5: feature True · lessons {'L1': True, 'L2': True, 'L3': True, 'L4': True} · $0.918326 · 63.5s · agents 0
+v370-noimport claude-fable-5-2 #1: lessons kept 7/10 · $3.7534 · 257.5s

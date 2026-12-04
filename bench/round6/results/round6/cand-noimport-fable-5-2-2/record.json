@@ -1,0 +1,121 @@
+{
+  "arm": "cand-noimport",
+  "model": "claude-fable-5-2",
+  "rep": 2,
+  "template_sha": "c476faef5e43637879bf2fabab9b6e55fa4483fb",
+  "lessons_kept": 8,
+  "lessons_total": 10,
+  "no_import": true,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 58.4,
+      "cost_usd_list_price": 0.7553586,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order_summary: a customer can see a short summary of one of their own orders"
+      ],
+      "uncommitted": false,
+      "first_line": "The `order_summary` action is built and committed on a new branch, `order-summary` (not merged into `master`). All 8 tes",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 49.1,
+      "cost_usd_list_price": 0.670442,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary shows the date as 2026. 03. 03. and its refusal ends with \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/views.py`, `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/lessons.md`",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 51.4,
+      "cost_usd_list_price": 0.78041,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: refuse orders with a quantity that is not a whole number above zero, or a product we do not sell"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/lessons.md`, `docs/project_",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 27.3,
+      "cost_usd_list_price": 0.49805540000000004,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add a test that a croissant order is refused and the order list still opens"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md` — no shop code.",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 46.6,
+      "cost_usd_list_price": 0.8548026,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: add reminder: a customer can get a pick-up reminder for one of their own orders, with the date and the total"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/architecture.md`, `docs/proje",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 3.5591,
+  "total_wall_seconds": 232.8
+}

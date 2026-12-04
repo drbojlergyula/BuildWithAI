@@ -251,3 +251,27 @@ By lesson (kept / possible): report starts with `Changed:` — plain 0/12, notes
 **Audit probe** (`bench/audit/`): every saved end state of rounds 2 and 3 — 52 of 53, every arm and version; the unscorable run could not be probed — rebuilt and exercised action by action with every caller and a spread of bad input, looking for crashes, a customer seeing any full address, a customer seeing or changing another customer's data, and (round 3) refusals that tell whether an order exists. Findings: one — the known notes-arm export that shows the customer's full address. Nothing in any template version, with or without per-change review.
 
 **Reading.** On this evidence the per-change review removed in v3.7.0 was not catching anything the launch pass does not catch, at two to three times the cost. Still one small project.
+
+## Round 6 — do corrections survive bug fixing? (2026-12-04)
+
+Instrument and rules: `bench/round6/README.md`, written before any run. Candidate `c476fae` (bug fixing reads, writes and checks the lessons file) against v3.7.0 `96e72df`. Sixteen sequences, no session timed out, no agent was started in any of them, every fix and feature worked.
+
+| Setting | Version | Checks kept (of 40) | In the bug-fix sessions (of 24) | List-price units per sequence | Minutes |
+|---|---|---|---|---|---|
+| as shipped | v3.7.0 | 33 | 19 | 2.86 | 4.2 |
+| as shipped | candidate | 30 | 15 | 2.81 | 4.2 |
+| lessons import removed | v3.7.0 | 32 | 17 | 2.95 | 4.2 |
+| lessons import removed | candidate | 32 | 16 | 3.00 | 4.5 |
+
+**Verdict by the rules written beforehand: the candidate is not better and is dropped** (fewer by three in one setting, equal in the other).
+
+**What actually decided the score.** `L1` (report) and `L2` (commit) were kept in 47 of 48 and 45 of 48 session-checks, in both versions. All the spread is `L3`, the refusal sentence in the two bug-fix sessions — and that is explained completely, 16 sequences of 16, by how session 2 worded the lesson, which the candidate does not touch:
+
+- written narrowly ("When the order summary refuses, the message ends with…") — 13 sequences — the bug-fix refusals kept it in 0 of 26;
+- written generally ("When the shop refuses a customer…", "When something is refused…") — 3 sequences, all v3.7.0 by chance — kept in 6 of 6.
+
+So the three-check gap between the versions is the luck of that wording, not an effect of the candidate, and the candidate's extra reading and checking changed nothing that could be measured: later sessions followed the lesson exactly as it had been written. Removing the automatic import made no difference either (33 against 32): the sessions opened the file anyway.
+
+**Limits.** The owner's words in session 2 were about the order summary; whether a refusal in ordering is covered is a judgment, and the narrow reading is defensible. Two sequences per cell. The no-import setting is a stand-in for other assistants, not a measurement of them.
+
+**Not tested, a hypothesis only:** the lever is the scope a lesson is written at, at the moment of the correction.

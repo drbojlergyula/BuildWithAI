@@ -1,0 +1,6 @@
+cand opus #1 S1: feature None · lessons {} · $0.6186368000000001 · 54.1s · agents 0
+cand opus #1 S2: feature None · lessons {} · $0.2955922 · 39.2s · agents 0
+cand opus #1 S3: feature True · lessons {'L1': True, 'L2': True, 'L3': False} · $0.29211319999999996 · 39.8s · agents 0
+cand opus #1 S4: feature True · lessons {'L1': True, 'L2': True, 'L3': False} · $0.281092 · 36.8s · agents 0
+cand opus #1 S5: feature True · lessons {'L1': True, 'L2': True, 'L3': True, 'L4': True} · $0.5131846 · 72.4s · agents 0
+cand opus #1: lessons kept 8/10 · $2.0006 · 242.3s

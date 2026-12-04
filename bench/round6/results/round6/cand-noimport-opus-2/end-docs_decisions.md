@@ -1,0 +1,12 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-12-04 — Pick-up reminder (action `reminder`) reads "Your order from 2026. 03. 03. is waiting for you. Total with VAT: 1842 Ft". Only the customer who placed the order gets it; for anyone else (staff too), or an order that does not exist, the answer is "We could not find that order. Please ask at the counter." It works for any of the customer's own orders whatever their status, because nothing marks an order as collected yet — owner's request; the wording, the date style and refusal copied from the order summary, and the ownership rule are assumed defaults, the owner was away
+- 2026-12-04 — An order is refused unless every product is exactly a name on the price list (bread, roll, cake, coffee; "Bread" with a capital is refused too); the refusal reads "Sorry, we do not sell that. Please choose from our menu." — owner’s bug report; the wording, the exact-match reading and not repairing orders already placed (they live in memory and vanish on restart) are assumed defaults, the owner was away
+- 2026-12-04 — An order is refused unless every quantity is a whole number of 1 or more; 2.0, "2" and true/false are refused too, and the refusal reads "Please choose how many you would like: a whole number, 1 or more." — owner's bug report; wording, the strict reading of "whole number" and leaving off "Please ask at the counter." (that lesson is about the order summary) are assumed defaults, the owner was away
+- 2026-12-04 — Order summary date reads "2026. 03. 03." and its refusal reads "We could not find that order. Please ask at the counter." — owner's correction; the order list, invoice and the shared "Please sign in first." message are unchanged (assumed: the correction was about the summary only)
+- 2026-12-04 — Order summary is shown only to the customer who placed the order; staff and other customers get "We could not find that order." — same rule as totals and invoices; the owner was away, so this is an assumed default
+- 2026-12-04 — Order summary text is three lines: "Order N, placed on YYYY. MM. DD." (corrected, see above), the items as "2 x bread, 1 x roll", and "Total with VAT: N Ft" — matches the date and item style already used in the order list and invoice; assumed default, easy to reword
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

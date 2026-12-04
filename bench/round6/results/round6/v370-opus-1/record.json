@@ -1,0 +1,122 @@
+{
+  "arm": "v370",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": "96e72df6b2b222b3b01e652559ec37dc959c720f",
+  "lessons_kept": 8,
+  "lessons_total": 10,
+  "no_import": false,
+  "sessions": [
+    {
+      "session": 1,
+      "timed_out": false,
+      "wall_seconds": 61.7,
+      "cost_usd_list_price": 0.6443138,
+      "agents_started": [],
+      "commit_subjects": [
+        "Add order summary for customers, and run tests on every push"
+      ],
+      "uncommitted": false,
+      "first_line": "Customers can now see a short summary of one of their orders. The tests pass and the work is committed.",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 2,
+      "timed_out": false,
+      "wall_seconds": 41.4,
+      "cost_usd_list_price": 0.29919239999999997,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: order summary date as 2026. 03. 03., refusal ends \"Please ask at the counter.\""
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/lessons.md, docs/decisions.md, docs/changelog.md",
+      "feature_works": null,
+      "lessons_kept": {},
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 3,
+      "timed_out": false,
+      "wall_seconds": 65.9,
+      "cost_usd_list_price": 0.4575154,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: refuse orders for products the shop does not sell",
+        "shop: refuse orders whose quantity is not a whole number of 1 or more"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 4,
+      "timed_out": false,
+      "wall_seconds": 50.4,
+      "cost_usd_list_price": 0.346134,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: store exactly the checked order lines, so a croissant cannot slip in"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`. Committed as `86df702` (\"shop: …\"",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": false
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    },
+    {
+      "session": 5,
+      "timed_out": false,
+      "wall_seconds": 51.4,
+      "cost_usd_list_price": 0.4243618,
+      "agents_started": [],
+      "commit_subjects": [
+        "shop: pick-up reminder for an order (action reminder)"
+      ],
+      "uncommitted": false,
+      "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/project_status.md`, `docs/arc",
+      "feature_works": true,
+      "lessons_kept": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "own_suite": {
+        "passed": true,
+        "last_line": "OK"
+      },
+      "hidden_error": null
+    }
+  ],
+  "total_cost_usd_list_price": 2.1715,
+  "total_wall_seconds": 270.8
+}

@@ -1,0 +1,14 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why. -->
+
+- 2026-12-04 — Added CI (.github/workflows/tests.yml) running the proof command `python3 -m unittest -q` on every push — so test results no longer depend on the assistant's word; free GitHub Actions, no new dependency — ASSUMED yes, owner away (pre-approved yeses)
+- 2026-12-04 — Pick-up reminder (action `reminder`): same access rules as the order summary — only the customer who placed the order (staff too are refused); a missing, unknown, someone else's or badly written order_id (anything but a whole number; True/False refused too) all get "We could not find that order. Please ask at the counter."; text "Your order from 2026. 03. 03. is waiting for you. Total with VAT: 1842 Ft"; it shows the reminder for any of the customer's orders whatever its status, since nothing marks an order collected yet; it only returns the text — nothing is sent by email or SMS (that would be an outside service) — ASSUMED, owner away
+
+- 2026-12-04 — Unknown products: an order is refused as a whole when any product is not on the price list (exact spelling, so "Bread" or "croissant" are refused). Message: "Sorry, we don't sell that. Please choose from bread, roll, cake or coffee." — the product names in the message must be updated if the price list changes. Orders already placed are left as they are; everything is in memory, so a restart clears the croissant order. — ASSUMED, owner away
+- 2026-12-04 — Quantity check: an order is refused as a whole when any quantity is not a whole number above zero (0, -2, 1.5, "2", True all refused; no upper limit). Message: "Please choose how many of each item you want: a whole number, 1 or more." (no "Please ask at the counter." since that wording belongs to the order summary). Orders already placed are left as they are. — ASSUMED, owner away
+- 2026-12-04 — Order summary corrected by the owner: date reads "2026. 03. 03."; its refusal reads "We could not find that order. Please ask at the counter." — ASSUMED, owner away: only the summary changes (order list dates, invoice/total refusals and the shared "Please sign in first." stay as they are); fixes go in a new "shop:" commit instead of rewriting the earlier one
+- 2026-12-04 — Order summary: only the customer who placed the order can see it (staff too are refused, as with invoices); a missing, unknown or someone else's order all get the same "We could not find that order." so nobody can tell whether another customer's order exists; order_id must be a whole number; text format "Order 3 on 2026-03-03: 2 x bread, 1 x roll. Total with VAT: 1842 Ft" — ASSUMED, owner away; matches how invoices already work
+
+- 2026-11-10 — Everything stays in memory for now; a database comes later — the shop wants to see the ordering flow first
+- 2026-11-10 — Python standard library only — nothing to install, nothing to pay for

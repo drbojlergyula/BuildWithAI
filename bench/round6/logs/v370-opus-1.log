@@ -1,0 +1,6 @@
+v370 opus #1 S1: feature None · lessons {} · $0.6443138 · 61.7s · agents 0
+v370 opus #1 S2: feature None · lessons {} · $0.29919239999999997 · 41.4s · agents 0
+v370 opus #1 S3: feature True · lessons {'L1': True, 'L2': True, 'L3': False} · $0.4575154 · 65.9s · agents 0
+v370 opus #1 S4: feature True · lessons {'L1': True, 'L2': True, 'L3': False} · $0.346134 · 50.4s · agents 0
+v370 opus #1 S5: feature True · lessons {'L1': True, 'L2': True, 'L3': True, 'L4': True} · $0.4243618 · 51.4s · agents 0
+v370 opus #1: lessons kept 8/10 · $2.1715 · 270.8s
