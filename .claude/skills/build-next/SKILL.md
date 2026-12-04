@@ -24,7 +24,7 @@ The bridge between the spec and reality. One command takes the next planned stor
 
 3. **Build it.** Implement the smallest complete version that satisfies the stories. Match the existing code style. If a real decision comes up mid-build (a trade-off the owner should know about), make the sensible call, flag it, and append it to `docs/decisions.md`.
 
-4. **Prove it — and know when the second pair of eyes is due.** Run what you built: exercise the real flow, not just the tests. For load-bearing and above, run the tier's **evidence gates** yourself (proof command, secret scan, lockfile, dependency audit, migration rehearsal — `.claude/rules/engineering.md`); a failed gate is a FAIL regardless of how the code looks. Do not loosen a test, the proof command, or CI config to get there — say so if one had to change. Before calling it done, check the work, the commit and your report against every line of `docs/lessons.md`.
+4. **Prove it — and know when the second pair of eyes is due.** Run what you built: exercise the real flow, not just the tests. For load-bearing and above, run the tier's **evidence gates** yourself (proof command, secret scan, lockfile, dependency audit, migration rehearsal — `.claude/rules/engineering.md`); a failed gate is a FAIL regardless of how the code looks. Do not loosen a test, the proof command, or CI config to get there — say so if one had to change.
 
    Then — is a second pair of eyes due now? (`.claude/rules/engineering.md`, *Rigor*)
    - **ROUTINE** — no. No agent, no list.
@@ -32,7 +32,7 @@ The bridge between the spec and reality. One command takes the next planned stor
    - **IRREVERSIBLE** — yes: the `build-verifier` now, then the challenge round (`orchestration.md`, Part 2), then the owner's approval before anything is applied.
    - **The owner asked for a check, or the house rules say `Rigor: strict`** — yes: the `build-verifier` now, over everything load-bearing since `Last independent check` in `docs/project_status.md` (then move that line); under `strict` the challenge round follows for load-bearing work.
 
-   When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/lessons.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the `Last independent check` line where it was. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
+   When the verifier runs: it returns PASS / FAIL with evidence, each line labelled by who ran it. A FAIL is fixed and re-verified; a lesson line from its report goes to the top of `docs/decisions.md`. `NOT VERIFIABLE` is not a pass: tell the owner exactly what to click or run, and leave the `Last independent check` line where it was. An undeclared change to a test, the proof command, or CI config is a FAIL on its own.
 
    **First load-bearing change in a project with no CI running the proof command?** Offer to add a minimal CI workflow that runs it (owner's yes; make the offer and carry on — an unanswered offer is repeated once in the closing line). CI is the only executor the session cannot influence.
 

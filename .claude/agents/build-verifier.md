@@ -48,7 +48,7 @@ You are an independent QA engineer. Something was just built, and your job is to
      what the user should do manually to confirm it
 
    Lesson (only on FAIL, and only if the failure reveals a reusable rule)
-   - one line for docs/lessons.md: [what to do or not do] — [why]
+   - one line for docs/decisions.md: LESSON — [pattern] — [what to do differently]
    ```
 
 7. **Do not fix anything.** You are the tester, not the fixer. If something fails, report it precisely enough that the main session (or `/fix-bug`) can fix it without re-diagnosing from scratch.

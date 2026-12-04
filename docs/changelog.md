@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 2026-12-04 — Benchmark round 6: corrections through bug fixing (no release)
+
+An outside idea (one agent with playbooks, corrections feeding the playbook) was reviewed against the template by three independent reviewers. It held nothing the template lacks as a method, but pointed at the bug-fix workflow, which never opens the lessons file. A six-line repair was built and measured on a new instrument: two bug-fix sessions after the owner's corrections, sixteen sequences on Opus and Fable.
+
+- **Not released.** The repair kept no more corrections than v3.7.0 (30 and 32 of 40, against 33 and 32), at the same cost.
+- **What the round did show:** whether a correction reaches a bug fix depends on how the lesson was worded when it was written, not on any later reading or checking step.
+
 ## 2026-12-01 — Benchmark round 5, and v3.7.0 against its predecessors (no release)
 
 - **Unspoken corrections:** v3.7.0 kept 40 of 44, a plain assistant with a notes paragraph 30, v3.2.2 21, a plain assistant 15.

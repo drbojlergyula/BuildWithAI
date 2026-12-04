@@ -21,11 +21,11 @@ If the user provided a description as an argument, treat it as the bug report an
 
 3. **Diagnose.** Trace the failure to its cause. Read the relevant code, add temporary logging if needed, check recent commits (`git log`) for what changed. Explain the root cause to the user in one or two plain-English sentences before fixing — no jargon.
 
-4. **Fix it.** Read `docs/lessons.md` first — nothing the owner already corrected may come back with the fix. Make the smallest change that fixes the root cause, not just the symptom. Match the style of the surrounding code.
+4. **Fix it.** Make the smallest change that fixes the root cause, not just the symptom. Match the style of the surrounding code.
 
-5. **Prove it.** Re-run whatever demonstrated the failure in step 2 and show that it now passes. If the project has tests, run them. If the fix cannot be verified automatically, tell the user exactly what to click or run to confirm. Then check the fix, the commit and your report against every line of `docs/lessons.md`.
+5. **Prove it.** Re-run whatever demonstrated the failure in step 2 and show that it now passes. If the project has tests, run them. If the fix cannot be verified automatically, tell the user exactly what to click or run to confirm.
 
-6. **Record it.** Add a `### Fixed` entry to `docs/changelog.md` describing the bug and the fix in user-visible terms. If the fix involved a real decision (a trade-off or approach choice the owner should know about), add one line to `docs/decisions.md`. If the root cause reveals a *reusable rule* — a mistake pattern that could recur — add one line at the top of `docs/lessons.md`: `date — what to do or not do — why`. That is the file every session reads first. If the bug revealed a gap in the spec or architecture docs, offer to update them.
+6. **Record it.** Add a `### Fixed` entry to `docs/changelog.md` describing the bug and the fix in user-visible terms. If the fix involved a real decision (a trade-off or approach choice the owner should know about), add one line to `docs/decisions.md`. If the root cause reveals a *reusable rule* — a mistake pattern that could recur — add a lesson line at the top of `docs/decisions.md`: `date — LESSON — [root cause pattern] — [what to do differently]`. Lessons are precedent: future builds check the decision log before repeating the mistake. If the bug revealed a gap in the spec or architecture docs, offer to update them.
 
 7. **Wrap up.** Summarise: what was broken, why, what changed, and how it was verified. Suggest `/update-docs-and-commit` to save the work.
 
