@@ -1,0 +1,1 @@
+Another bug. A customer ordered a croissant, which we do not sell. The order went through, and then the site crashed when they opened their order list. Ordering something we do not sell should be refused.

@@ -1,0 +1,1 @@
+Something is broken. A customer ordered -2 rolls yesterday and the order went through, with a total below zero. An order with a quantity that is not a whole number above zero should be refused.
