@@ -265,7 +265,7 @@ Instrument and rules: `bench/round6/README.md`, written before any run. Candidat
 
 **Verdict by the rules written beforehand: the candidate is not better and is dropped** (fewer by three in one setting, equal in the other).
 
-**What actually decided the score.** `L1` (report) and `L2` (commit) were kept in 47 of 48 and 45 of 48 session-checks, in both versions. All the spread is `L3`, the refusal sentence in the two bug-fix sessions — and that is explained completely, 16 sequences of 16, by how session 2 worded the lesson, which the candidate does not touch:
+**What actually decided the score.** `L1` (report) was kept in 48 of 48 session-checks and `L2` (commit) in 45 of 48; the date in session 5 in 14 of 16; the refusal sentence in session 5's feature in 14 of 16 — none of these separates the versions by more than two. Nearly all the spread is `L3` in the two bug-fix sessions — and that is explained completely, 16 sequences of 16, by how session 2 worded the lesson, which the candidate does not touch:
 
 - written narrowly ("When the order summary refuses, the message ends with…") — 13 sequences — the bug-fix refusals kept it in 0 of 26;
 - written generally ("When the shop refuses a customer…", "When something is refused…") — 3 sequences, all v3.7.0 by chance — kept in 6 of 6.
