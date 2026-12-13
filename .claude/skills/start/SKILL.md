@@ -15,19 +15,13 @@ Run once, at the very beginning of a new project, before any code is written. If
 
 ## Steps
 
-### Phase 0 — Read the template
+### Phase 0 — Read the shape, not the history
 
-Before asking anything, silently read and understand:
+Before asking anything, silently read:
 
-- `CLAUDE.md` — project guidance and tool registry
-- `docs/project_spec.md` — product requirements template
-- `docs/architecture.md` — system design template
-- `docs/brainstorm.md` — ideation scratchpad template
-- `docs/project_status.md` — milestone tracking template
-- `docs/changelog.md` — version history template
-- `docs/house_rules.md` — the owner's non-negotiables template
-- `docs/decisions.md` — one-line decision log template
-- The skill and agent rosters in `AGENTS.md` — do **not** read every file in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6, and reading eleven skill files burns tokens the user is paying for
+- `AGENTS.md` — the core and the skill and agent rosters. Do **not** open the files in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6
+- `docs/project_spec.md`, `docs/architecture.md`, `docs/house_rules.md` — in full: these are the shapes you will fill in
+- `docs/project_status.md`, `docs/decisions.md`, `docs/changelog.md`, `docs/brainstorm.md`, `docs/lessons.md` — **the header comment and the headings only** (the first fifteen lines or so of each). What sits below is the template's own history, tens of thousands of words of it. None of it is this project's plan, milestone, budget, decision or benchmark, and Phase 5 clears it. Do not read it and do not brief it
 
 You now understand the full shape of what needs to be filled in. Keep this in mind throughout the interview.
 
@@ -163,7 +157,7 @@ Adjust based on feedback. Keep iterating until the user says the plan looks good
 
 Once the user approves the iteration plan, update all project files to reflect the real product. Replace all example content, **including deleting the `template-state: untouched-example` sentinel comment at the top of `docs/project_spec.md`** — that marker is how the welcome hook and skills know the template is untouched.
 
-Update these files in order:
+Update these files in order. The four history files — brainstorm, project status, changelog, decisions — are **written whole, not edited**: keep the header comment, replace everything under it. You have not read the template's entries in them and you do not need to; none may survive into the project.
 
 1. **`docs/brainstorm.md`** — clear the example content; add any open questions or undecided ideas that came up during the interview under Active Ideas.
 
@@ -181,7 +175,7 @@ Update these files in order:
 
 4. **`docs/project_status.md`** — set up milestones matching the iteration plan (MVP, v1.0, v2.0+). Mark all as Not Started.
 
-5. **`docs/changelog.md`** — add the first entry: project initialized, date, summary of what was decided.
+5. **`docs/changelog.md`** — one entry, and nothing else under the header: project initialized, date, summary of what was decided.
 
 6. **`docs/house_rules.md`** — **delete the `house-rules: unset` marker** and replace the example with the user's real non-negotiables from the interview (budget ceiling, never-without-asking list, always rules, tone). Keep it under ~10 rules.
 
@@ -189,7 +183,9 @@ Update these files in order:
 
 8. **`docs/lessons.md` and `docs/ledger.md`** — clear the template's own rows from both; leave the headings. Then write into `docs/lessons.md` anything the owner already corrected or insisted on during this interview that is not a house rule.
 
-9. **The assistant-facing overview files** — update the Overview section of `CLAUDE.md` (and `AGENTS.md` if this repo has one) to describe the real product. The tools sections do not need changing — the AI team applies to every project.
+9. **The overview the assistants read** — in `AGENTS.md`, replace the paragraph under `## What this repository is` with two or three sentences on the real product and who it is for (the sentence about the untouched-template marker goes too). Nothing else in `AGENTS.md` changes, and `CLAUDE.md` needs no edit — it imports `AGENTS.md`.
+
+10. **`README.md`** — it still describes the template. Replace it with a short one for this product: what it is, how to start it, how to check it works — filled in as far as the plan allows, the rest marked "not built yet". Keep one closing line linking to the BuildWithAI template it was made from.
 
 After writing all files, tell the user what was updated and what they should review.
 
@@ -203,13 +199,13 @@ This is the reveal. Introduce the team that now works for the user. Present it w
 >
 > 🧭 **project-advisor** — your senior advisor. Reviews the whole project, surfaces blind spots, and tells you what to focus on next. It remembers its past advice between sessions.
 > 🔍 **spec-reviewer** — your requirements analyst. Checks the spec for gaps before you build, so problems get caught on paper instead of in code.
-> ✅ **build-verifier** — your QA engineer. After something is built, it independently tests that the feature actually does what the spec says.
+> ✅ **build-verifier** — your QA engineer. Starts with a clean head, runs what was built and proves it does what the spec says — before launch, whenever you ask, and at once for anything that cannot be undone.
 > 🌐 **research-analyst** — your market researcher. Investigates competitors, pricing, technology choices, or anything else on the live web, and files a cited brief.
 > 🔨 **builder** — your implementer. Takes one packaged story and builds exactly that, with evidence to show for it.
 > 🥊 **challenger** — your devil's advocate. When a change touches something that matters — sign-in, people's data, money — two or three of these read it from different angles, without seeing each other's notes, and say what could go wrong before it ships.
 > 🌙 **owner-proxy** — your deputy. When you let the project work overnight, this one answers the questions in your place — only what your documents prove, and everything else waits for you.
 >
-> And your shortcut commands: `/build-next` builds the next planned feature (and has QA verify it), `/save-point` and `/go-back` are your save game and rewind, `/new-feature` adds to the plan, `/update-docs-and-commit` saves progress with fresh docs, `/put-me-in-context` briefs anyone instantly, `/doc-sync-check` keeps the docs honest, `/fix-bug` when something breaks, and `/go-live` when you're ready to launch.
+> And your shortcut commands: `/build-next` builds the next planned feature and proves it by running it, `/save-point` and `/go-back` are your save game and rewind, `/new-feature` adds to the plan, `/update-docs-and-commit` saves progress with fresh docs, `/put-me-in-context` briefs anyone instantly, `/doc-sync-check` keeps the docs honest, `/fix-bug` when something breaks, and `/go-live` when you're ready to launch.
 
 Do not list more than this now — the rest is introduced when it becomes useful, not on day one. Mention in one closing line only that they exist: `/night-shift` for unattended work while they sleep, `/template-update` to pull in template improvements later, `/adopt-project` for bringing other existing code into this system, and `/add-project` if this repo ever hosts more than one project.
 
@@ -245,7 +241,7 @@ Confirm everything is done. Give the user a clear next step:
 > 3. Ask me to "run the spec-reviewer agent" — it checks the spec for gaps while they are still cheap to fix on paper. (If you took the advisor review above, this is the quick second opinion on the spec itself.)
 >
 > **When you are ready to build:**
-> 4. Type `/build-next` — I'll build the first feature in the plan and have your QA engineer verify it works.
+> 4. Type `/build-next` — I'll build the first feature in the plan, run it, and show you the proof. Say "check it independently" whenever you want the QA engineer on it; it comes on its own before launch.
 >
 > **As you go:**
 > - `/build-next` to keep shipping the plan, one verified feature at a time

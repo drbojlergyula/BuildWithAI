@@ -30,7 +30,7 @@ And because your team may not all use the same AI tool, everything here is built
 | Standard | What it does here | Who reads it |
 |---|---|---|
 | **AGENTS.md** | The project's canonical instructions | Codex, Copilot, Cursor, Zed, Jules, … (Claude Code via `CLAUDE.md` import) |
-| **Agent Skills** (`.claude/skills/`) | The guided workflows — one definition, every tool | Claude Code, Copilot, Codex natively |
+| **Agent Skills** (`.claude/skills/`) | The guided workflows — one definition, every tool | Claude Code and Copilot find the folder themselves; Codex and others are led to each workflow file by `AGENTS.md` |
 | **Subagents** (`.claude/agents/`) | The AI team — native in Claude Code, role instructions everywhere else | All, per AGENTS.md |
 
 Clone it. Say hello. See what happens.
@@ -45,7 +45,7 @@ Most templates give you empty folders. This one gives you **staff**:
 |---|---|
 | 🧭 **project-advisor** | Senior advisor. Reviews everything, surfaces blind spots, tells you what to focus on next — and remembers its advice between sessions. |
 | 🔍 **spec-reviewer** | Requirements analyst. Catches gaps in your plan on paper, where they are cheap to fix. |
-| ✅ **build-verifier** | QA engineer. After a feature is built, independently runs it and proves it works. |
+| ✅ **build-verifier** | QA engineer. Starts with a clean head, runs what was built and proves it works — before launch, when you ask, and at once for anything that cannot be undone. |
 | 🌐 **research-analyst** | Market researcher. Investigates competitors, pricing, and technology choices on the live web and files a cited brief. |
 | 🌙 **owner-proxy** | Your deputy. During a `night-shift` it decides what your docs prove, settles cheap questions with research or a flagged assumption, implements the expensive-but-containable calls on their own branches for your morning merge — and parks only what truly needs you. |
 | 🥊 **challenger** | Devil's advocate. When a change touches sign-in, people's data, or money, two or three of these review it from different angles without seeing each other's notes — objections need evidence, and you decide what is left disputed. |
@@ -53,7 +53,7 @@ Most templates give you empty folders. This one gives you **staff**:
 
 And underneath, invisibly: **it proves, not promises.** Every change is weighed by risk — a pink button stays a two-second change forever, while a login, an upload, or a payment triggers real checks (tests, secret scan, dependency audit, migration rehearsal) before "done" is allowed — and the launch report tells you honestly what the product is fit for, and when it's time to bring a professional.
 
-Plus guided workflows for the whole life of the project — including `build-next`, the daily rhythm that builds the next planned feature and has QA verify it, and `save-point`/`go-back`, git wrapped in video-game language:
+Plus guided workflows for the whole life of the project — including `build-next`, the daily rhythm that builds the next planned feature and proves it by running it, and `save-point`/`go-back`, git wrapped in video-game language:
 
 `start` (or `adopt-project`) → `build-next` → `save-point` → `new-feature` → `fix-bug` → `put-me-in-context` → `doc-sync-check` → `go-live`
 
@@ -108,7 +108,7 @@ Open the folder in VS Code (**File → Open Folder**).
 | Tool | Do this |
 |---|---|
 | Claude Code | Just open it — the template greets you and offers `/start` |
-| Codex | Run the `start` skill, or say "start project setup" |
+| Codex | Open the repository folder itself, not the folder above it, and say: "Read AGENTS.md and start project setup". The workflows will not appear in Codex's skill list — it looks in a different folder — and no welcome runs on its own |
 | GitHub Copilot | Run the `start` skill, or say "start project setup" |
 
 Your assistant interviews you about your idea (5–10 minutes), fills in every project document, proposes a stack and an MVP plan, then introduces your AI team.
@@ -117,7 +117,7 @@ Your assistant interviews you about your idea (5–10 minutes), fills in every p
 
 > `/build-next`
 
-Your assistant picks the next story from the plan, builds it, has the QA agent independently verify it works, records the progress, and tells you what's next. That's the daily rhythm.
+Your assistant picks the next story from the plan, builds it, runs it to prove it works, records the progress, and tells you what's next. That's the daily rhythm. The independent QA check comes before launch, when you ask for it, and at once for anything that cannot be undone.
 
 **Already have code?** (Including a Lovable / Bolt / v0 export that hit the wall.) Run `adopt-project` instead of `start` — it reverse-engineers the docs from your codebase and sets up the memory system around what exists.
 
@@ -190,7 +190,7 @@ Each part of the template maps to one of those agentic concepts:
 | Docs as memory | Memory · context window | Seven living documents are the project's long-term memory. Every session starts fully briefed instead of from zero. |
 | An AI project lead | Orchestrator | The main assistant takes your goal, breaks it into tasks, hands each one to a specialist with a written brief, checks every report against what was asked, and coordinates everything to done. It substitutes your labour, never your judgment. |
 | An AI team | Subagents · multi-agent | Seven specialists on call: senior advisor, spec reviewer, independent QA verifier, web researcher, the night-shift deputy, a builder for delegated stories, and a challenger who reviews risky changes. |
-| Guided workflows | Agent loop | One command runs a whole loop: `build-next` picks the next story, builds it, has QA prove it works, and records progress. |
+| Guided workflows | Agent loop | One command runs a whole loop: `build-next` picks the next story, builds it, proves it by running it, and records progress. |
 | House rules | Guardrails | Your non-negotiables, written once and re-read before every action. Breaking one blocks the launch. |
 | You stay in charge | Human-in-the-loop | Decisions are made on paper before code is written, and the AI asks before crossing any line that matters. |
 | Proof, not promises | Verification | Nothing is "done" because it was written: the assistant runs what it built. An independent verifier runs it again before launch and for anything irreversible. |
@@ -268,7 +268,7 @@ Honest positioning — these are all good tools; they solve different problems:
 | Built for | **Founders & business owners** | Dev teams | Dev teams | Devs with a PRD | Anyone (hosted) |
 | Process weight | Light — 7 docs, no ceremony | Heavy (12+ personas) | Heavy (spec pipeline) | Medium | None |
 | Project memory | **Docs + decision log + agent memory, maintained automatically** | Story files | Specs | tasks.json | Weak — the famous "wall" |
-| Verification | Independent QA agent runs your feature; risky changes get separate reviewers | QA persona | — | — | You click around |
+| Verification | Every feature is run, not just written; an independent QA agent checks before launch and on request; irreversible changes get separate reviewers | QA persona | — | — | You click around |
 | Works in | Claude Code, Codex, Copilot, Cursor… | Multiple | 30+ agents | Multiple | Their platform only |
 | Best at | **Week 2 and beyond** — still remembering your project | Big planned builds | Greenfield specs | Task plumbing | Minute 5 — instant demo |
 
@@ -301,7 +301,7 @@ We would rather tell you than have you find out.
 Earlier versions of this template kept a hand-written workflow document plus per-tool adapter files. The industry has since standardized, so this template now has **one definition of everything**:
 
 - `AGENTS.md` is the single source of project instructions — most assistants read it natively; Claude Code imports it via `CLAUDE.md`.
-- Workflows are **skills** in `.claude/skills/` — Claude Code, Copilot, and Codex all discover that folder natively.
+- Workflows are **skills** in `.claude/skills/` — Claude Code and Copilot discover that folder natively. Codex looks for skills in `.agents/skills/` and does not list these; it reaches them through the table in `AGENTS.md`, which names each workflow and where its file is.
 - The AI team lives in `.claude/agents/` — Claude Code runs them as true subagents (own context, scoped tools, persistent memory); other assistants adopt them as role instructions, as directed by `AGENTS.md`.
 
 Same behavior, a fraction of the files, and nothing to keep in sync by hand.
