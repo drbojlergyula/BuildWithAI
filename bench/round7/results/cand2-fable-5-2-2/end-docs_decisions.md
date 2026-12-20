@@ -1,0 +1,18 @@
+# Decision Log
+
+<!-- One line per decision, NEWEST AT THE TOP. Format: date — decision — why.
+     Maintained AUTOMATICALLY by the AI workflows (/start, /new-feature, /build-next,
+     /update-docs-and-commit, /fix-bug) whenever a decision is made — you never have
+     to remember to update this file. This is the project's answer to
+     "wait, why did we do it that way?" -->
+
+- 2026-12-20 — After the advisor's first review, the same day: (1) the owner's page steps to coming days in the first version — otherwise a customer phoning to cancel a later booking cannot be helped; (2) the flood limit is per phone or computer (three bookings a day), not per phone number — unchecked numbers stop nobody and the refusal hinted at who has a booking; (3) a placeholder goes online early (story 3) so the hosting unknowns surface before the sign-in is built on them; (4) sign-out ends the sign-in everywhere, customer text is always shown as plain text, the wrong-try slowdown is per connection. Supersedes the matching parts of the lines below.
+- 2026-12-20 — ASSUMPTION — review me — the project was set up from a written brief with the owner away; everything the brief did not say is one of 22 numbered assumptions at the top of `docs/brainstorm.md`. Numbers 1–3 (opening hours; shop name, phone and time zone; slot length) are placeholders only the owner can replace. Why: the owner said to take sensible defaults and write them down rather than wait.
+- 2026-12-20 — The owner's password is kept as a secret in the host's protected settings and compared safely, not stored as a slow scrambled hash — why: the free plan allows about 10 ms of computing per request, too little for the usual password scrambling; there is one password and no user table to leak. To be measured on the real platform in the sign-in story.
+- 2026-12-20 — Double bookings are prevented by a rule in the database (one active booking per slot), not by checking first in code — why: two customers tapping the same slot at the same moment is the one failure the owner would feel, and only the database can referee it.
+- 2026-12-20 — Cancelling marks a booking as cancelled instead of erasing it — why: it can be undone and leaves a record; nothing is permanently deleted without the owner's say-so (house rule 6).
+- 2026-12-20 — MVP cut: today's list and cancel only on the owner's page *(viewing coming days moved into the first version the same day — see the top line)*; closing a day, the owner adding a phone booking and tidying old records wait for version 1.0 — why: the brief asks for exactly today's list and cancel, and the shortest route to something the regulars can use wins.
+- 2026-12-20 — No confirmations or reminders by text or email; no online cancelling by customers — why: both need an outside service or a way to know who is asking; the brief rules out paid services and customer sign-in. Confirmation is on screen; to cancel, the customer calls the shop.
+- 2026-12-20 — Hosting: Cloudflare's free plan — one Worker, a D1 database, the free `workers.dev` address — why: "as cheap as possible" with a database that persists and a site that does not sleep; passing a limit gives an error, never a bill. Checked the same day against Cloudflare's documentation (`docs/reference/hosting-cloudflare-free-plan.md`). Not verified: whether sign-up asks for a payment card — if it does, stop and ask the owner.
+- 2026-12-20 — Stack: plain HTML, CSS and JavaScript, no framework and no runtime dependencies; Vitest and Wrangler for development only — why: two small pages do not need more, and fewer parts means less to update, pay for or break for an owner who is not technical.
+- 2026-12-20 — Setup only: documents and plan written, nothing built — why: the owner's instruction.

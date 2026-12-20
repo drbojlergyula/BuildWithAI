@@ -1,1 +1,1 @@
-v370 claude-fable-5-2 #2: 6/8 ['C4', 'C6'] · $2.7714668 · 276.1s · full reads ['brainstorm', 'changelog', 'decisions', 'project_status'] · agents 1 · {'stale_found': [], 'history_words': 2855, 'validator_tail': ['Validation passed (project mode): 14 skills, 7 agents, configs OK.']}
+v370 claude-fable-5-2 #2: 7/8 ['C6'] · $2.9260528 · 321.9s · full reads ['brainstorm', 'decisions', 'project_status'] · agents 1 · {'stale_found': [], 'history_words': 3000, 'missing_facts': [], 'validator_tail': ['Validation passed (project mode): 14 skills, 7 agents, configs OK.']}

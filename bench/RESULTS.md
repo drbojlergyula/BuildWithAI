@@ -308,3 +308,23 @@ A review run on Codex (`review/codex-2026-12`, `reviews/codex-review.md`) challe
 2. **The round 7 scorer accepts an empty project.** A spec of three words, one-word overview and README, and empty history files score 8 of 8 (reproduced). The eight real runs were then checked by hand: specs of 1,270–1,750 words carrying the brief's constraints (password, no payments, cancelling, phone number), plans of 8–21 stories. The reading stands for those runs; the instrument needs a bad example before it is used again.
 3. **The cost ratios of round 2 price a bundle** (verifier, challengers, team forced to one model, the template's documents), not one independent review. True, and the tables should be read that way.
 4. **Round 6 does not prove that wording "decided" the score** — the broad wording never occurred in the candidate arm, and both bug checks share one code path. The association (16 of 16) is real; the causal claim is not established.
+
+## Round 7, second instrument (2026-12-20)
+
+Scorer with bad examples (`bench/round7/selftest.py`: the untouched template scores 0, an emptied project 2). Candidate `88be8a1` against v3.7.0, eight setup sessions, none void, none timed out.
+
+| | v3.7.0 | Candidate |
+|---|---|---|
+| Checks passed, Opus (of 16) | 11 | 16 |
+| Checks passed, Fable (of 16) | 14 | 16 |
+| C6 README first screen is about the product | 0 of 4 | 4 of 4 |
+| C5 overview describes the product | 2 of 4 | 4 of 4 |
+| C4 history is the project's own | 3 of 4 (one Opus run kept a `v3.` line) | 4 of 4 |
+| List-price units per setup, Opus | 1.12 | 1.26 |
+| List-price units per setup, Fable | 2.69 | 3.00 |
+
+**By the rule written beforehand the candidate passes:** more checks in total and on each model, cost 12% above v3.7.0 on both (limit 15%). The extra cost is the README and overview being written.
+
+**Still true:** the instruction to read only the headers of the history files is not followed on Opus (both candidate runs read them in full; neither Fable run did). It costs little and leaves nothing behind, but "reads 90% less" is not a claim this supports.
+
+**Limits:** one brief, the written-brief route only (the interview route cannot be run headless), two runs per cell, Claude Code only.

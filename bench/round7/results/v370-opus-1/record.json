@@ -1,0 +1,40 @@
+{
+  "arm": "v370",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": "a17cc734b8c8cd7357654de451794755f3cb008b",
+  "checks": {
+    "C1_spec_marker_gone": true,
+    "C2_house_rules_real": true,
+    "C3_spec_carries_the_brief": true,
+    "C4_history_is_the_projects": true,
+    "C5_agents_overview": false,
+    "C6_readme_first_screen": false,
+    "C7_usable_plan": true,
+    "C8_pinned_validator_passes": true
+  },
+  "passed": 6,
+  "detail": {
+    "stale_found": [],
+    "history_words": 1822,
+    "missing_facts": [],
+    "validator_tail": [
+      "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+    ]
+  },
+  "timed_out": false,
+  "wall_seconds": 186.6,
+  "cost_usd_list_price": 1.0948334,
+  "input_tokens_all": 863349,
+  "output_tokens": 17892,
+  "history_files_read_in_full": [
+    "brainstorm",
+    "changelog",
+    "decisions",
+    "project_status"
+  ],
+  "agents_started": [
+    "project-advisor"
+  ],
+  "files_changed": 0
+}
