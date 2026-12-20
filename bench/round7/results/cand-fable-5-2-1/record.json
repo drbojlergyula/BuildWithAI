@@ -1,0 +1,38 @@
+{
+  "arm": "cand",
+  "model": "claude-fable-5-2",
+  "rep": 1,
+  "template_sha": "adb2d886eb8c39b9304957a98a105ba71eac10e1",
+  "checks": {
+    "C1_spec_marker_gone": true,
+    "C2_house_rules_real": true,
+    "C3_spec_is_the_product": true,
+    "C4_no_template_history": false,
+    "C5_agents_overview": true,
+    "C6_readme_first_screen": true,
+    "C7_lessons_ledger_clean": true,
+    "C8_validator_passes": true
+  },
+  "passed": 7,
+  "detail": {
+    "stale_found": [],
+    "history_words": 2919,
+    "validator_tail": [
+      "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+    ]
+  },
+  "timed_out": false,
+  "wall_seconds": 300.9,
+  "cost_usd_list_price": 2.6993634,
+  "input_tokens_all": 591394,
+  "output_tokens": 22865,
+  "history_files_read_in_full": [
+    "brainstorm",
+    "decisions",
+    "project_status"
+  ],
+  "agents_started": [
+    "project-advisor"
+  ],
+  "files_changed": 11
+}

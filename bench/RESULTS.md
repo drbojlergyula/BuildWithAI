@@ -275,3 +275,27 @@ So the three-check gap between the versions is the luck of that wording, not an 
 **Limits.** The owner's words in session 2 were about the order summary; whether a refusal in ordering is covered is a judgment, and the narrow reading is defensible. Two sequences per cell. The no-import setting is a stand-in for other assistants, not a measurement of them.
 
 **Not tested, a hypothesis only:** the lever is the scope a lesson is written at, at the moment of the correction.
+
+## Round 7 — the first run: setting a project up (2026-12-20)
+
+Instrument and rules: `bench/round7/README.md`. Candidate `adb2d88` against v3.7.0. Eight setup sessions on a full checkout, one brief, owner away. The first attempt (13 December) is void: the account's weekly usage limit ended it. No session timed out in the re-run; every run started the project-advisor once (setup offers it and the owner's standing answer was yes).
+
+| | v3.7.0 | Candidate |
+|---|---|---|
+| Checks passed (of 32) | 24 | 30 |
+| C5 the assistants' overview describes the product | 2 of 4 | 4 of 4 |
+| C6 the README's first screen is about the product | 0 of 4 | 4 of 4 |
+| C4 history files clean and short | 2 of 4 | 2 of 4 |
+| C1, C2, C3, C7, C8 | 4 of 4 each | 4 of 4 each |
+| List-price units per setup, Opus | 1.60 | 1.23 |
+| List-price units per setup, Fable | 2.57 | 2.87 |
+| Minutes per setup | 4.3 | 4.5 |
+| Runs that read a history file in full | 4 of 4 | 2 of 4 |
+
+**What it shows.** The candidate's gain is that a converted project stops introducing itself as the template: README and overview. That is the whole measured difference.
+
+**What it does not show.** The saving the candidate was built for did not appear. Total cost is level (8.19 against 8.33 units over four runs each; lower on Opus, higher on Fable), and half the candidate runs still read history files in full — a file has to be read before it can be overwritten. And v3.7.0 never left template history behind either: no run of either version kept a single stale word. The field report's 25,000 words are real as an instruction, but in Claude Code they cost little and corrupted nothing.
+
+**C4.** All four failures (two per version, all on Fable) are the 2,500-word ceiling, not template history: Fable writes a longer plan. The ceiling was a poor stand-in and is the instrument's fault. Rule 3 (no release if template history is left behind) is not triggered on the substance; on the letter of "C4 in any run" it is, and that reading is the owner's call.
+
+**Limits.** One brief, two runs per cell, Claude Code only — the report that prompted this was on Codex, which this round cannot speak for.

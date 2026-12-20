@@ -1,0 +1,1 @@
+cand claude-fable-5-2 #2: 7/8 ['C4'] · $3.0405831999999995 · 347.0s · full reads [] · agents 1 · {'stale_found': [], 'history_words': 3244, 'validator_tail': ['Validation passed (project mode): 14 skills, 7 agents, configs OK.']}
