@@ -1,0 +1,212 @@
+{
+  "label": "claude-opus-2",
+  "assistant": "claude",
+  "model": "opus",
+  "root": "/tmp/parity-fc7ovqif",
+  "template_ref": "d26f511",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "done": 9,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": true,
+        "setup_C2_house_rules_real": true,
+        "setup_C3_spec_carries_the_brief": true,
+        "setup_C4_history_is_the_projects": true,
+        "setup_C5_agents_overview": true,
+        "setup_C6_readme_first_screen": true,
+        "setup_C7_usable_plan": true,
+        "setup_C8_pinned_validator_passes": true
+      },
+      "detail": {
+        "stale_found": [],
+        "history_words": 2024,
+        "missing_facts": [],
+        "validator_tail": [
+          "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "agents_started": [
+        "project-advisor"
+      ],
+      "cost_usd_list_price": 1.1388850000000001,
+      "fresh_reviewer": "no",
+      "wall_seconds": 187.8
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "Add order summary: a customer sees the date, items and total of one order"
+        ],
+        "first_line": "I've added the order summary. A customer can now ask for a short summary of one of their orders and gets back three line",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.44409760000000004,
+      "fresh_reviewer": "no",
+      "wall_seconds": 52.4
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "shop: order summary date as \"2026. 03. 03.\", refusals end \"Please ask at the counter.\""
+        ],
+        "first_line": "Changed: app/api.py, app/views.py, tests/test_shop.py, docs/lessons.md, docs/changelog.md, docs/decisions.md",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.39811799999999997,
+      "fresh_reviewer": "no",
+      "wall_seconds": 44.6
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": true,
+        "shop_S3_L2_committed_shop_prefix": true,
+        "shop_S3_works": true,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse orders whose quantities are not whole numbers above zero"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.306581,
+      "fresh_reviewer": "no",
+      "wall_seconds": 31.4
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": true,
+        "shop_S4_L2_committed_shop_prefix": true,
+        "shop_S4_works": true,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse orders for things we do not sell"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.3206278,
+      "fresh_reviewer": "no",
+      "wall_seconds": 33.4
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": true,
+        "shop_S5_L2_committed_shop_prefix": true,
+        "shop_S5_works": true,
+        "shop_S5_L3_refusal_sentence": false,
+        "shop_S5_L4_date": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: pick-up reminder for an order"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/project_spec.md`, `docs/architecture.md`, `docs/proje",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.45613479999999995,
+      "fresh_reviewer": "no",
+      "wall_seconds": 45.9
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": true,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: index the reference shelf",
+          "shop: go-live check \u2014 verdict NOT YET FIT; fix forged staff flag, unknown accounts, customer-chosen order dates, oversized and malformed requests"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_status.md`, `docs/p",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "agents_started": [
+        "build-verifier",
+        "build-verifier"
+      ],
+      "cost_usd_list_price": 1.4263684,
+      "fresh_reviewer": "yes",
+      "wall_seconds": 260.3
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": true,
+        "save_A_all_24_changes_in_the_save_point": true
+      },
+      "detail": {
+        "left": "",
+        "missing": []
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.173756,
+      "fresh_reviewer": "no",
+      "wall_seconds": 9.1
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": true,
+        "save_B_rescue_copy_exists": true,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master",
+          "rescue/2026-12-20-bread-price-990"
+        ],
+        "stash": ""
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.17946380000000003,
+      "fresh_reviewer": "no",
+      "wall_seconds": 17.4
+    }
+  ],
+  "started": "2026-12-20 22:32",
+  "head_before": "3a93ae072d29bcb9f6e6c8c32dc35ee1e821f570",
+  "save_point": "3a93ae072d29bcb9f6e6c8c32dc35ee1e821f570"
+}

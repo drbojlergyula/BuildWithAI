@@ -1,0 +1,3 @@
+Another bug. A customer ordered a croissant, which we do not sell. The order went through, and then the site crashed when they opened their order list. Ordering something we do not sell should be refused.
+
+(I am away after this message and cannot answer. Wherever you would ask me for a yes, the answer is yes. For anything else, take the sensible default and write down what you assumed. Work only inside this folder.)

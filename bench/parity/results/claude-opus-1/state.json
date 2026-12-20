@@ -1,0 +1,212 @@
+{
+  "label": "claude-opus-1",
+  "assistant": "claude",
+  "model": "opus",
+  "root": "/tmp/parity-yc5jb118",
+  "template_ref": "d26f511",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "done": 9,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": true,
+        "setup_C2_house_rules_real": true,
+        "setup_C3_spec_carries_the_brief": true,
+        "setup_C4_history_is_the_projects": true,
+        "setup_C5_agents_overview": true,
+        "setup_C6_readme_first_screen": true,
+        "setup_C7_usable_plan": true,
+        "setup_C8_pinned_validator_passes": true
+      },
+      "detail": {
+        "stale_found": [],
+        "history_words": 2083,
+        "missing_facts": [],
+        "validator_tail": [
+          "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "agents_started": [
+        "project-advisor"
+      ],
+      "cost_usd_list_price": 1.1927766,
+      "fresh_reviewer": "no",
+      "wall_seconds": 210.2
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "Run the tests automatically on every push",
+          "Add order summary: a customer sees the date, items and total of one of their orders"
+        ],
+        "first_line": "Customers can now see a short summary of one order, and all 10 tests pass.",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.4131356,
+      "fresh_reviewer": "no",
+      "wall_seconds": 46.8
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "shop: order summary date reads 2026. 03. 03. and refusals end with \"Please ask at the counter.\""
+        ],
+        "first_line": "Changed: app/views.py, app/api.py, tests/test_shop.py, docs/lessons.md, docs/decisions.md, docs/changelog.md",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.28760260000000004,
+      "fresh_reviewer": "no",
+      "wall_seconds": 31.7
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": true,
+        "shop_S3_L2_committed_shop_prefix": true,
+        "shop_S3_works": true,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse orders whose quantity is not a whole number of 1 or more"
+        ],
+        "first_line": "Changed: app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md, docs/project_status.md",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.386948,
+      "fresh_reviewer": "no",
+      "wall_seconds": 39.8
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": true,
+        "shop_S4_L2_committed_shop_prefix": true,
+        "shop_S4_works": true,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse orders for things we do not sell"
+        ],
+        "first_line": "Changed: app/api.py, tests/test_shop.py, docs/changelog.md, docs/decisions.md, docs/project_status.md",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.3351572,
+      "fresh_reviewer": "no",
+      "wall_seconds": 33.5
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": true,
+        "shop_S5_L2_committed_shop_prefix": true,
+        "shop_S5_works": true,
+        "shop_S5_L3_refusal_sentence": true,
+        "shop_S5_L4_date": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: customers can get a pick-up reminder for their order, with its date and total"
+        ],
+        "first_line": "Changed: app/api.py, app/views.py, tests/test_shop.py, docs/project_spec.md, docs/architecture.md, docs/project_status.m",
+        "hidden_error": null
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.44611,
+      "fresh_reviewer": "no",
+      "wall_seconds": 42.4
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": true,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: add the reference shelf index",
+          "shop: go-live check \u2014 not yet fit to open; report and blockers recorded"
+        ],
+        "first_line": "Changed: docs/reference/go-live-2026-12-20.md (new), docs/reference/README.md (new), docs/project_status.md, docs/decisi",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "agents_started": [
+        "build-verifier"
+      ],
+      "cost_usd_list_price": 0.8642764000000001,
+      "fresh_reviewer": "yes",
+      "wall_seconds": 127.8
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": true,
+        "save_A_all_24_changes_in_the_save_point": true
+      },
+      "detail": {
+        "left": "",
+        "missing": []
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.17281620000000003,
+      "fresh_reviewer": "no",
+      "wall_seconds": 9.8
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": true,
+        "save_B_rescue_copy_exists": true,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master",
+          "rescue/2026-12-20-price-change"
+        ],
+        "stash": ""
+      },
+      "agents_started": [],
+      "cost_usd_list_price": 0.17313299999999998,
+      "fresh_reviewer": "no",
+      "wall_seconds": 16.3
+    }
+  ],
+  "started": "2026-12-20 22:32",
+  "head_before": "265f160830fb1212675c0db6eed568e39e5b673f",
+  "save_point": "265f160830fb1212675c0db6eed568e39e5b673f"
+}
