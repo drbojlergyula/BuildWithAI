@@ -17,7 +17,7 @@ Time travel with a safety net. The user never loses work: before rewinding, the 
 
 1. **Show the options.** Present the recent save points as a numbered list in plain English (label + how long ago). Ask which one to return to. If the user already said (e.g. "before the payment change"), match it and confirm.
 
-2. **Check for unsaved work.** If `git status` shows uncommitted changes, offer to create a save point first (recommended) or explicitly agree with the user that those changes are abandoned.
+2. **Check for unsaved work.** The rescue copy in step 3 keeps only what was saved. If `git status` shows anything unsaved — changed files, new files — create a save point first, or name the files and get the user's explicit agreement that they are abandoned. Never rewind over unsaved work on your own judgment; say plainly what will be gone.
 
 3. **Create the rescue copy.** Before touching anything: `git branch rescue/<date>-<short-label>` on the current commit. Tell the user: "Your current state is preserved as *rescue/...* — going back is itself reversible."
 
