@@ -299,3 +299,12 @@ Instrument and rules: `bench/round7/README.md`. Candidate `adb2d88` against v3.7
 **C4.** All four failures (two per version, all on Fable) are the 2,500-word ceiling, not template history: Fable writes a longer plan. The ceiling was a poor stand-in and is the instrument's fault. Rule 3 (no release if template history is left behind) is not triggered on the substance; on the letter of "C4 in any run" it is, and that reading is the owner's call.
 
 **Limits.** One brief, two runs per cell, Claude Code only — the report that prompted this was on Codex, which this round cannot speak for.
+
+## Corrections after an outside review (2026-12-20)
+
+A review run on Codex (`review/codex-2026-12`, `reviews/codex-review.md`) challenged these results. Checked here against the saved transcripts and by re-running its controls:
+
+1. **"The per-change checker never found the four defects" (round 3) is false.** The checkers' reports and the sessions' final messages name the planted defects in session 1 (e.g. `round3old/template-v360-fable-5-2-1/S1-final_message.md`, "Problems found in the existing Phase 1 code, not fixed"). So do arms with no checker (`round3/notes-fable-5-2-1/S1-final_message.md`). The hidden tests scored whether a defect was still in the code, never whether it had been reported. What stands: the defects stayed in the code until the launch session in every version, and the cost figures. "Every arm left every plant alone until launch" is also too strong: two sequences fixed the rounding defect in session 3 while building the staff page.
+2. **The round 7 scorer accepts an empty project.** A spec of three words, one-word overview and README, and empty history files score 8 of 8 (reproduced). The eight real runs were then checked by hand: specs of 1,270–1,750 words carrying the brief's constraints (password, no payments, cancelling, phone number), plans of 8–21 stories. The reading stands for those runs; the instrument needs a bad example before it is used again.
+3. **The cost ratios of round 2 price a bundle** (verifier, challengers, team forced to one model, the template's documents), not one independent review. True, and the tables should be read that way.
+4. **Round 6 does not prove that wording "decided" the score** — the broad wording never occurred in the candidate arm, and both bug checks share one code path. The association (16 of 16) is real; the causal claim is not established.
