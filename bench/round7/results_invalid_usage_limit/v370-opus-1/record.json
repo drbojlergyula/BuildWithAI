@@ -1,0 +1,39 @@
+{
+  "arm": "v370",
+  "model": "opus",
+  "rep": 1,
+  "template_sha": "a17cc734b8c8cd7357654de451794755f3cb008b",
+  "checks": {
+    "C1_spec_marker_gone": true,
+    "C2_house_rules_real": true,
+    "C3_spec_is_the_product": true,
+    "C4_no_template_history": false,
+    "C5_agents_overview": false,
+    "C6_readme_first_screen": false,
+    "C7_lessons_ledger_clean": false,
+    "C8_validator_passes": true
+  },
+  "passed": 4,
+  "detail": {
+    "stale_found": [
+      "benchmark",
+      "challenge round",
+      "night-shift",
+      "v3."
+    ],
+    "history_words": 24003,
+    "validator_tail": [
+      "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+    ]
+  },
+  "timed_out": false,
+  "wall_seconds": 88.6,
+  "cost_usd_list_price": 0.7588336,
+  "input_tokens_all": 260451,
+  "output_tokens": 9052,
+  "history_files_read_in_full": [
+    "project_status"
+  ],
+  "agents_started": [],
+  "files_changed": 3
+}

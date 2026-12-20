@@ -1,0 +1,37 @@
+{
+  "arm": "cand",
+  "model": "opus",
+  "rep": 2,
+  "template_sha": "adb2d886eb8c39b9304957a98a105ba71eac10e1",
+  "checks": {
+    "C1_spec_marker_gone": false,
+    "C2_house_rules_real": false,
+    "C3_spec_is_the_product": false,
+    "C4_no_template_history": false,
+    "C5_agents_overview": false,
+    "C6_readme_first_screen": false,
+    "C7_lessons_ledger_clean": false,
+    "C8_validator_passes": true
+  },
+  "passed": 1,
+  "detail": {
+    "stale_found": [
+      "benchmark",
+      "challenge round",
+      "night-shift",
+      "v3."
+    ],
+    "history_words": 24451,
+    "validator_tail": [
+      "Validation passed (template mode): 14 skills, 7 agents, configs OK."
+    ]
+  },
+  "timed_out": false,
+  "wall_seconds": 31.8,
+  "cost_usd_list_price": 0.5383754,
+  "input_tokens_all": 194293,
+  "output_tokens": 3022,
+  "history_files_read_in_full": [],
+  "agents_started": [],
+  "files_changed": 0
+}

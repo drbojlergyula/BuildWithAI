@@ -13,3 +13,7 @@ Also recorded: list-price units, minutes, input tokens, and how many of the four
 1. The candidate is released only if it passes at least as many checks as v3.7.0 in total, fails none that v3.7.0 passes on both models, and costs no more.
 2. C5 and C6 are new promises of the candidate; v3.7.0 failing them is expected and is not counted as the candidate "winning" unless C1–C4, C7 and C8 also hold.
 3. If the candidate leaves template history behind (C4) in any run, it is not released as it stands.
+
+## First attempt void (13 December)
+
+Five of the eight sessions ended in under a minute with the account's weekly usage limit, and the other three ran into it; none of it is counted (`results_invalid_usage_limit/`). One check was corrected before the re-run, from what the void run showed: `challenge round` is dropped from the stale-history words, because a real project plan may rightly name it for an irreversible story. The rules above are unchanged. A run whose final message is a usage-limit notice is void and repeated.

@@ -10,7 +10,7 @@ sys.path.insert(0, str(BENCH / "round2"))
 from run_seq import OWNER_AWAY, redact, sh  # noqa: E402
 
 HISTORY = ("decisions", "changelog", "brainstorm", "project_status")
-STALE = ("v3.", "benchmark", "challenge round", "night-shift")
+STALE = ("v3.", "benchmark", "night-shift")
 
 
 def words(p):
