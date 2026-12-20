@@ -10,6 +10,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## v3.7.1 — 2026-12-20: Defects found by an outside review
+
+Every item was reported by a review run on Codex, reproduced here, fixed, and tested against a deliberately broken example that now runs in CI.
+
+### Fixed
+- **Setup from a written brief skipped part of the writing.** That route jumped over the step that turns the template into the project, so a new project kept the template's README and overview. Both routes now write the same files. Measured on eight setup runs: 32 of 32 checks against v3.7.0's 25, at 12% more cost — the cost of the two files being written.
+- **Risk triggers missed new and staged files.** A plain `git diff` shows neither, so a brand-new sign-in file tripped nothing. The triggers now start from everything the change touches.
+- **`save-point` showed twenty changed files and staged all of them; `go-back` could rewind over unsaved work.** The whole list is shown and anything that does not belong is asked about; unsaved work is saved or named before a rewind.
+- **A sentence mentioning the "untouched" marker put a finished project back into template mode.** Only the marker as a comment opening a line counts now, in the welcome hook and the validator.
+- **The validator passed with the setup workflow, the welcome script or a rule missing.** It now fails, naming what the core points to and cannot find.
+
+### Added
+- **`.agents/skills`** — a link to the workflows, so Codex lists them. On Windows it needs symlinks enabled in git. Not yet tried on Copilot, which reads both folders.
+- **A same-session role is never called independent.** Where an assistant can start a fresh context, the checker runs there; where it cannot, the hand-off says the independent check is still owed.
+
+### Not changed
+Setup still has the assistant open the template's history files on some models; it leaves nothing behind (checked), so no saving is claimed. The night shift is unchanged and is not supported unattended on Codex.
+
 ## 2026-12-20 — Corrections after a first-use report and an outside review (no release)
 
 Two reports from Codex — a first-use field report and a full review — were checked claim by claim against the repository and the benchmark transcripts.
