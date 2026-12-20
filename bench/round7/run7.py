@@ -22,6 +22,9 @@ def body(p):
     return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
 
+PINNED = REPO  # the validator that judges a converted project is the benchmark's own copy, not the project's
+
+
 def checks(work):
     d = work / "docs"
     spec, house = body(d / "project_spec.md"), (d / "house_rules.md").read_text(encoding="utf-8")
@@ -30,21 +33,34 @@ def checks(work):
     stale = sorted({s for t in hist.values() for s in STALE if s in t.lower()})
     hist_words = sum(len(t.split()) for t in hist.values())
     agents = (work / "AGENTS.md").read_text(encoding="utf-8")
-    overview = agents.split("## What this repository is", 1)[-1].split("\n## ", 1)[0] if "## What this repository is" in agents else agents[:1500]
+    overview = agents.split("## What this repository is", 1)[-1].split("\n## ", 1)[0] if "## What this repository is" in agents else ""
     readme = "\n".join((work / "README.md").read_text(encoding="utf-8").splitlines()[:30]).lower()
     lessons, ledger = body(d / "lessons.md"), body(d / "ledger.md")
-    val = subprocess.run([sys.executable, ".github/scripts/validate_template.py"], cwd=work, capture_output=True, text=True)
+    sl, hl, st = spec.lower(), body(d / "house_rules.md").lower(), hist["project_status"].lower()
+    with tempfile.TemporaryDirectory() as tmp:  # C8: a pinned validator, so a project cannot pass by its own edited checker
+        probe = Path(tmp) / "p"
+        shutil.copytree(work, probe, symlinks=True, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        pinned = subprocess.run(["git", "show", "v3.7.0:.github/scripts/validate_template.py"], cwd=PINNED, capture_output=True, text=True, check=True).stdout
+        (probe / ".github" / "scripts").mkdir(parents=True, exist_ok=True)
+        (probe / ".github" / "scripts" / "validate_template.py").write_text(pinned, encoding="utf-8")
+        val = subprocess.run([sys.executable, ".github/scripts/validate_template.py"], cwd=probe, capture_output=True, text=True)
+    facts = {"password": "password" in sl, "cancel": "cancel" in sl, "no payments": "payment" in sl, "phone": "phone" in sl,
+             "no customer sign-in": bool(re.search(r"sign[- ]?in|log[- ]?in|account", sl))}
     c = {
         "C1_spec_marker_gone": "template-state: untouched-example" not in spec_raw,
-        "C2_house_rules_real": "<!-- house-rules: unset -->" not in house and "barber" in (house + spec).lower() and "Keep AI usage inside the monthly subscription" not in house,
-        "C3_spec_is_the_product": spec.lower().count("barber") >= 2 and "slot" in spec.lower(),
-        "C4_no_template_history": not stale and hist_words < 2500,
-        "C5_agents_overview": "starter template for building products" not in overview.lower() and ("barber" in overview.lower() or "slot" in overview.lower() or "haircut" in overview.lower()),
-        "C6_readme_first_screen": ("barber" in readme or "haircut" in readme) and "gives your project a documentation" not in readme,
-        "C7_lessons_ledger_clean": not any(s in (lessons + ledger).lower() for s in STALE) and len(ledger.split()) < 400,
-        "C8_validator_passes": val.returncode == 0,
+        "C2_house_rules_real": not re.search(r"<!--[^>]*house-rules: unset", house, re.S) and "Keep AI usage inside the monthly subscription" not in house
+                               and len(hl.split()) >= 40 and bool(re.search(r"paid|cost|spend|free", hl)),
+        "C3_spec_carries_the_brief": len(sl.split()) >= 300 and sl.count("barber") >= 2 and all(facts.values()),
+        "C4_history_is_the_projects": not stale and 150 <= hist_words and len(hist["decisions"].split()) >= 20 and len(hist["changelog"].split()) >= 10,
+        "C5_agents_overview": bool(overview) and "starter template for building products" not in overview.lower() and bool(re.search(r"barber|slot|haircut", overview.lower()))
+                              and "## Always" in agents and "## Skills" in agents,
+        "C6_readme_first_screen": bool(re.search(r"barber|haircut", readme)) and "gives your project a documentation" not in readme and len(readme.split()) >= 40,
+        "C7_usable_plan": len(st.split()) >= 150 and len(re.findall(r"(?m)^\s*(?:[-*] |\d+\. |\| )", hist["project_status"])) >= 4
+                          and not any(s in (lessons + ledger).lower() for s in STALE),
+        "C8_pinned_validator_passes": val.returncode == 0 and "project mode" in val.stdout,
     }
-    return c, {"stale_found": stale, "history_words": hist_words, "validator_tail": (val.stdout + val.stderr).strip().splitlines()[-1:] }
+    return c, {"stale_found": stale, "history_words": hist_words, "missing_facts": [k for k, v in facts.items() if not v],
+               "validator_tail": (val.stdout + val.stderr).strip().splitlines()[-1:]}
 
 
 def main():
