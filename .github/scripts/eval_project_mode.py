@@ -34,7 +34,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SENTINEL = "template-state: untouched-example"
+SENTINEL = "template-state: untouched-example"  # active only as "<!-- " + SENTINEL at the start of a line
 NESTED = "BUILDWITHAI_EVAL_NESTED"  # set when control 6 runs this eval on a copy
 
 
@@ -159,6 +159,35 @@ with tempfile.TemporaryDirectory() as tmp:
         code, out = run_validator(bad)
         if code == 0 or expect not in out:
             failures.append(f"negative control passed — a learned skill that {label} must fail in project mode:\n{out}")
+
+    # 3c. Negative controls for missing parts and for the mode marker: each was
+    #     once accepted (found by an outside review, 2026-12-20).
+    def drop(rel):
+        def go(repo):
+            target = repo / rel
+            shutil.rmtree(target) if target.is_dir() else target.unlink()
+        return go
+    for label, breakit, expect in (
+        ("has lost the setup workflow", drop(".claude/skills/start"), "lists the skill 'start'"),
+        ("has lost the welcome script", drop(".claude/hooks/session-start.sh"), "session-start.sh, which does not exist"),
+        ("has lost a rule the core points to", drop(".claude/rules/house-rules.md"), "house-rules.md, which does not exist"),
+    ):
+        if not (ROOT / ".claude" / "skills" / "start").is_dir():
+            notes.append(f"missing-part control skipped: this repo {label} already")
+            continue
+        bad = copy_repo("missing-" + label.split()[-1])
+        breakit(bad)
+        code, out = run_validator(bad)
+        if code == 0 or expect not in out:
+            failures.append(f"negative control passed — a repo that {label} must fail:\n{out}")
+    prose = copy_repo("marker-in-prose")
+    make_project(prose)
+    spec_file = prose / "docs" / "project_spec.md"
+    if spec_file.is_file():
+        spec_file.write_text(spec_file.read_text(encoding="utf-8") + "\nWe removed " + SENTINEL + " yesterday.\n", encoding="utf-8")
+        code, out = run_validator(prose)
+        if code != 0 or "project mode" not in out:
+            failures.append(f"a project whose spec only mentions the marker in a sentence must stay in project mode:\n{out}")
 
     # 4 + 5. Negative controls for the handoff contract: a verifier that has lost
     #    its NOT VERIFIABLE verdict must fail — as the repo stands (4) and as a

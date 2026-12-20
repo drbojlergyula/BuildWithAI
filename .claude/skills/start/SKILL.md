@@ -15,19 +15,13 @@ Run once, at the very beginning of a new project, before any code is written. If
 
 ## Steps
 
-### Phase 0 — Read the template
+### Phase 0 — Read the shape, not the history
 
-Before asking anything, silently read and understand:
+Before asking anything, silently read:
 
-- `CLAUDE.md` — project guidance and tool registry
-- `docs/project_spec.md` — product requirements template
-- `docs/architecture.md` — system design template
-- `docs/brainstorm.md` — ideation scratchpad template
-- `docs/project_status.md` — milestone tracking template
-- `docs/changelog.md` — version history template
-- `docs/house_rules.md` — the owner's non-negotiables template
-- `docs/decisions.md` — one-line decision log template
-- The skill and agent rosters in `AGENTS.md` — do **not** read every file in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6, and reading eleven skill files burns tokens the user is paying for
+- `AGENTS.md` — the core and the skill and agent rosters. Do **not** open the files in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6
+- `docs/project_spec.md`, `docs/architecture.md`, `docs/house_rules.md` — in full: these are the shapes you will fill in
+- `docs/project_status.md`, `docs/decisions.md`, `docs/changelog.md`, `docs/brainstorm.md`, `docs/lessons.md` — **the header comment at the top and the headings only**. What sits below is the template's own history. None of it is this project's plan, milestone, budget, decision or benchmark, and Phase 5 replaces it. Do not brief it as if it were the project's
 
 You now understand the full shape of what needs to be filled in. Keep this in mind throughout the interview.
 
@@ -46,7 +40,7 @@ When that happens, run **profile-driven setup** instead of Phases 1–5:
 
 1. **Read the source as the interview's answers.** Map what it gives you onto the same questions Phases 1–5 would ask: what is being built, for whom, constraints, tempo, non-negotiables.
 2. **Everything the source does not answer becomes a numbered assumption** — all of them at the top of `docs/brainstorm.md`, plus one `ASSUMPTION — review me` line in `docs/decisions.md`. This is the whole trick: a question the owner is not there to answer becomes a thirty-second review item, not a stalled setup and not a silent guess.
-3. **Stay inside the mandate.** Write the docs, the profile, and the plan. Do **not** create new skills or agents — Phase 6 authorises that only when the owner identifies a repeating task, and in this mode there is no owner in the room to identify one; propose them in the brainstorm instead. If the plan depends on an external fact the source cannot supply (a course's credit weight, a platform's pricing, a deadline), a bounded fact-check is allowed and must be flagged as owner-added scope in the handover.
+3. **Write the files exactly as Phase 5 lists them — every numbered step, the overview and the README included.** This route skips the interview, never the writing. Stay inside the mandate: the docs, the profile, and the plan. Do **not** create new skills or agents — Phase 6 authorises that only when the owner identifies a repeating task, and in this mode there is no owner in the room to identify one; propose them in the brainstorm instead. If the plan depends on an external fact the source cannot supply (a course's credit weight, a platform's pricing, a deadline), a bounded fact-check is allowed and must be flagged as owner-added scope in the handover.
 4. **Say the ceiling out loud** in the wrap-up: *an interview-free setup is exactly as good as the source it read.* Where the source is thick — facts, constraints, working style — the docs are concrete. Where it is thin, the output is assumption, and the numbered list says exactly where.
 
 Then continue at Phase 6.
@@ -163,7 +157,7 @@ Adjust based on feedback. Keep iterating until the user says the plan looks good
 
 Once the user approves the iteration plan, update all project files to reflect the real product. Replace all example content, **including deleting the `template-state: untouched-example` sentinel comment at the top of `docs/project_spec.md`** — that marker is how the welcome hook and skills know the template is untouched.
 
-Update these files in order:
+Update these files in order — on both routes, the interview and the written brief. The four history files — brainstorm, project status, changelog, decisions — are **written whole**: keep the header comment, replace everything under it. None of the template's entries may survive into the project.
 
 1. **`docs/brainstorm.md`** — clear the example content; add any open questions or undecided ideas that came up during the interview under Active Ideas.
 
@@ -181,7 +175,7 @@ Update these files in order:
 
 4. **`docs/project_status.md`** — set up milestones matching the iteration plan (MVP, v1.0, v2.0+). Mark all as Not Started.
 
-5. **`docs/changelog.md`** — add the first entry: project initialized, date, summary of what was decided.
+5. **`docs/changelog.md`** — one entry, and nothing else under the header: project initialized, date, summary of what was decided.
 
 6. **`docs/house_rules.md`** — **delete the `house-rules: unset` marker** and replace the example with the user's real non-negotiables from the interview (budget ceiling, never-without-asking list, always rules, tone). Keep it under ~10 rules.
 
@@ -189,7 +183,9 @@ Update these files in order:
 
 8. **`docs/lessons.md` and `docs/ledger.md`** — clear the template's own rows from both; leave the headings. Then write into `docs/lessons.md` anything the owner already corrected or insisted on during this interview that is not a house rule.
 
-9. **The assistant-facing overview files** — update the Overview section of `CLAUDE.md` (and `AGENTS.md` if this repo has one) to describe the real product. The tools sections do not need changing — the AI team applies to every project.
+9. **The overview the assistants read** — in `AGENTS.md`, replace the paragraph under `## What this repository is` with two or three sentences on the real product and who it is for (the sentence about the untouched-template marker goes too). Nothing else in `AGENTS.md` changes, and `CLAUDE.md` needs no edit — it imports `AGENTS.md`.
+
+10. **`README.md`** — it still describes the template. Replace it with a short one for this product: what it is, how to start it, how to check it works — filled in as far as the plan allows, the rest marked "not built yet". Keep one closing line linking to the BuildWithAI template it was made from.
 
 After writing all files, tell the user what was updated and what they should review.
 

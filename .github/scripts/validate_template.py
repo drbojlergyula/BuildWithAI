@@ -95,6 +95,32 @@ for script in (ROOT / ".claude" / "hooks").glob("*.sh"):
     if not script.stat().st_mode & 0o111:
         errors.append(f"{script.relative_to(ROOT)}: not executable (chmod +x)")
 
+# --- Scripts the configs run must exist (both modes)
+for rel in (".claude/settings.json", ".claude/hooks/hooks.json"):
+    cfg = ROOT / rel
+    if cfg.is_file():
+        for ref in sorted(set(re.findall(r"\.claude/[\w./-]+\.sh", cfg.read_text(encoding="utf-8")))):
+            if not (ROOT / ref).is_file():
+                errors.append(f"{rel}: runs {ref}, which does not exist")
+
+# --- Files the core points at must exist (both modes)
+core = ROOT / "AGENTS.md"
+if core.is_file():
+    core_text = core.read_text(encoding="utf-8")
+    for ref in sorted(set(re.findall(r"`(\.claude/[\w./-]+\.(?:md|sh|json))`", core_text))):
+        if not (ROOT / ref).is_file():
+            errors.append(f"AGENTS.md: points to {ref}, which does not exist")
+    table = core_text.split("## Skills", 1)[-1].split("\n## ", 1)[0] if "## Skills" in core_text else ""
+    for row in re.findall(r"(?m)^\| (`[^|]+) \|", table):
+        for name in re.findall(r"`([a-z][a-z0-9-]+)`", row):
+            if not (ROOT / ".claude" / "skills" / name / "SKILL.md").is_file():
+                errors.append(f"AGENTS.md: lists the skill '{name}', but .claude/skills/{name}/SKILL.md does not exist")
+
+# --- The Codex skills link must resolve when it is there (both modes)
+codex_link = ROOT / ".agents" / "skills"
+if (ROOT / ".agents").exists() and not any(codex_link.glob("*/SKILL.md")):
+    errors.append(".agents/skills does not resolve into .claude/skills — on Windows, enable symlinks in git or copy the folder")
+
 # --- Plugin default locations (root symlinks) must resolve
 for link, probe in (("agents", "project-advisor.md"), ("output-styles", "founder.md")):
     link_path = ROOT / link
@@ -127,7 +153,8 @@ for path in ROOT.rglob("*"):
 SENTINEL = "template-state: untouched-example"
 spec = ROOT / "docs" / "project_spec.md"
 hook = ROOT / ".claude" / "hooks" / "session-start.sh"
-IS_TEMPLATE = spec.is_file() and SENTINEL in spec.read_text(encoding="utf-8")
+# Only the marker as a comment opening a line counts — a sentence that mentions it does not.
+IS_TEMPLATE = spec.is_file() and re.search(r"(?m)^<!-- " + re.escape(SENTINEL), spec.read_text(encoding="utf-8")) is not None
 
 # --- Migration files must be named vX.Y.Z.md and non-empty (both modes)
 migrations_dir = ROOT / ".claude" / "migrations"

@@ -6,7 +6,7 @@ Project instructions for AI coding assistants ([AGENTS.md standard](https://agen
 
 ## What this repository is
 
-A starter template for building products with AI coding assistants: documents that serve as the project's memory, and a team of skills and agents. If `docs/project_spec.md` still carries the `template-state: untouched-example` marker, the template is untouched — welcome the user and offer the `start` workflow before anything else.
+A starter template for building products with AI coding assistants: documents that serve as the project's memory, and a team of skills and agents. If `docs/project_spec.md` still opens with the `<!-- template-state: untouched-example` comment, the template is untouched (the words in a sentence do not count) — welcome the user and offer the `start` workflow before anything else.
 
 ## The project's memory
 
@@ -66,7 +66,7 @@ Workflows live in `.claude/skills/<name>/SKILL.md` ([Agent Skills](https://agent
 
 ## The team
 
-Agents live in `.claude/agents/`. Claude Code runs them as separate subagents; any other assistant adopts the agent's file as a role and labels that work `same-session role`. Routine work runs on a mid-tier model; `project-advisor` and `owner-proxy` on your strongest.
+Agents live in `.claude/agents/`. Claude Code runs them as separate subagents. In any other assistant: if it can start a fresh context that has not seen the building (Codex can, when asked), run the `build-verifier` and the `challenger` there; otherwise adopt the agent's file as a role and label that work `same-session role`. A same-session role is never called independent — say the independent check is still owed. Routine work runs on a mid-tier model; `project-advisor` and `owner-proxy` on your strongest.
 
 | Agent | Job |
 |---|---|

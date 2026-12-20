@@ -30,7 +30,7 @@ It is built and measured on Claude Code first. Because your team may not all use
 | Standard | What it does here | Who reads it |
 |---|---|---|
 | **AGENTS.md** | The project's canonical instructions | Codex, Copilot, Cursor, Zed, Jules, … (Claude Code via `CLAUDE.md` import) |
-| **Agent Skills** (`.claude/skills/`) | The guided workflows — one definition, every tool | Claude Code and Copilot find the folder themselves; Codex and others are led to each workflow file by `AGENTS.md` |
+| **Agent Skills** (`.claude/skills/`) | The guided workflows — one definition, every tool | Claude Code and Copilot find the folder themselves; Codex through the `.agents/skills` link; others are led to each file by `AGENTS.md` |
 | **Subagents** (`.claude/agents/`) | The AI team — native in Claude Code, role instructions everywhere else | All, per AGENTS.md |
 
 Clone it. Say hello. See what happens.
@@ -108,7 +108,7 @@ Open the folder in VS Code (**File → Open Folder**).
 | Tool | Do this |
 |---|---|
 | Claude Code | Just open it — the template greets you and offers `/start` |
-| Codex | Open the repository folder itself, not the folder above it, and say: "Read AGENTS.md and start project setup". The workflows will not appear in Codex's skill list — it looks in a different folder — and no welcome runs on its own |
+| Codex | Open the repository folder itself, not the folder above it, and say: "Read AGENTS.md and start project setup". No welcome runs on its own. The workflows are listed through the `.agents/skills` link; on Windows that link needs symlinks enabled in git (`git config core.symlinks true` before cloning) |
 | GitHub Copilot | Run the `start` skill, or say "start project setup" |
 
 Your assistant interviews you about your idea (5–10 minutes), fills in every project document, proposes a stack and an MVP plan, then introduces your AI team.
@@ -248,7 +248,7 @@ BuildWithAI/
 
 Repos grow. When yours starts hosting more than one project, **`/add-project`** converts it into a **portfolio**: every project self-contained in `projects/<name>/` with its own full brain (spec, status, decisions, scorecard), and one shared root layer — your `standards.md` (the taste that travels with you) and a `portfolio_status.md` index. Sessions load the root plus the *active* project only, so context cost never grows with project count. Night shifts stay project-scoped; multi-project nights are an earned rung, like everything else. The conversion is opt-in, owner-present, and honest about the one hard part: moving code can break builds, so the build is proven green before the conversion counts as done.
 
-The plugin is versioned (currently `3.7.0`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
+The plugin is versioned (currently `3.7.1`); when you update this repo and bump the version, everyone who installed it gets the update via `/plugin update`.
 
 ### Keeping projects up to date
 
@@ -301,7 +301,7 @@ We would rather tell you than have you find out.
 Earlier versions of this template kept a hand-written workflow document plus per-tool adapter files. The industry has since standardized, so this template now has **one definition of everything**:
 
 - `AGENTS.md` is the single source of project instructions — most assistants read it natively; Claude Code imports it via `CLAUDE.md`.
-- Workflows are **skills** in `.claude/skills/` — Claude Code and Copilot discover that folder natively. Codex looks for skills in `.agents/skills/` and does not list these; it reaches them through the table in `AGENTS.md`, which names each workflow and where its file is.
+- Workflows are **skills** in `.claude/skills/` — Claude Code and Copilot discover that folder natively. Codex looks for skills in `.agents/skills/`, so the template ships that folder as a link to the same files; where the link is not followed, the table in `AGENTS.md` names each workflow and where its file is.
 - The AI team lives in `.claude/agents/` — Claude Code runs them as true subagents (own context, scoped tools, persistent memory); other assistants adopt them as role instructions, as directed by `AGENTS.md`.
 
 Same behavior, a fraction of the files, and nothing to keep in sync by hand.

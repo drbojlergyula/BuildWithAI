@@ -16,7 +16,7 @@ EOF
 # Single source of truth for "untouched template": the sentinel comment at the
 # top of docs/project_spec.md. /start and /adopt-project remove it when they
 # write the real spec. Skills reference the same marker.
-elif [ -f "$SPEC" ] && grep -q "template-state: untouched-example" "$SPEC"; then
+elif [ -f "$SPEC" ] && grep -q '^<!-- template-state: untouched-example' "$SPEC"; then
   cat <<'EOF'
 {"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"TEMPLATE STATE: untouched — this repository still contains the template's example project. If the user has not asked for something specific, warmly welcome them, mention that this template ships with a ready-made AI team (advisor, spec reviewer, build verifier, research analyst, a builder for delegated stories, a challenger who reviews risky changes, and an owner-proxy deputy for autonomous night shifts) and guided workflows, and suggest running /start to set up their real project (about 5-10 minutes). Offer it — do not run it unprompted."}}
 EOF

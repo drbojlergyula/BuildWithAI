@@ -11,13 +11,13 @@ A fast, safe "save game" for the whole project. No git knowledge needed. (For a 
 
 ## Current state
 
-- Changes since last save: !`git status --short 2>/dev/null | head -20`
+- Changes since last save: !`git status --short 2>/dev/null`
 - Recent save points: !`git log --oneline -5 2>/dev/null || echo "(no save points yet)"`
 
 ## Steps
 
 1. If there are no changes to save, say so ("Everything is already saved — last save point: [message]") and stop.
-2. Stage all changes (`git add -A`) — but if anything looks like a secret (`.env`, keys, credentials), stop and warn the user before committing anything, exactly as `/update-docs-and-commit` would.
+2. Read the **whole** list of changes first. If something in it does not belong to this work — files from another task, large data, generated output that should be ignored — name it and ask before including it. Then stage what belongs (`git add -A` when everything does) — but if anything looks like a secret (`.env`, keys, credentials), stop and warn the user before committing anything, exactly as `/update-docs-and-commit` would.
 3. Commit with a clear label: use the user's label if given, otherwise write one that describes the state in plain words ("Order form working, confirmation message added").
 4. Confirm in one friendly line: "💾 Save point created: *[label]*. You can always come back to this exact state with `/go-back`."
 
