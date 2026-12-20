@@ -20,7 +20,7 @@ An outside idea (one agent with playbooks, corrections feeding the playbook) was
 ## 2026-12-01 — Benchmark round 5, and v3.7.0 against its predecessors (no release)
 
 - **Unspoken corrections:** v3.7.0 kept 40 of 44, a plain assistant with a notes paragraph 30, v3.2.2 21, a plain assistant 15.
-- **Defects, on v3.2.2, v3.6.0 and v3.7.0:** all shipped with none open; the per-change checker of the older versions never found the defects in old code. v3.7.0 did it at about 40% less cost than v3.2.2 and a third of v3.6.0's.
+- **Defects, on v3.2.2, v3.6.0 and v3.7.0:** all shipped with none open; the older versions' per-change checker reported the defects in old code early, as did arms with no checker; in every version they were removed at launch. *(Corrected 2026-12-20: this line first said the checker "never found" them — the scoring had counted what was still in the code, not what was reported.)* v3.7.0 did it at about 40% less cost than v3.2.2 and a third of v3.6.0's.
 - A deeper audit of 52 saved end states found one defect, in a plain-assistant run.
 - The README's table of what is proven is updated to match. Data: `bench/RESULTS.md` on the `bench` branch.
 
