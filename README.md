@@ -25,7 +25,7 @@ Most project knowledge lives in one place: someone's head. When they are sick, y
 
 This template gives every project a brain. Every decision, idea, and change lives in AI-readable Markdown, structured from day one. The result is one prompt that answers everything: **"put me in context."**
 
-And because your team may not all use the same AI tool, everything here is built on the open standards all major assistants now share:
+It is built and measured on Claude Code first. Because your team may not all use the same AI tool, it rests on the open standards the major assistants share — but on Codex and Copilot some parts are weaker today (no automatic welcome, no built-in independent checker, and Codex does not list the workflows by itself):
 
 | Standard | What it does here | Who reads it |
 |---|---|---|

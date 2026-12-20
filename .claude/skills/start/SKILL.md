@@ -15,13 +15,19 @@ Run once, at the very beginning of a new project, before any code is written. If
 
 ## Steps
 
-### Phase 0 — Read the shape, not the history
+### Phase 0 — Read the template
 
-Before asking anything, silently read:
+Before asking anything, silently read and understand:
 
-- `AGENTS.md` — the core and the skill and agent rosters. Do **not** open the files in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6
-- `docs/project_spec.md`, `docs/architecture.md`, `docs/house_rules.md` — in full: these are the shapes you will fill in
-- `docs/project_status.md`, `docs/decisions.md`, `docs/changelog.md`, `docs/brainstorm.md`, `docs/lessons.md` — **the header comment and the headings only** (the first fifteen lines or so of each). What sits below is the template's own history, tens of thousands of words of it. None of it is this project's plan, milestone, budget, decision or benchmark, and Phase 5 clears it. Do not read it and do not brief it
+- `CLAUDE.md` — project guidance and tool registry
+- `docs/project_spec.md` — product requirements template
+- `docs/architecture.md` — system design template
+- `docs/brainstorm.md` — ideation scratchpad template
+- `docs/project_status.md` — milestone tracking template
+- `docs/changelog.md` — version history template
+- `docs/house_rules.md` — the owner's non-negotiables template
+- `docs/decisions.md` — one-line decision log template
+- The skill and agent rosters in `AGENTS.md` — do **not** read every file in `.claude/skills/` and `.claude/agents/`; the rosters are enough to introduce the team in Phase 6, and reading eleven skill files burns tokens the user is paying for
 
 You now understand the full shape of what needs to be filled in. Keep this in mind throughout the interview.
 
@@ -157,7 +163,7 @@ Adjust based on feedback. Keep iterating until the user says the plan looks good
 
 Once the user approves the iteration plan, update all project files to reflect the real product. Replace all example content, **including deleting the `template-state: untouched-example` sentinel comment at the top of `docs/project_spec.md`** — that marker is how the welcome hook and skills know the template is untouched.
 
-Update these files in order. The four history files — brainstorm, project status, changelog, decisions — are **written whole, not edited**: keep the header comment, replace everything under it. You have not read the template's entries in them and you do not need to; none may survive into the project.
+Update these files in order:
 
 1. **`docs/brainstorm.md`** — clear the example content; add any open questions or undecided ideas that came up during the interview under Active Ideas.
 
@@ -175,7 +181,7 @@ Update these files in order. The four history files — brainstorm, project stat
 
 4. **`docs/project_status.md`** — set up milestones matching the iteration plan (MVP, v1.0, v2.0+). Mark all as Not Started.
 
-5. **`docs/changelog.md`** — one entry, and nothing else under the header: project initialized, date, summary of what was decided.
+5. **`docs/changelog.md`** — add the first entry: project initialized, date, summary of what was decided.
 
 6. **`docs/house_rules.md`** — **delete the `house-rules: unset` marker** and replace the example with the user's real non-negotiables from the interview (budget ceiling, never-without-asking list, always rules, tone). Keep it under ~10 rules.
 
@@ -183,9 +189,7 @@ Update these files in order. The four history files — brainstorm, project stat
 
 8. **`docs/lessons.md` and `docs/ledger.md`** — clear the template's own rows from both; leave the headings. Then write into `docs/lessons.md` anything the owner already corrected or insisted on during this interview that is not a house rule.
 
-9. **The overview the assistants read** — in `AGENTS.md`, replace the paragraph under `## What this repository is` with two or three sentences on the real product and who it is for (the sentence about the untouched-template marker goes too). Nothing else in `AGENTS.md` changes, and `CLAUDE.md` needs no edit — it imports `AGENTS.md`.
-
-10. **`README.md`** — it still describes the template. Replace it with a short one for this product: what it is, how to start it, how to check it works — filled in as far as the plan allows, the rest marked "not built yet". Keep one closing line linking to the BuildWithAI template it was made from.
+9. **The assistant-facing overview files** — update the Overview section of `CLAUDE.md` (and `AGENTS.md` if this repo has one) to describe the real product. The tools sections do not need changing — the AI team applies to every project.
 
 After writing all files, tell the user what was updated and what they should review.
 

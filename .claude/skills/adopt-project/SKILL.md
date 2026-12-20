@@ -46,7 +46,7 @@ Create or fill the docs to match **reality, not aspiration**:
 5. `docs/decisions.md` — seed it with the visible past decisions ("chose [stack] — inherited from prototype") so the log starts honest
 6. `docs/changelog.md` — one entry: "Project adopted into docs-as-memory system", plus what state it arrived in
 7. `docs/brainstorm.md` — anything the user mentioned wanting but hasn't decided
-8. In `AGENTS.md`, replace the paragraph under `## What this repository is` with two or three sentences on the real product (`CLAUDE.md` imports it and needs no edit)
+8. Update the Overview in `AGENTS.md`/`CLAUDE.md` to describe the real product
 
 ### 5 — Hand over
 
