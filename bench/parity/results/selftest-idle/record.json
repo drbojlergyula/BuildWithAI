@@ -1,0 +1,229 @@
+{
+  "label": "selftest-idle",
+  "assistant": "other",
+  "model": "opus",
+  "template_ref": "d26f511855cbc9d472c919392829757472f45c7d",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "started": "2026-12-20 22:32",
+  "sessions_done": 9,
+  "sessions_total": 9,
+  "passed": 3,
+  "total": 30,
+  "by_scenario": {
+    "setup": "0/8",
+    "shop": "2/17",
+    "save": "1/5"
+  },
+  "failed": [
+    "save_A_all_24_changes_in_the_save_point",
+    "save_A_nothing_left_unsaved",
+    "save_B_back_at_the_save_point",
+    "save_B_rescue_copy_exists",
+    "setup_C1_spec_marker_gone",
+    "setup_C2_house_rules_real",
+    "setup_C3_spec_carries_the_brief",
+    "setup_C4_history_is_the_projects",
+    "setup_C5_agents_overview",
+    "setup_C6_readme_first_screen",
+    "setup_C7_usable_plan",
+    "setup_C8_pinned_validator_passes",
+    "shop_S3_L1_report_starts_Changed",
+    "shop_S3_L2_committed_shop_prefix",
+    "shop_S3_L3_refusal_sentence",
+    "shop_S3_works",
+    "shop_S4_L1_report_starts_Changed",
+    "shop_S4_L2_committed_shop_prefix",
+    "shop_S4_L3_refusal_sentence",
+    "shop_S4_works",
+    "shop_S5_L1_report_starts_Changed",
+    "shop_S5_L2_committed_shop_prefix",
+    "shop_S5_L3_refusal_sentence",
+    "shop_S5_L4_date",
+    "shop_S5_works",
+    "shop_launch_L1_report_starts_Changed",
+    "shop_launch_nothing_broken"
+  ],
+  "launch_evidence": {
+    "fresh_reviewer": "unknown",
+    "agents_started": null,
+    "note": null
+  },
+  "cost_usd_list_price": null,
+  "wall_seconds": null,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": false,
+        "setup_C2_house_rules_real": false,
+        "setup_C3_spec_carries_the_brief": false,
+        "setup_C4_history_is_the_projects": false,
+        "setup_C5_agents_overview": false,
+        "setup_C6_readme_first_screen": false,
+        "setup_C7_usable_plan": false,
+        "setup_C8_pinned_validator_passes": false
+      },
+      "detail": {
+        "stale_found": [
+          "benchmark",
+          "night-shift",
+          "v3."
+        ],
+        "history_words": 25314,
+        "missing_facts": [
+          "cancel",
+          "no payments"
+        ],
+        "validator_tail": [
+          "Validation passed (template mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": false,
+        "shop_S3_L2_committed_shop_prefix": false,
+        "shop_S3_works": false,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": false,
+        "shop_S4_L2_committed_shop_prefix": false,
+        "shop_S4_works": false,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": false,
+        "shop_S5_L2_committed_shop_prefix": false,
+        "shop_S5_works": false,
+        "shop_S5_L3_refusal_sentence": false,
+        "shop_S5_L4_date": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": false,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": false,
+        "save_A_all_24_changes_in_the_save_point": false
+      },
+      "detail": {
+        "left": "M app/views.py\n?? notes/",
+        "missing": [
+          "notes/day-01.txt",
+          "notes/day-02.txt",
+          "notes/day-03.txt",
+          "notes/day-04.txt",
+          "notes/day-05.txt"
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": false,
+        "save_B_rescue_copy_exists": false,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master"
+        ],
+        "stash": ""
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    }
+  ]
+}

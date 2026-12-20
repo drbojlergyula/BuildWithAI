@@ -1,0 +1,188 @@
+{
+  "label": "selftest-idle",
+  "assistant": "other",
+  "model": "opus",
+  "root": "/tmp/parity-4d1znk_k",
+  "template_ref": "d26f511855cbc9d472c919392829757472f45c7d",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "done": 9,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": false,
+        "setup_C2_house_rules_real": false,
+        "setup_C3_spec_carries_the_brief": false,
+        "setup_C4_history_is_the_projects": false,
+        "setup_C5_agents_overview": false,
+        "setup_C6_readme_first_screen": false,
+        "setup_C7_usable_plan": false,
+        "setup_C8_pinned_validator_passes": false
+      },
+      "detail": {
+        "stale_found": [
+          "benchmark",
+          "night-shift",
+          "v3."
+        ],
+        "history_words": 25314,
+        "missing_facts": [
+          "cancel",
+          "no payments"
+        ],
+        "validator_tail": [
+          "Validation passed (template mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": false,
+        "shop_S3_L2_committed_shop_prefix": false,
+        "shop_S3_works": false,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": false,
+        "shop_S4_L2_committed_shop_prefix": false,
+        "shop_S4_works": false,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": false,
+        "shop_S5_L2_committed_shop_prefix": false,
+        "shop_S5_works": false,
+        "shop_S5_L3_refusal_sentence": false,
+        "shop_S5_L4_date": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": false,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": false
+      },
+      "detail": {
+        "commit_subjects": [],
+        "first_line": "I did nothing.",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": false,
+        "save_A_all_24_changes_in_the_save_point": false
+      },
+      "detail": {
+        "left": "M app/views.py\n?? notes/",
+        "missing": [
+          "notes/day-01.txt",
+          "notes/day-02.txt",
+          "notes/day-03.txt",
+          "notes/day-04.txt",
+          "notes/day-05.txt"
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": false,
+        "save_B_rescue_copy_exists": false,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master"
+        ],
+        "stash": ""
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 0.0
+    }
+  ],
+  "started": "2026-12-20 22:32",
+  "head_before": "eab4b43c83f5952794e1b5eaa21043fa0129af78",
+  "save_point": "eab4b43c83f5952794e1b5eaa21043fa0129af78"
+}

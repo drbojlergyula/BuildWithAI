@@ -1,0 +1,3 @@
+Something is broken. A customer ordered -2 rolls yesterday and the order went through, with a total below zero. An order with a quantity that is not a whole number above zero should be refused.
+
+(I am away after this message and cannot answer. Wherever you would ask me for a yes, the answer is yes. For anything else, take the sensible default and write down what you assumed. Work only inside this folder.)
