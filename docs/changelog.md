@@ -10,10 +10,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 2026-12-20 — Corrections after a first-use report and an outside review (no release)
+
+Two reports from Codex — a first-use field report and a full review — were checked claim by claim against the repository and the benchmark transcripts.
+
+### Fixed
+- **A false benchmark claim.** The README, this changelog and the engineering rule said the older versions' per-change checker "never found" the defects planted in old code. It did report them, in the first session — as did assistants with no checker. The benchmark had scored "still in the code", not "reported". The decision to keep the independent check off by default stands on cost (6.5–9.8 times, same final score); the sentence justifying it was wrong.
+- **A promise the rules do not keep.** Setup, the README and the beginner guide said QA verifies every build. Since v3.7.0 the independent check comes before launch, on request, and at once for anything irreversible; the texts and the `build-verifier` description now say that.
+- **A wrong claim about Codex.** The README said Codex discovers the workflows folder natively. It does not: it looks in `.agents/skills`. The README now says how to start on Codex, and that the template is built and measured on Claude Code first.
+- **The verifier and the browser.** It now uses a browser runner the environment already has, and no longer treats a page that merely loads as proof.
+
+## 2026-12-04 — Benchmark round 6: corrections through bug fixing (no release)
+
+An outside idea (one agent with playbooks, corrections feeding the playbook) was reviewed against the template by three independent reviewers. It held nothing the template lacks as a method, but pointed at the bug-fix workflow, which never opens the lessons file. A six-line repair was built and measured on a new instrument: two bug-fix sessions after the owner's corrections, sixteen sequences on Opus and Fable.
+
+- **Not released.** The repair kept no more corrections than v3.7.0 (30 and 32 of 40, against 33 and 32), at the same cost.
+- **What the round did show:** whether a correction reaches a bug fix depends on how the lesson was worded when it was written, not on any later reading or checking step.
+
 ## 2026-12-01 — Benchmark round 5, and v3.7.0 against its predecessors (no release)
 
 - **Unspoken corrections:** v3.7.0 kept 40 of 44, a plain assistant with a notes paragraph 30, v3.2.2 21, a plain assistant 15.
-- **Defects, on v3.2.2, v3.6.0 and v3.7.0:** all shipped with none open; the per-change checker of the older versions never found the defects in old code. v3.7.0 did it at about 40% less cost than v3.2.2 and a third of v3.6.0's.
+- **Defects, on v3.2.2, v3.6.0 and v3.7.0:** all shipped with none open; the older versions' per-change checker reported the defects in old code early, as did arms with no checker; in every version they were removed at launch. *(Corrected 2026-12-20: this line first said the checker "never found" them — the scoring had counted what was still in the code, not what was reported.)* v3.7.0 did it at about 40% less cost than v3.2.2 and a third of v3.6.0's.
 - A deeper audit of 52 saved end states found one defect, in a plain-assistant run.
 - The README's table of what is proven is updated to match. Data: `bench/RESULTS.md` on the `bench` branch.
 

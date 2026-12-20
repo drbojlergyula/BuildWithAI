@@ -203,13 +203,13 @@ This is the reveal. Introduce the team that now works for the user. Present it w
 >
 > 🧭 **project-advisor** — your senior advisor. Reviews the whole project, surfaces blind spots, and tells you what to focus on next. It remembers its past advice between sessions.
 > 🔍 **spec-reviewer** — your requirements analyst. Checks the spec for gaps before you build, so problems get caught on paper instead of in code.
-> ✅ **build-verifier** — your QA engineer. After something is built, it independently tests that the feature actually does what the spec says.
+> ✅ **build-verifier** — your QA engineer. Starts with a clean head, runs what was built and proves it does what the spec says — before launch, whenever you ask, and at once for anything that cannot be undone.
 > 🌐 **research-analyst** — your market researcher. Investigates competitors, pricing, technology choices, or anything else on the live web, and files a cited brief.
 > 🔨 **builder** — your implementer. Takes one packaged story and builds exactly that, with evidence to show for it.
 > 🥊 **challenger** — your devil's advocate. When a change touches something that matters — sign-in, people's data, money — two or three of these read it from different angles, without seeing each other's notes, and say what could go wrong before it ships.
 > 🌙 **owner-proxy** — your deputy. When you let the project work overnight, this one answers the questions in your place — only what your documents prove, and everything else waits for you.
 >
-> And your shortcut commands: `/build-next` builds the next planned feature (and has QA verify it), `/save-point` and `/go-back` are your save game and rewind, `/new-feature` adds to the plan, `/update-docs-and-commit` saves progress with fresh docs, `/put-me-in-context` briefs anyone instantly, `/doc-sync-check` keeps the docs honest, `/fix-bug` when something breaks, and `/go-live` when you're ready to launch.
+> And your shortcut commands: `/build-next` builds the next planned feature and proves it by running it, `/save-point` and `/go-back` are your save game and rewind, `/new-feature` adds to the plan, `/update-docs-and-commit` saves progress with fresh docs, `/put-me-in-context` briefs anyone instantly, `/doc-sync-check` keeps the docs honest, `/fix-bug` when something breaks, and `/go-live` when you're ready to launch.
 
 Do not list more than this now — the rest is introduced when it becomes useful, not on day one. Mention in one closing line only that they exist: `/night-shift` for unattended work while they sleep, `/template-update` to pull in template improvements later, `/adopt-project` for bringing other existing code into this system, and `/add-project` if this repo ever hosts more than one project.
 
@@ -245,7 +245,7 @@ Confirm everything is done. Give the user a clear next step:
 > 3. Ask me to "run the spec-reviewer agent" — it checks the spec for gaps while they are still cheap to fix on paper. (If you took the advisor review above, this is the quick second opinion on the spec itself.)
 >
 > **When you are ready to build:**
-> 4. Type `/build-next` — I'll build the first feature in the plan and have your QA engineer verify it works.
+> 4. Type `/build-next` — I'll build the first feature in the plan, run it, and show you the proof. Say "check it independently" whenever you want the QA engineer on it; it comes on its own before launch.
 >
 > **As you go:**
 > - `/build-next` to keep shipping the plan, one verified feature at a time

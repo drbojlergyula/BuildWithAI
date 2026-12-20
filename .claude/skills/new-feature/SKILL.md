@@ -34,7 +34,7 @@ If the user provided a description as an argument, treat it as the answer to "wh
    - If related undecided ideas exist in `docs/brainstorm.md`, resolve or link them.
 
 6. **Confirm and offer next steps.** Tell the user what changed, then offer:
-   - `/build-next` — build it now, verified by QA
+   - `/build-next` — build it now, proven by running it
    - "Review first" — run the spec-reviewer agent to sanity-check the addition
 
 ## Rules

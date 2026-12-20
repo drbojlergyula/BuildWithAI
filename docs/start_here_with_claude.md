@@ -43,7 +43,7 @@ Your daily rhythm is one command:
 /build-next
 ```
 
-Claude picks the next feature from your plan, builds it, has your QA agent independently verify it actually works, and tells you what's next. You can also just describe things in plain English:
+Claude picks the next feature from your plan, builds it, runs it to prove it works, and tells you what's next. Your QA agent checks independently before launch, and whenever you ask. You can also just describe things in plain English:
 
 > "Make the confirmation message friendlier."
 > "Run the project advisor — what should I focus on next?"
