@@ -7,7 +7,7 @@
      Per the documentation conventions: completed phases get ONE summary line —
      full detail lives in docs/changelog.md. -->
 
-**Last Updated:** December 1, 2026 (v3.7.0 — a short core: always-loaded text cut from about 6,900 words to about 1,150; an everyday change now costs 1.48× a plain run, was 2.79×)
+**Last Updated:** December 21, 2026 (v3.7.1 released; Claude Code and Codex scored the same on 29 of 30 parity checks. v3.7.0 — a short core: always-loaded text cut from about 6,900 words to about 1,150; an everyday change now costs 1.48× a plain run, was 2.79×)
 **Project Start:** April 2026
 
 ---
@@ -58,7 +58,8 @@ One line each — the full story is in `docs/changelog.md`.
 - ✅ Core slimmed (v3.7.0): an everyday change 2.79× → 1.48× a plain run; the team still starts where it should
 - ✅ Benchmark rounds 2–4 run and published on the `bench` branch (multi-session memory, defects, corrections)
 - ✅ v3.7.0 rebuilt on the results: checks at the gate, lessons file, hire cards and daytime ledger removed
-- Merge the current branch on the owner's word, then tag `v3.7.0`
+- ✅ v3.7.0 and v3.7.1 released (v3.7.1: defects from an outside review)
+- ✅ Parity suite: Claude Code and Codex equal on 29 of 30 checks; night shift and Codex's launch reviewer not measured
 - **Measure what is still unmeasured:** a large project, a correction the owner never spells out, the night shift
 - *Paused until then:* the verification record in `/go-live` and scheduled runs (fleet-loop steps 5 and 6)
 - **Watch the first twenty learned skills in real projects** — fewer than half used a second time, or one found weakening a check, and the feature goes

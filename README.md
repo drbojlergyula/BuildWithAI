@@ -25,7 +25,7 @@ Most project knowledge lives in one place: someone's head. When they are sick, y
 
 This template gives every project a brain. Every decision, idea, and change lives in AI-readable Markdown, structured from day one. The result is one prompt that answers everything: **"put me in context."**
 
-It is built and measured on Claude Code first. Because your team may not all use the same AI tool, it rests on the open standards the major assistants share — but on Codex and Copilot some parts are weaker today (no automatic welcome, no built-in independent checker, and Codex does not list the workflows by itself):
+It is built on Claude Code first, and measured on Claude Code and Codex. On the same nine sessions — setting a project up from a brief, building, fixing bugs, a launch check, saving and going back — the two scored the same on 29 of 30 checks in December 2026: 27 passed by both every time, 2 missed by both (a correction given about one screen was not carried to another). Not measured on Codex: the night shift, and whether the reviewer at the launch check starts from a fresh context. Copilot is not measured at all. Codex and Copilot run no automatic welcome. Because your team may not all use the same AI tool, the template rests on the open standards the major assistants share:
 
 | Standard | What it does here | Who reads it |
 |---|---|---|

@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 2026-12-21 — Codex measured against Claude Code (no release)
+
+- **README: the Codex claim now says what was measured.** Nine sessions, thirty checks, two passes each: 27 checks passed by both every time, 2 missed by both, 1 within chance. Named as not measured: the night shift, Codex's launch reviewer, Copilot. Results on the `bench` branch.
+
 ## v3.7.1 — 2026-12-20: Defects found by an outside review
 
 Every item was reported by a review run on Codex, reproduced here, fixed, and tested against a deliberately broken example that now runs in CI.
