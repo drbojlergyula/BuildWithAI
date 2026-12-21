@@ -33,7 +33,7 @@ One principle: **the team may learn how to do things; it may never rewrite what 
 
 ## Hires
 
-**The standing team** — `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder`, `challenger` — ships with the template. Anything else in `.claude/agents/` is a hire.
+**The standing team** — `project-advisor`, `spec-reviewer`, `build-verifier`, `research-analyst`, `owner-proxy`, `builder`, `challenger` — ships with the template. Anything else in `.claude/agents/` is a hire. After adding, renaming or removing an agent, run `python3 .github/scripts/sync_codex_agents.py` so Codex sees the same team.
 
 - **A hire happens when the owner asks for one** ("hire me someone for X"). Say in three lines what it is for, which tools it gets and which model, and create the file on the owner's yes. The session does not propose hires on its own. (Unattended, the only path is the night's specialist test in `night-shift`: proxy-ruled, provisional, ratified by merge.)
 - **Bounds, no exceptions:** tools no wider than the `builder`'s · no `memory` · an explicit `model` — `sonnet` unless the owner says otherwise, never `inherit` · never a verifier or a judge · a new file only, replacing and shadowing nothing.

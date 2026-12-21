@@ -81,7 +81,7 @@ for agent in agents:
             errors.append(f"{agent.relative_to(ROOT)}: missing '{field}' in frontmatter")
 
 # --- JSON configs must parse
-for rel in (".claude/settings.json", ".claude/hooks/hooks.json",
+for rel in (".claude/settings.json", ".claude/hooks/hooks.json", ".codex/hooks.json",
             ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
     path = ROOT / rel
     if path.is_file():
@@ -96,7 +96,7 @@ for script in (ROOT / ".claude" / "hooks").glob("*.sh"):
         errors.append(f"{script.relative_to(ROOT)}: not executable (chmod +x)")
 
 # --- Scripts the configs run must exist (both modes)
-for rel in (".claude/settings.json", ".claude/hooks/hooks.json"):
+for rel in (".claude/settings.json", ".claude/hooks/hooks.json", ".codex/hooks.json"):
     cfg = ROOT / rel
     if cfg.is_file():
         for ref in sorted(set(re.findall(r"\.claude/[\w./-]+\.sh", cfg.read_text(encoding="utf-8")))):
@@ -155,6 +155,22 @@ spec = ROOT / "docs" / "project_spec.md"
 hook = ROOT / ".claude" / "hooks" / "session-start.sh"
 # Only the marker as a comment opening a line counts — a sentence that mentions it does not.
 IS_TEMPLATE = spec.is_file() and re.search(r"(?m)^<!-- " + re.escape(SENTINEL), spec.read_text(encoding="utf-8")) is not None
+
+# --- Codex's agent files must match the one definition in .claude/agents/.
+# The template fails on a mismatch; a project is only told, because its team is its own.
+if (ROOT / ".codex").is_dir():
+    sync = ROOT / ".github" / "scripts" / "sync_codex_agents.py"
+    if not sync.is_file():
+        errors.append(".codex/ is present but .github/scripts/sync_codex_agents.py is missing")
+    else:
+        import subprocess
+        res = subprocess.run([sys.executable, str(sync), "--check"], capture_output=True, text=True)
+        if res.returncode:
+            lines = [l for l in res.stdout.splitlines() if l.strip()]
+            if IS_TEMPLATE:
+                errors.extend(lines)
+            else:
+                print("Note — Codex does not see the same team as Claude Code:\n  " + "\n  ".join(lines))
 
 # --- Migration files must be named vX.Y.Z.md and non-empty (both modes)
 migrations_dir = ROOT / ".claude" / "migrations"

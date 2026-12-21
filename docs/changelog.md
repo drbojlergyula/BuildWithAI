@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## Unreleased — Codex gets the team and the welcome in its own structure (candidate, not yet tried on Codex)
+
+### Added
+- **`.codex/agents/`** — the seven agents by name, for Codex. Each file is a pointer to the one definition in `.claude/agents/`, written by `.github/scripts/sync_codex_agents.py`; the validator fails the template if the two fall out of step, and only tells a project.
+- **`.codex/hooks.json`** — the same welcome script, on Codex's session start. Codex runs it only in a trusted project, after the hook has been reviewed with `/hooks`.
+
 ## 2026-12-21 — Codex measured against Claude Code (no release)
 
 - **README: the Codex claim now says what was measured.** Nine sessions, thirty checks, two passes each: 27 checks passed by both every time, 2 missed by both, 1 within chance. Named as not measured: the night shift, Codex's launch reviewer, Copilot. Results on the `bench` branch.

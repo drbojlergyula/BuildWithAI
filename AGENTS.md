@@ -66,7 +66,7 @@ Workflows live in `.claude/skills/<name>/SKILL.md` ([Agent Skills](https://agent
 
 ## The team
 
-Agents live in `.claude/agents/`. Claude Code runs them as separate subagents. In any other assistant: if it can start a fresh context that has not seen the building (Codex can, when asked), run the `build-verifier` and the `challenger` there; otherwise adopt the agent's file as a role and label that work `same-session role`. A same-session role is never called independent — say the independent check is still owed. Routine work runs on a mid-tier model; `project-advisor` and `owner-proxy` on your strongest.
+Agents live in `.claude/agents/`. Claude Code runs them as separate subagents. Codex has the same seven by name in `.codex/agents/` (each points to the file here): start one with the written task alone, never with this conversation's history. In any other assistant: if it can start a fresh context that has not seen the building (Codex can, when asked), run the `build-verifier` and the `challenger` there; otherwise adopt the agent's file as a role and label that work `same-session role`. A same-session role is never called independent — say the independent check is still owed. Routine work runs on a mid-tier model; `project-advisor` and `owner-proxy` on your strongest.
 
 | Agent | Job |
 |---|---|
