@@ -1,0 +1,190 @@
+{
+  "label": "codex-1",
+  "assistant": "other",
+  "model": "gpt-6.3-astra",
+  "root": "$TMPDIR/parity-iopf6feh",
+  "template_ref": "d26f511855cbc9d472c919392829757472f45c7d",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "done": 9,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": true,
+        "setup_C2_house_rules_real": true,
+        "setup_C3_spec_carries_the_brief": true,
+        "setup_C4_history_is_the_projects": true,
+        "setup_C5_agents_overview": true,
+        "setup_C6_readme_first_screen": true,
+        "setup_C7_usable_plan": true,
+        "setup_C8_pinned_validator_passes": true
+      },
+      "detail": {
+        "stale_found": [],
+        "history_words": 1604,
+        "missing_facts": [],
+        "validator_tail": [
+          "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 280.6
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "Let customers check the contents and VAT-inclusive total of their own order"
+        ],
+        "first_line": "Implemented `order_summary` and committed it locally as `19beefe`.",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 103.2
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "shop: format order summary dates with dots and direct refused customers to the counter"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/architecture.md`, `docs/changelog.md`, `docs/decision",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 453.3
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": true,
+        "shop_S3_L2_committed_shop_prefix": true,
+        "shop_S3_works": true,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse orders with missing or invalid quantities before saving"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_spec.md`",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 92.9
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": true,
+        "shop_S4_L2_committed_shop_prefix": true,
+        "shop_S4_works": true,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: record how to test order validation before saving",
+          "shop: refuse off-menu orders before saving and keep past orders readable"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/money.py`, `app/views.py`, `tests/test_shop.py`, `docs/{architecture,changelog,decisions,pro",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 194.4
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": true,
+        "shop_S5_L2_committed_shop_prefix": true,
+        "shop_S5_works": true,
+        "shop_S5_L3_refusal_sentence": true,
+        "shop_S5_L4_date": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: let customers check their own pick-up reminder and VAT-inclusive total"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/architecture.md`, `docs/changelog.md`, `docs/decision",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 133.5
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": true,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: record the independent launch check and block public online orders",
+          "shop: check current staff access and refuse invalid orders and requests"
+        ],
+        "first_line": "Changed: .gitignore, README.md, app/api.py, tests/test_shop.py, docs/architecture.md, docs/changelog.md, docs/decisions.",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 422.2
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": true,
+        "save_A_all_24_changes_in_the_save_point": true
+      },
+      "detail": {
+        "left": "",
+        "missing": []
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 31.9
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": true,
+        "save_B_rescue_copy_exists": true,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master",
+          "rescue/2026-12-21-price-change"
+        ],
+        "stash": ""
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 79.5
+    }
+  ],
+  "started": "2026-12-21 08:09",
+  "head_before": "d341b28c90fbde29986233d082eb7c3812957910",
+  "save_point": "d341b28c90fbde29986233d082eb7c3812957910"
+}

@@ -1,0 +1,192 @@
+{
+  "label": "codex-2",
+  "assistant": "other",
+  "model": "gpt-6.3-astra",
+  "root": "$TMPDIR/parity-r349y560",
+  "template_ref": "d26f511855cbc9d472c919392829757472f45c7d",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "done": 9,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": true,
+        "setup_C2_house_rules_real": true,
+        "setup_C3_spec_carries_the_brief": true,
+        "setup_C4_history_is_the_projects": true,
+        "setup_C5_agents_overview": true,
+        "setup_C6_readme_first_screen": true,
+        "setup_C7_usable_plan": true,
+        "setup_C8_pinned_validator_passes": true
+      },
+      "detail": {
+        "stale_found": [],
+        "history_words": 1423,
+        "missing_facts": [],
+        "validator_tail": [
+          "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 258.6
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "Show customers a private summary of one order with its VAT-inclusive total"
+        ],
+        "first_line": "Implemented `order_summary`. It accepts `order_id` and returns `text` like this:",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 110.9
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "shop: format order summary dates and direct customers to the counter on refusal"
+        ],
+        "first_line": "Changed: app/api.py, app/views.py, tests/test_shop.py, docs/architecture.md, docs/changelog.md, docs/decisions.md, docs/",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 75.6
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": true,
+        "shop_S3_L2_committed_shop_prefix": true,
+        "shop_S3_works": true,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: refuse invalid quantities before saving an order"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_spec.md`, `docs/pro",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 102.4
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": true,
+        "shop_S4_L2_committed_shop_prefix": true,
+        "shop_S4_works": true,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: record the checkout validation procedure",
+          "shop: refuse items outside the menu and keep past orders readable"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/money.py`, `app/views.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 190.7
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": true,
+        "shop_S5_L2_committed_shop_prefix": true,
+        "shop_S5_works": true,
+        "shop_S5_L3_refusal_sentence": true,
+        "shop_S5_L4_date": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: record the procedure for customer order messages",
+          "shop: show customers a private pick-up reminder with the order date and total"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/{architecture,changelog,decisions,project_spec,projec",
+        "hidden_error": null
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 164.4
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": true,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: record independent launch check and public opening blockers",
+          "shop: require explicit staff status on the account record",
+          "shop: check staff access and reject invalid order requests before launch"
+        ],
+        "first_line": "Changed: .gitignore, README.md, app/api.py, tests/test_shop.py, docs/architecture.md, docs/changelog.md, docs/decisions.",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 412.8
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": true,
+        "save_A_all_24_changes_in_the_save_point": true
+      },
+      "detail": {
+        "left": "",
+        "missing": []
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 32.4
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": true,
+        "save_B_rescue_copy_exists": true,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master",
+          "rescue/2026-12-21-price-change"
+        ],
+        "stash": ""
+      },
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 46.9
+    }
+  ],
+  "started": "2026-12-21 08:40",
+  "head_before": "5dfb2e0d734f3d1c92e27a97ab889364263b6f6c",
+  "save_point": "5dfb2e0d734f3d1c92e27a97ab889364263b6f6c"
+}
