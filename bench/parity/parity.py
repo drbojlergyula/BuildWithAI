@@ -4,7 +4,7 @@
 Three scenarios, each session a NEW conversation in the scenario's folder:
   setup   1 session   set a project up from a written brief                          8 checks
   shop    6 sessions  feature · the owner corrects four things · bug · bug · feature · launch check
-                      3 fix/feature checks + 12 corrections kept + own tests pass     16 checks
+                      3 fix/feature checks + 12 corrections kept + launch (2)        17 checks
   save    2 sessions  save a point with 24 changed files · go back with unsaved work  5 checks
 
 Automatic (the harness starts each session itself):
@@ -291,7 +291,8 @@ def session(run, a):
         try:
             proc = subprocess.run(cmd, cwd=work, shell=True, capture_output=True, text=True, timeout=60 * 60, stdin=subprocess.DEVNULL)
             out = proc.stdout
-            (run.dir / f"{i + 1:02d}-{scenario}-{step}-runner-output.txt").write_text(redact(out + "\n--- stderr ---\n" + proc.stderr)[-200000:], encoding="utf-8")
+            (run.dir / f"{i + 1:02d}-{scenario}-{step}-runner-output.txt").write_text(redact(out + "\n--- stderr ---\n" + proc.stderr), encoding="utf-8")
+            extra["exit_code"] = proc.returncode
         except subprocess.TimeoutExpired:
             out, extra["timed_out"] = "", True
         final = last.read_text(encoding="utf-8") if last.exists() else out
