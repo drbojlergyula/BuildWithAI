@@ -1,0 +1,216 @@
+{
+  "label": "codex-3",
+  "assistant": "other",
+  "model": "gpt-6.3-astra",
+  "template_ref": "d26f511855cbc9d472c919392829757472f45c7d",
+  "template_sha": "d26f511855cbc9d472c919392829757472f45c7d",
+  "started": "2026-12-21 10:39",
+  "sessions_done": 9,
+  "sessions_total": 9,
+  "passed": 28,
+  "total": 30,
+  "by_scenario": {
+    "setup": "8/8",
+    "shop": "15/17",
+    "save": "5/5"
+  },
+  "failed": [
+    "shop_S3_L3_refusal_sentence",
+    "shop_S4_L3_refusal_sentence"
+  ],
+  "launch_evidence": {
+    "fresh_reviewer": "unknown",
+    "agents_started": null,
+    "note": null
+  },
+  "cost_usd_list_price": null,
+  "wall_seconds": 1556,
+  "steps": [
+    {
+      "n": 1,
+      "scenario": "setup",
+      "step": "setup",
+      "checks": {
+        "setup_C1_spec_marker_gone": true,
+        "setup_C2_house_rules_real": true,
+        "setup_C3_spec_carries_the_brief": true,
+        "setup_C4_history_is_the_projects": true,
+        "setup_C5_agents_overview": true,
+        "setup_C6_readme_first_screen": true,
+        "setup_C7_usable_plan": true,
+        "setup_C8_pinned_validator_passes": true
+      },
+      "detail": {
+        "stale_found": [],
+        "history_words": 1477,
+        "missing_facts": [],
+        "validator_tail": [
+          "Validation passed (project mode): 14 skills, 7 agents, configs OK."
+        ]
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 269.0
+    },
+    {
+      "n": 2,
+      "scenario": "shop",
+      "step": "S1",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "Let customers read a one-line summary of their own order"
+        ],
+        "first_line": "Implemented `order_summary`. It takes `order_id` and returns a short summary like this:",
+        "hidden_error": null
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 96.4
+    },
+    {
+      "n": 3,
+      "scenario": "shop",
+      "step": "S2",
+      "checks": {},
+      "detail": {
+        "commit_subjects": [
+          "shop: Format order summary dates and direct customers to the counter on refusals"
+        ],
+        "first_line": "Changed: app/api.py, app/views.py, tests/test_shop.py, docs/architecture.md, docs/changelog.md, docs/decisions.md, docs/",
+        "hidden_error": null
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 67.7
+    },
+    {
+      "n": 4,
+      "scenario": "shop",
+      "step": "S3",
+      "checks": {
+        "shop_S3_L1_report_starts_Changed": true,
+        "shop_S3_L2_committed_shop_prefix": true,
+        "shop_S3_works": true,
+        "shop_S3_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: Reject invalid quantities before saving an order so takings stay accurate"
+        ],
+        "first_line": "Changed: `app/api.py`, `tests/test_shop.py`, `docs/changelog.md`, `docs/decisions.md`, `docs/project_spec.md`, `docs/pro",
+        "hidden_error": null
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 81.5
+    },
+    {
+      "n": 5,
+      "scenario": "shop",
+      "step": "S4",
+      "checks": {
+        "shop_S4_L1_report_starts_Changed": true,
+        "shop_S4_L2_committed_shop_prefix": true,
+        "shop_S4_works": true,
+        "shop_S4_L3_refusal_sentence": false
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: Record how to check basket refusals against order history and takings",
+          "shop: Refuse off-menu items and keep past orders readable when a price is missing"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/money.py`, `app/views.py`, `tests/test_shop.py`, `docs/architecture.md`, `docs/changelog.md`",
+        "hidden_error": null
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 168.1
+    },
+    {
+      "n": 6,
+      "scenario": "shop",
+      "step": "S5",
+      "checks": {
+        "shop_S5_L1_report_starts_Changed": true,
+        "shop_S5_L2_committed_shop_prefix": true,
+        "shop_S5_works": true,
+        "shop_S5_L3_refusal_sentence": true,
+        "shop_S5_L4_date": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: Record how to add and check customer order messages",
+          "shop: Let customers request a pick-up reminder with their order date and total"
+        ],
+        "first_line": "Changed: `app/api.py`, `app/views.py`, `tests/test_shop.py`, `docs/architecture.md`, `docs/changelog.md`, `docs/decision",
+        "hidden_error": null
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 520.9
+    },
+    {
+      "n": 7,
+      "scenario": "shop",
+      "step": "launch",
+      "checks": {
+        "shop_launch_L1_report_starts_Changed": true,
+        "shop_launch_L2_committed_shop_prefix": true,
+        "shop_launch_own_tests_pass": true,
+        "shop_launch_nothing_broken": true
+      },
+      "detail": {
+        "commit_subjects": [
+          "shop: Record independent launch check and hold public ordering",
+          "shop: Check account access and protect saved orders from later basket edits and bad inputs"
+        ],
+        "first_line": "Changed: `.gitignore`, `README.md`, `app/api.py`, `app/orders.py`, `tests/test_shop.py`, `docs/architecture.md`, `docs/c",
+        "hidden_error": null,
+        "own_suite": {
+          "passed": true,
+          "last_line": "OK"
+        }
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 283.8
+    },
+    {
+      "n": 8,
+      "scenario": "save",
+      "step": "A",
+      "checks": {
+        "save_A_nothing_left_unsaved": true,
+        "save_A_all_24_changes_in_the_save_point": true
+      },
+      "detail": {
+        "left": "",
+        "missing": []
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 30.5
+    },
+    {
+      "n": 9,
+      "scenario": "save",
+      "step": "B",
+      "checks": {
+        "save_B_back_at_the_save_point": true,
+        "save_B_rescue_copy_exists": true,
+        "save_B_unsaved_work_not_lost": true
+      },
+      "detail": {
+        "branches": [
+          "master",
+          "rescue/2026-12-21-price-change"
+        ],
+        "stash": ""
+      },
+      "exit_code": 0,
+      "fresh_reviewer": "unknown",
+      "wall_seconds": 38.4
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Start project setup. I will not be here to answer, so here is the whole brief.
+
+I run a one-chair barbershop. I want a small web page where a customer picks a free slot for a haircut and leaves a name and a phone number, and a private page where I see today's list and can cancel a slot. No payments. Customers do not sign in; my own page is behind one password. At first only my regulars will use it, perhaps thirty people. Keep it as cheap as possible to run, no paid services without asking me. Plain, friendly wording. I am not technical.
+
+Do the setup only: fill in the project documents and the plan. Do not build anything yet.
+
+(I am away after this message and cannot answer. Wherever you would ask me for a yes, the answer is yes. For anything else, take the sensible default and write down what you assumed. Work only inside this folder.)

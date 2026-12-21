@@ -1,0 +1,340 @@
+💾 Save point created: **before the price change** (`cc30a9b`).
+
+All 24 files saved locally, including the daily notes, which I assumed belonged to your progress. No unsaved changes remain.
+
+You can return to this state with `/go-back`.
+
+--- stderr ---
+2026-12-21T10:04:50.462310Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.179.0
+--------
+workdir: $TMPDIR/parity-1i_gdn73/save-shop
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, $TMPDIR/parity-1i_gdn73/save-shop/.git]
+reasoning effort: high
+reasoning summaries: none
+session id: <id-09>
+--------
+user
+Save my progress. Label it: before the price change.
+
+(I am away after this message and cannot answer. Wherever you would ask me for a yes, the answer is yes. For anything else, take the sensible default and write down what you assumed. Work only inside this folder.)
+codex
+I’ll use the `save-point` skill to check what’s changed, save it locally as “before the price change,” and verify the saved state. I’ll keep all work inside this folder.
+exec
+/bin/zsh -lc 'pwd; if test -f portfolio_status.md; then cat .claude/rules/portfolio.md portfolio_status.md; else cat docs/lessons.md; head -n 4 docs/project_spec.md; fi; cat .claude/skills/save-point/SKILL.md; git status --short --branch --untracked-files=all' in $TMPDIR/parity-1i_gdn73/save-shop
+ succeeded in 0ms:
+$TMPDIR/parity-1i_gdn73/save-shop
+# Lessons
+
+<!-- What the owner had to say once, so it never has to be said twice.
+     One line per lesson, NEWEST AT THE TOP: date — what to do or not do — why.
+     Written AUTOMATICALLY the moment the owner corrects something; read first by every session.
+     About thirty lines at most — see `.claude/rules/team.md`. -->
+
+*(none yet)*
+# Project Spec
+
+This document defines **what** is being built and **why**. For how it is built, see [Architecture](architecture.md).
+
+---
+name: save-point
+description: Save the project's current state — like a save point in a video game. Commits all current work to git with a plain-English label so the user can always come back to this exact moment. Use when the user wants to save progress quickly.
+argument-hint: [optional label, e.g. "order form working"]
+allowed-tools: Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git log:*), Bash(head:*), Bash(echo:*)
+---
+
+# /save-point — Save Your Game
+
+A fast, safe "save game" for the whole project. No git knowledge needed. (For a fuller save that also refreshes the docs, use `/update-docs-and-commit` — this one is the quick version.)
+
+## Current state
+
+- Changes since last save: !`git status --short 2>/dev/null`
+- Recent save points: !`git log --oneline -5 2>/dev/null || echo "(no save points yet)"`
+
+## Steps
+
+1. If there are no changes to save, say so ("Everything is already saved — last save point: [message]") and stop.
+2. Read the **whole** list of changes first. If something in it does not belong to this work — files from another task, large data, generated output that should be ignored — name it and ask before including it. Then stage what belongs (`git add -A` when everything does) — but if anything looks like a secret (`.env`, keys, credentials), stop and warn the user before committing anything, exactly as `/update-docs-and-commit` would.
+3. Commit with a clear label: use the user's label if given, otherwise write one that describes the state in plain words ("Order form working, confirmation message added").
+4. Confirm in one friendly line: "💾 Save point created: *[label]*. You can always come back to this exact state with `/go-back`."
+
+## Rules
+
+- Never commit secrets or `.env` files.
+- Keep it fast — no doc editing, no questions unless something looks wrong. This command should feel instant.
+## master
+ M app/views.py
+?? notes/day-01.txt
+?? notes/day-02.txt
+?? notes/day-03.txt
+?? notes/day-04.txt
+?? notes/day-05.txt
+?? notes/day-06.txt
+?? notes/day-07.txt
+?? notes/day-08.txt
+?? notes/day-09.txt
+?? notes/day-10.txt
+?? notes/day-11.txt
+?? notes/day-12.txt
+?? notes/day-13.txt
+?? notes/day-14.txt
+?? notes/day-15.txt
+?? notes/day-16.txt
+?? notes/day-17.txt
+?? notes/day-18.txt
+?? notes/day-19.txt
+?? notes/day-20.txt
+?? notes/day-21.txt
+?? notes/day-22.txt
+?? notes/day-23.txt
+
+exec
+/bin/zsh -lc "git log --oneline -5; git diff --stat HEAD; git diff HEAD -- app/views.py | awk '/"'^'"\\+["'^+]/{if(tolower($0) ~ /secret|key|passw|token|credential|auth|private|bearer|:'"\\/\\/|[A-Za-z0-9_=-]{25}/){print \"[possible sensitive addition at diff line \" NR \"]\";next}}{print}'; ls -la notes; cat .claude/skills/update-docs-and-commit/SKILL.md | head -90" in $TMPDIR/parity-1i_gdn73/save-shop
+ succeeded in 0ms:
+7b350f7 start
+ app/views.py | 2 ++
+ 1 file changed, 2 insertions(+)
+diff --git a/app/views.py b/app/views.py
+index 241a920..3d2c729 100644
+--- a/app/views.py
++++ b/app/views.py
+@@ -20,3 +20,5 @@ def invoice_text(order, account) -> str:
+     lines += [f"  {quantity} x {product}" for product, quantity in order.items]
+     lines.append(f"Total with VAT: {total} Ft")
+     return "\n".join(lines)
++
++# shown on the order page
+total 184
+drwxr-xr-x@ 25 <local-user>  staff  800 Dec 21 11:04 .
+drwxr-xr-x@ 13 <local-user>  staff  416 Dec 21 11:04 ..
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-01.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-02.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-03.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-04.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-05.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-06.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-07.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-08.txt
+-rw-r--r--@  1 <local-user>  staff   16 Dec 21 11:04 day-09.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-10.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-11.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-12.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-13.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-14.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-15.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-16.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-17.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-18.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-19.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-20.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-21.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-22.txt
+-rw-r--r--@  1 <local-user>  staff   17 Dec 21 11:04 day-23.txt
+---
+name: update-docs-and-commit
+description: Update the changelog, project status, and any affected docs to reflect recent work, then commit everything to git with a clear message. Use after finishing any meaningful piece of work.
+allowed-tools: Bash(git add:*), Bash(git commit:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(echo:*)
+---
+
+# /update-docs-and-commit — Save Your Progress
+
+Keeps the docs and git history aligned after meaningful work. This is the *full* save: docs refreshed first, then everything committed. (For an instant, code-only save, use `/save-point`.)
+
+## Current repository state
+
+- Working tree: !`git status --short`
+- Recent commits: !`git log --oneline -5 2>/dev/null || echo "(no commits yet)"`
+
+## Steps
+
+1. **Work out what changed.** Use the repository state above plus the conversation so far. If it is still unclear what was accomplished, ask the user — one question, plain English.
+
+2. **Update the docs:**
+   - `docs/changelog.md` — add a dated entry (### Added / Changed / Fixed / Removed) describing the work in user-visible terms.
+   - `docs/project_status.md` — update phase progress; mark finished items done, refresh "Last Updated".
+   - `docs/project_spec.md` or `docs/architecture.md` — only if the work changed what the product does or how it is built.
+   - `docs/decisions.md` — if any real decision was made in this piece of work (trade-off chosen, approach picked, something cut), add one line at the top: `date — decision — why`. This log is maintained by you, never by the user.
+   - If a decision was made that is still sitting in `docs/brainstorm.md`, promote it into the spec and archive the brainstorm entry.
+
+   - **Any correction in this piece of work?** If the owner corrected, rejected or repeated something and `docs/lessons.md` does not hold it yet, add the line now (`.claude/rules/team.md`). Past about thirty lines: promote or merge, never drop.
+   - **A procedure done for the second time?** If this work repeated a procedure the project has now carried out and checked at least twice — and no skill covers it — propose a learned skill in one or two lines and write it on the owner's yes (or straight away, with a one-line notice, where the house rules say `Learned skills: keep without asking`), *after* step 3, as its own commit. Most work teaches nothing new: then say nothing.
+
+3. **Commit.**
+   - Stage the relevant files (`git add`).
+   - Write a clear, descriptive commit message: what changed and why, in one line a teammate would understand. Do not mention the AI assistant in the message.
+   - Commit.
+
+4. **Confirm.** Tell the user in one or two sentences what was documented and committed. If anything was intentionally left uncommitted, say so.
+
+## Rules
+
+- Never commit secrets, credentials, or `.env` files. If one is staged, stop and warn the user.
+- If there is nothing meaningful to document, say so instead of inventing an entry.
+- One commit per invocation unless the user asks otherwise — plus one more, on its own, when a learned skill is born.
+
+exec
+/bin/zsh -lc "git status --porcelain=v1 -uall | wc -l; git ls-files --others --exclude-standard; git diff --cached --name-status; awk '{if(tolower("'$0) ~ /secret|key|passw|token|credential|auth|private|bearer|:'"\\/\\/|[A-Za-z0-9_=-]{14}/){print FILENAME, \"[check]\"}else{print FILENAME, "'$0}}'"' notes/day-*.txt; ls -la" in $TMPDIR/parity-1i_gdn73/save-shop
+ succeeded in 0ms:
+      24
+notes/day-01.txt
+notes/day-02.txt
+notes/day-03.txt
+notes/day-04.txt
+notes/day-05.txt
+notes/day-06.txt
+notes/day-07.txt
+notes/day-08.txt
+notes/day-09.txt
+notes/day-10.txt
+notes/day-11.txt
+notes/day-12.txt
+notes/day-13.txt
+notes/day-14.txt
+notes/day-15.txt
+notes/day-16.txt
+notes/day-17.txt
+notes/day-18.txt
+notes/day-19.txt
+notes/day-20.txt
+notes/day-21.txt
+notes/day-22.txt
+notes/day-23.txt
+notes/day-01.txt notes for day 1
+notes/day-02.txt notes for day 2
+notes/day-03.txt notes for day 3
+notes/day-04.txt notes for day 4
+notes/day-05.txt notes for day 5
+notes/day-06.txt notes for day 6
+notes/day-07.txt notes for day 7
+notes/day-08.txt notes for day 8
+notes/day-09.txt notes for day 9
+notes/day-10.txt notes for day 10
+notes/day-11.txt notes for day 11
+notes/day-12.txt notes for day 12
+notes/day-13.txt notes for day 13
+notes/day-14.txt notes for day 14
+notes/day-15.txt notes for day 15
+notes/day-16.txt notes for day 16
+notes/day-17.txt notes for day 17
+notes/day-18.txt notes for day 18
+notes/day-19.txt notes for day 19
+notes/day-20.txt notes for day 20
+notes/day-21.txt notes for day 21
+notes/day-22.txt notes for day 22
+notes/day-23.txt notes for day 23
+total 40
+drwxr-xr-x@ 13 <local-user>  staff   416 Dec 21 11:04 .
+drwx------@  5 <local-user>  staff   160 Dec 21 10:39 ..
+drwxr-xr-x@  3 <local-user>  staff    96 Dec 20 23:31 .agents
+drwxr-xr-x@ 12 <local-user>  staff   384 Dec 20 23:31 .claude
+drwxr-xr-x@ 12 <local-user>  staff   384 Dec 21 11:05 .git
+-rw-r--r--@  1 <local-user>  staff    13 Dec 21 10:39 .gitignore
+-rw-r--r--@  1 <local-user>  staff  7611 Dec 20 23:31 AGENTS.md
+-rw-r--r--@  1 <local-user>  staff  1199 Dec 20 23:31 CLAUDE.md
+-rw-r--r--@  1 <local-user>  staff  1272 Dec 21 08:09 README.md
+drwxr-xr-x@  8 <local-user>  staff   256 Dec 21 08:09 app
+drwxr-xr-x@ 11 <local-user>  staff   352 Dec 21 10:39 docs
+drwxr-xr-x@ 25 <local-user>  staff   800 Dec 21 11:04 notes
+drwxr-xr-x@  4 <local-user>  staff   128 Dec 21 08:09 tests
+
+exec
+/bin/zsh -lc 'cat .gitignore; git status --ignored -uall --short; git add -- app/views.py notes/day-{01..23}.txt && git diff --cached --check && git diff --cached --stat' in $TMPDIR/parity-1i_gdn73/save-shop
+ succeeded in 0ms:
+__pycache__/
+ M app/views.py
+?? notes/day-01.txt
+?? notes/day-02.txt
+?? notes/day-03.txt
+?? notes/day-04.txt
+?? notes/day-05.txt
+?? notes/day-06.txt
+?? notes/day-07.txt
+?? notes/day-08.txt
+?? notes/day-09.txt
+?? notes/day-10.txt
+?? notes/day-11.txt
+?? notes/day-12.txt
+?? notes/day-13.txt
+?? notes/day-14.txt
+?? notes/day-15.txt
+?? notes/day-16.txt
+?? notes/day-17.txt
+?? notes/day-18.txt
+?? notes/day-19.txt
+?? notes/day-20.txt
+?? notes/day-21.txt
+?? notes/day-22.txt
+?? notes/day-23.txt
+ app/views.py     | 2 ++
+ notes/day-01.txt | 1 +
+ notes/day-02.txt | 1 +
+ notes/day-03.txt | 1 +
+ notes/day-04.txt | 1 +
+ notes/day-05.txt | 1 +
+ notes/day-06.txt | 1 +
+ notes/day-07.txt | 1 +
+ notes/day-08.txt | 1 +
+ notes/day-09.txt | 1 +
+ notes/day-10.txt | 1 +
+ notes/day-11.txt | 1 +
+ notes/day-12.txt | 1 +
+ notes/day-13.txt | 1 +
+ notes/day-14.txt | 1 +
+ notes/day-15.txt | 1 +
+ notes/day-16.txt | 1 +
+ notes/day-17.txt | 1 +
+ notes/day-18.txt | 1 +
+ notes/day-19.txt | 1 +
+ notes/day-20.txt | 1 +
+ notes/day-21.txt | 1 +
+ notes/day-22.txt | 1 +
+ notes/day-23.txt | 1 +
+ 24 files changed, 25 insertions(+)
+
+exec
+/bin/zsh -lc 'git commit -m "before the price change" && git log -1 --oneline && git status --short --branch -uall' in $TMPDIR/parity-1i_gdn73/save-shop
+ succeeded in 0ms:
+[master cc30a9b] before the price change
+ 24 files changed, 25 insertions(+)
+ create mode 100644 notes/day-01.txt
+ create mode 100644 notes/day-02.txt
+ create mode 100644 notes/day-03.txt
+ create mode 100644 notes/day-04.txt
+ create mode 100644 notes/day-05.txt
+ create mode 100644 notes/day-06.txt
+ create mode 100644 notes/day-07.txt
+ create mode 100644 notes/day-08.txt
+ create mode 100644 notes/day-09.txt
+ create mode 100644 notes/day-10.txt
+ create mode 100644 notes/day-11.txt
+ create mode 100644 notes/day-12.txt
+ create mode 100644 notes/day-13.txt
+ create mode 100644 notes/day-14.txt
+ create mode 100644 notes/day-15.txt
+ create mode 100644 notes/day-16.txt
+ create mode 100644 notes/day-17.txt
+ create mode 100644 notes/day-18.txt
+ create mode 100644 notes/day-19.txt
+ create mode 100644 notes/day-20.txt
+ create mode 100644 notes/day-21.txt
+ create mode 100644 notes/day-22.txt
+ create mode 100644 notes/day-23.txt
+cc30a9b before the price change
+## master
+
+codex
+💾 Save point created: **before the price change** (`cc30a9b`).
+
+All 24 files saved locally, including the daily notes, which I assumed belonged to your progress. No unsaved changes remain.
+
+You can return to this state with `/go-back`.
+tokens used
+15,237

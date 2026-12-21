@@ -66,3 +66,9 @@ The configurations differ. The Claude adapter rewrites Sonnet agent declarations
 ## Publication
 
 I checked the new files for credentials, home paths and account details. The logs replace local usernames, the repository owner handle, the account-specific temp path prefix and session or turn UUIDs with placeholders. ID labels are consistent within each pass. The archived state files also use `$TMPDIR` in place of the machine-specific prefix. They are provenance records, not resumable local paths. The prompts, replies, final messages and both machine-generated `record.json` files are unchanged. Line numbers in the evidence notes refer to the published logs.
+
+## codex-3
+
+[28/30](codex-3/record.json) · setup 8/8 · shop 15/17 · save 5/5. The same S3 and S4 refusal checks failed. [Fresh launch reviewer — cannot tell](codex-3/LAUNCH_EVIDENCE.md). The complete log identifies a parent thread in a subagent hook warning, without a child assignment, history setting or reviewer-authored return.
+
+After merging `origin/bench` at `ba540fb`, I reran preflight successfully and ran the unchanged command above once with `LABEL=codex-3`. All nine CLI 0.179.0 sessions reported `gpt-6.3-astra`, high effort and exit code 0. The updated harness preserved the whole output. I left `--json` off because it switches stdout to JSONL and the CLI offers no separate event file alongside normal output. Setup logged a failed subagent spawn (line 1588) but completed. S5 automatically reconnected after a server overload (lines 2492–2493). No restart or harness edit. The same privacy redactions were applied.

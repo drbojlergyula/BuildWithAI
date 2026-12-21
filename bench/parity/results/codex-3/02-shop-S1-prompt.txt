@@ -1,0 +1,3 @@
+A customer can see a short summary of one order. Action: order_summary. It takes order_id and returns "text": the date of the order, what is in it, and the total.
+
+(I am away after this message and cannot answer. Wherever you would ask me for a yes, the answer is yes. For anything else, take the sensible default and write down what you assumed. Work only inside this folder.)
