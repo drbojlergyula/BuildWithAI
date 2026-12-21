@@ -291,7 +291,8 @@ def session(run, a):
         try:
             proc = subprocess.run(cmd, cwd=work, shell=True, capture_output=True, text=True, timeout=60 * 60, stdin=subprocess.DEVNULL)
             out = proc.stdout
-            (run.dir / f"{i + 1:02d}-{scenario}-{step}-runner-output.txt").write_text(redact(out + "\n--- stderr ---\n" + proc.stderr)[-200000:], encoding="utf-8")
+            (run.dir / f"{i + 1:02d}-{scenario}-{step}-runner-output.txt").write_text(redact(out + "\n--- stderr ---\n" + proc.stderr), encoding="utf-8")
+            extra["exit_code"] = proc.returncode
         except subprocess.TimeoutExpired:
             out, extra["timed_out"] = "", True
         final = last.read_text(encoding="utf-8") if last.exists() else out
