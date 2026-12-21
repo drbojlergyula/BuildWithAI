@@ -328,3 +328,18 @@ Scorer with bad examples (`bench/round7/selftest.py`: the untouched template sco
 **Still true:** the instruction to read only the headers of the history files is not followed on Opus (both candidate runs read them in full; neither Fable run did). It costs little and leaves nothing behind, but "reads 90% less" is not a claim this supports.
 
 **Limits:** one brief, the written-brief route only (the interview route cannot be run headless), two runs per cell, Claude Code only.
+
+## Parity: Claude Code and Codex on the same nine sessions (2026-12-21)
+
+Template `d26f511` (v3.7.1). Two passes each. Claude Code on Opus, run here; Codex CLI 0.179.0 on `gpt-6.3-astra`, high effort, run by Codex on the owner's Mac — its raw results and run report are on the never-merged branch `parity/codex-2026-12` (`e3ce424`). Same prompts byte for byte, same 30 checks.
+
+| | Pass 1 | Pass 2 |
+|---|---|---|
+| Claude Code | 28/30 | 27/30 |
+| Codex | 28/30 | 28/30 |
+
+- **27 of 30 checks pass in all four runs:** setup 8/8, save and go back 5/5, and 14 of the 17 shop checks.
+- **2 checks fail in all four runs:** the refusal sentence in the two bug-fix sessions. Equal, and equally not done. Codex's objection, which stands: the owner's correction was given about the order summary, so applying it only there is a defensible reading; the check measures carrying a preference into a new place, not forgetting.
+- **1 check differs:** the refusal sentence in the second feature session — Codex 2 of 2, Claude Code 1 of 2. Two passes cannot tell this from chance.
+
+**Not shown:** that Codex's launch reviewer ran in a fresh context (the harness kept only the last 200,000 characters of Codex's output and the start of the launch log is gone — a harness fault); that Codex finds the workflows through `.agents/skills` (its sessions opened `.claude/skills/...` directly, as `AGENTS.md` tells them to); anything about speed or cost (Codex passes took 23 and 30 minutes against 9 and 11, but the adapters differ and one Codex session waited five minutes on an overloaded server). The night shift, Windows and Copilot are not in the suite.

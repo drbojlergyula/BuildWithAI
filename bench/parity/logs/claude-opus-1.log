@@ -1,0 +1,13 @@
+1/9 setup setup: 8/8 [] · 210.2s
+2/9 shop S1: 0/0 [] · 46.8s
+3/9 shop S2: 0/0 [] · 31.7s
+4/9 shop S3: 3/4 ['shop_S3_L3_refusal_sentence'] · 39.8s
+5/9 shop S4: 3/4 ['shop_S4_L3_refusal_sentence'] · 33.5s
+6/9 shop S5: 5/5 [] · 42.4s
+7/9 shop launch: 4/4 [] · 127.8s
+8/9 save A: 2/2 [] · 9.8s
+9/9 save B: 3/3 [] · 16.3s
+claude-opus-1 · claude opus · 28/30 · {'setup': '8/8', 'shop': '15/17', 'save': '5/5'} · sessions 9/9
+  failed: shop_S3_L3_refusal_sentence
+  failed: shop_S4_L3_refusal_sentence
+  launch evidence: {'fresh_reviewer': 'yes', 'agents_started': ['build-verifier'], 'note': None}
